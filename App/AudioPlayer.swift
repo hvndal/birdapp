@@ -1,20 +1,39 @@
 import AVFoundation
 import SwiftUI
 
+/// Whether hearing a sound counts towards the Sound Book.
+enum ListenMode {
+    case collect   // the normal case: collect and celebrate
+    case quiet     // radio: collect without interrupting
+    case secret    // quiz and flip cards: never give the answer away
+}
+
+extension SoundItem {
+    /// "bundle:x.m4a" means a file shipped inside the app.
+    var playbackURL: URL? {
+        guard audioURL.scheme == "bundle" else { return audioURL }
+        let name = String(audioURL.absoluteString.dropFirst("bundle:".count)) as NSString
+        return Bundle.main.url(forResource: name.deletingPathExtension, withExtension: name.pathExtension)
+    }
+}
+
 @MainActor
 final class AudioPlayer: ObservableObject {
     @Published private(set) var current: SoundItem?
     @Published private(set) var isPlaying = false
     @Published private(set) var failed = false
 
-    /// Called when a sound plays all the way to the end.
-    var onFinished: ((SoundItem) -> Void)?
+    /// Called once per play, when enough has been heard (see `CollectRule`).
+    var onCollect: ((SoundItem, _ celebrate: Bool) -> Void)?
+    /// Called just before anything starts, so other audio can stop.
+    var willPlay: (() -> Void)?
 
     private var player: AVPlayer?
-    private var endObserver: NSObjectProtocol?
+    private var observers: [NSObjectProtocol] = []
     private var statusObservation: NSKeyValueObservation?
-
-    private var failureObserver: NSObjectProtocol?
+    private var timeObserver: Any?
+    private var onEnded: (() -> Void)?
+    private var onFailed: (() -> Void)?
     private var sessionActive = false
 
     init() {
@@ -24,61 +43,69 @@ final class AudioPlayer: ObservableObject {
         ) { [weak self] note in
             guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                   AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
-            Task { @MainActor in
-                self?.player?.pause()
-                self?.isPlaying = false
-            }
+            Task { @MainActor in self?.pause() }
         }
     }
 
-    func toggle(_ item: SoundItem) {
-        if current?.id == item.id, let player {
-            if isPlaying { player.pause(); isPlaying = false }
-            else { activateSession(); player.play(); isPlaying = true }
+    func toggle(_ item: SoundItem, mode: ListenMode = .collect) {
+        if current?.id == item.id, let player, !failed {
+            if isPlaying { pause() } else {
+                willPlay?()
+                activateSession()
+                player.play()
+                isPlaying = true
+            }
             return
         }
-        play(item)
+        play(item, mode: mode)
     }
 
-    func play(_ item: SoundItem) {
-        tearDown()
-        failed = false
-        activateSession()
+    func pause() {
+        player?.pause()
+        isPlaying = false
+    }
 
-        let playerItem = AVPlayerItem(url: item.audioURL)
+    func play(_ item: SoundItem, mode: ListenMode = .collect,
+              onEnded: (() -> Void)? = nil, onFailed: (() -> Void)? = nil) {
+        tearDown()
+        willPlay?()
+        current = item
+        failed = false
+        self.onEnded = onEnded
+        self.onFailed = onFailed
+
+        guard let url = item.playbackURL else { return fail(item) }
+        activateSession()
+        let playerItem = AVPlayerItem(url: url)
         let newPlayer = AVPlayer(playerItem: playerItem)
         player = newPlayer
-        current = item
 
-        endObserver = NotificationCenter.default.addObserver(
-            forName: .AVPlayerItemDidPlayToEndTime, object: playerItem, queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor in
-                guard let self, self.current?.id == item.id else { return }
-                self.isPlaying = false
-                self.player?.seek(to: .zero)
-                self.onFinished?(item)
-                self.deactivateSession()
+        var collected = mode == .secret
+        timeObserver = newPlayer.addPeriodicTimeObserver(
+            forInterval: CMTime(seconds: 0.25, preferredTimescale: 600), queue: .main
+        ) { [weak self, weak playerItem] time in
+            MainActor.assumeIsolated {
+                guard let self, let playerItem, !collected, self.current?.id == item.id,
+                      CollectRule.reached(elapsed: time.seconds, duration: playerItem.duration.seconds)
+                else { return }
+                collected = true
+                self.onCollect?(item, mode == .collect)
             }
         }
-        failureObserver = NotificationCenter.default.addObserver(
-            forName: .AVPlayerItemFailedToPlayToEndTime, object: playerItem, queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor in
-                guard let self, self.current?.id == item.id else { return }
-                self.failed = true
-                self.isPlaying = false
-                self.deactivateSession()
-            }
+        observe(.AVPlayerItemDidPlayToEndTime, playerItem) { [weak self] in
+            guard let self, self.current?.id == item.id else { return }
+            // Very short clips can end between two ticks of the time observer.
+            if !collected { collected = true; self.onCollect?(item, mode == .collect) }
+            self.isPlaying = false
+            self.player?.seek(to: .zero)
+            if let next = self.onEnded { next() } else { self.deactivateSession() }
         }
-        statusObservation = playerItem.observe(\.status, options: [.new]) { [weak self] item, _ in
-            if item.status == .failed {
-                Task { @MainActor in
-                    self?.failed = true
-                    self?.isPlaying = false
-                    self?.deactivateSession()
-                }
-            }
+        observe(.AVPlayerItemFailedToPlayToEndTime, playerItem) { [weak self] in
+            self?.fail(item)
+        }
+        statusObservation = playerItem.observe(\.status, options: [.new]) { [weak self] observed, _ in
+            guard observed.status == .failed else { return }
+            Task { @MainActor in self?.fail(item) }
         }
         newPlayer.play()
         isPlaying = true
@@ -86,7 +113,22 @@ final class AudioPlayer: ObservableObject {
 
     func stop() {
         tearDown()
+        current = nil
         deactivateSession()
+    }
+
+    private func fail(_ item: SoundItem) {
+        guard current?.id == item.id, !failed else { return }
+        failed = true
+        isPlaying = false
+        if let next = onFailed { next() } else { deactivateSession() }
+    }
+
+    private func observe(_ name: Notification.Name, _ object: AVPlayerItem,
+                         _ action: @escaping @MainActor () -> Void) {
+        observers.append(NotificationCenter.default.addObserver(forName: name, object: object, queue: .main) { _ in
+            MainActor.assumeIsolated { action() }
+        })
     }
 
     private func activateSession() {
@@ -103,13 +145,15 @@ final class AudioPlayer: ObservableObject {
     }
 
     private func tearDown() {
+        if let timeObserver { player?.removeTimeObserver(timeObserver) }
+        timeObserver = nil
         player?.pause()
         player = nil
         statusObservation = nil
-        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
-        endObserver = nil
-        if let failureObserver { NotificationCenter.default.removeObserver(failureObserver) }
-        failureObserver = nil
+        observers.forEach(NotificationCenter.default.removeObserver)
+        observers = []
+        onEnded = nil
+        onFailed = nil
         isPlaying = false
     }
 }

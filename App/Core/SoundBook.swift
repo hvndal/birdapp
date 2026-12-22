@@ -5,15 +5,6 @@ enum FriendLevel: Int, Comparable, CaseIterable, Sendable {
     case unmet, heard, learned, friend
 
     static func < (lhs: FriendLevel, rhs: FriendLevel) -> Bool { lhs.rawValue < rhs.rawValue }
-
-    var title: String {
-        switch self {
-        case .unmet: "Not met yet"
-        case .heard: "Heard"
-        case .learned: "Learned"
-        case .friend: "Friend"
-        }
-    }
 }
 
 struct CritterRecord: Codable, Equatable, Sendable {
@@ -28,12 +19,14 @@ struct CritterRecord: Codable, Equatable, Sendable {
     }
 }
 
-/// The player's collection. A critter is collected only after a full listen.
+/// The player's collection. A critter is collected only after a proper listen.
 struct SoundBook: Codable, Equatable, Sendable {
     private(set) var records: [String: CritterRecord] = [:]
 
     func record(for id: String) -> CritterRecord? { records[id] }
     func level(for id: String) -> FriendLevel { records[id]?.level ?? .unmet }
+    func has(_ id: String) -> Bool { records[id] != nil }
+    var count: Int { records.count }
 
     /// Returns true when this listen added a brand-new critter.
     @discardableResult
@@ -57,7 +50,23 @@ struct SoundBook: Codable, Equatable, Sendable {
     }
 }
 
+/// When a listen counts. Field recordings can run for minutes, so 20 seconds is enough.
+enum CollectRule {
+    static let longClipSeconds = 20.0
+
+    static func reached(elapsed: Double, duration: Double?) -> Bool {
+        var needed = longClipSeconds
+        if let duration, duration.isFinite, duration > 0 {
+            needed = min(longClipSeconds, max(duration - 0.5, 0.3))
+        }
+        return elapsed >= needed
+    }
+}
+
 enum Flavor {
+    /// Number of "mood" lines the app has translations for (keys mood.0 ... mood.7).
+    static let moodCount = 8
+
     /// Stable across launches (Swift's hashValue is not).
     static func stableIndex(_ key: String, count: Int) -> Int {
         guard count > 0 else { return 0 }
@@ -66,15 +75,8 @@ enum Flavor {
         return Int(hash % UInt64(count))
     }
 
-    static let moods = [
-        "Sounds like a sleepy afternoon.", "Very pleased with itself today.",
-        "Would like you to listen closely.", "Has something important to say.",
-        "Humming along at its own pace.", "Shy at first, then loud.",
-        "Probably up past bedtime.", "Saying hello from somewhere nearby.",
-    ]
-
-    static func mood(for item: SoundItem) -> String {
-        moods[stableIndex(item.id, count: moods.count)]
+    static func moodIndex(for item: SoundItem) -> Int {
+        stableIndex(item.id, count: moodCount)
     }
 
     /// The same visitor all day, a different one tomorrow.

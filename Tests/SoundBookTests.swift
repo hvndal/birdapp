@@ -53,6 +53,7 @@ final class SoundBookTests: XCTestCase {
 
     func testFlavorIsStable() {
         XCTAssertEqual(Flavor.stableIndex("abc", count: 8), Flavor.stableIndex("abc", count: 8))
+        XCTAssertLessThan(Flavor.moodIndex(for: item("a")), Flavor.moodCount)
         XCTAssertEqual(Flavor.stableIndex("abc", count: 0), 0)
         let sounds = [item("a"), item("b")]
         let day = Date(timeIntervalSince1970: 86_400 * 100 + 3_600)
