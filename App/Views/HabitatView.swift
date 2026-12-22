@@ -6,26 +6,33 @@ struct HabitatView: View {
 
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: AudioPlayer
-    @EnvironmentObject private var soundBook: SoundBookStore
+    @EnvironmentObject private var radio: RadioController
+    @EnvironmentObject private var game: GameStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @State private var selected: SoundItem?
+    @State private var lockedItem: SoundItem?
 
     private var loadFailed: Bool { player.failed && player.current?.category == category }
 
+    /// Voices you can hear come first, locked ones after. The order holds still while you listen.
+    private var items: [SoundItem] {
+        let all: [SoundItem] = library.sounds(in: category)
+        let open = all.filter { purchases.entitlements.isUnlocked($0) }
+        let locked = all.filter { !purchases.entitlements.isUnlocked($0) }
+        return open + locked
+    }
+
     var body: some View {
-        let items = library.sounds(in: category)
+        let residents = items
         ScrollView {
-            VStack(spacing: 14) {
+            LazyVStack(spacing: 12) {
                 header
 
-                if items.isEmpty {
+                if residents.isEmpty {
                     emptyState
                 } else {
-                    LazyVStack(spacing: 12) {
-                        ForEach(items) { item in
-                            HabitatRow(item: item, level: soundBook.book.level(for: item.id)) {
-                                selected = item
-                            }
-                        }
+                    ForEach(residents) { item in
+                        row(for: item)
                     }
                 }
             }
@@ -35,9 +42,12 @@ struct HabitatView: View {
         .navigationTitle(category.habitat)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $selected) { CritterCardScreen(item: $0) }
+        .sheet(item: $lockedItem) { item in
+            PaywallView(continent: item.continent)
+        }
         .safeAreaInset(edge: .bottom) {
             if loadFailed {
-                Text("We couldn't load that sound. Check your connection and tap play to try again.")
+                Text(L("shell.habitat.failed"))
                     .font(.cozy(15, relativeTo: .footnote))
                     .foregroundStyle(Color.ink)
                     .padding(14)
@@ -48,13 +58,25 @@ struct HabitatView: View {
         }
         .onChange(of: loadFailed) { _, failed in
             if failed {
-                UIAccessibility.post(notification: .announcement, argument: "That sound couldn't load.")
+                UIAccessibility.post(notification: .announcement, argument: L("shell.habitat.failed"))
             }
         }
         .onDisappear {
             // Opening a critter's card keeps the sound going; leaving the habitat stops it.
-            if selected == nil, player.current?.category == category { player.stop() }
+            // The radio carries on.
+            if selected == nil, !radio.isOnAir, player.current?.category == category { player.stop() }
         }
+    }
+
+    private func row(for item: SoundItem) -> some View {
+        let level: FriendLevel = game.book.level(for: item.id)
+        let name: String = level == .unmet ? L("shell.mystery") : library.name(item)
+        return HabitatRow(item: item,
+                          name: name,
+                          level: level,
+                          isLocked: !purchases.entitlements.isUnlocked(item),
+                          open: { selected = item },
+                          unlock: { lockedItem = item })
     }
 
     private var header: some View {
@@ -68,7 +90,7 @@ struct HabitatView: View {
                 Text(category.habitat)
                     .font(.display(30, relativeTo: .largeTitle))
                     .accessibilityAddTraits(.isHeader)
-                Text("\(category.title): \(category.tagline)")
+                Text(L("shell.habitat.subtitle", category.title, category.tagline))
                     .font(.cozy(15, relativeTo: .subheadline))
             }
             .multilineTextAlignment(.center)
@@ -83,9 +105,9 @@ struct HabitatView: View {
     private var emptyState: some View {
         VStack(spacing: 12) {
             PipView(mood: .sleepy, size: 130)
-            Text("All quiet in the \(category.habitat)")
+            Text(L("shell.habitat.empty.title", category.habitat))
                 .font(.display(22, relativeTo: .title2))
-            Text("Nobody has moved in yet. Pip is having a little nap until someone does.")
+            Text(L("shell.habitat.empty.text"))
                 .font(.cozy(16))
         }
         .multilineTextAlignment(.center)
@@ -98,17 +120,59 @@ struct HabitatView: View {
 
 private struct HabitatRow: View {
     let item: SoundItem
+    let name: String
     let level: FriendLevel
+    let isLocked: Bool
     let open: () -> Void
+    let unlock: () -> Void
 
     @EnvironmentObject private var player: AudioPlayer
 
     private var isPlaying: Bool { player.current?.id == item.id && player.isPlaying }
-    private var name: String { level == .unmet ? "A mystery voice" : item.name }
 
     var body: some View {
         HStack(spacing: 12) {
-            Button(action: open) {
+            if isLocked {
+                lockedButton
+            } else {
+                cardButton
+                playButton
+            }
+        }
+        .padding(14)
+        .paperCard(radius: 20)
+    }
+
+    private var thumbnail: some View {
+        CritterPhoto(item: item, revealed: level != .unmet)
+            .frame(width: 52, height: 52)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var lockedButton: some View {
+        Button(action: unlock) {
+            HStack(spacing: 12) {
+                thumbnail
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(name)
+                        .font(.display(19, relativeTo: .headline))
+                    LockedBadge()
+                }
+                .multilineTextAlignment(.leading)
+                .foregroundStyle(Color.ink)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("shell.locked.a11y", name))
+        .accessibilityHint(L("shell.locked.hint"))
+    }
+
+    private var cardButton: some View {
+        Button(action: open) {
+            HStack(spacing: 12) {
+                thumbnail
                 VStack(alignment: .leading, spacing: 4) {
                     Text(name)
                         .font(.display(19, relativeTo: .headline))
@@ -118,27 +182,27 @@ private struct HabitatRow: View {
                 .multilineTextAlignment(.leading)
                 .foregroundStyle(Color.ink)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("\(name), \(level.title)")
-            .accessibilityHint("Opens this critter's card")
-
-            Button {
-                // A failed player can't resume, so start over.
-                if player.failed && player.current?.id == item.id { player.play(item) }
-                else { player.toggle(item) }
-            } label: {
-                Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                    .font(.system(size: 42))
-                    .foregroundStyle(Color.paper, item.category.foreground)
-                    .frame(minWidth: 48, minHeight: 48)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(isPlaying ? "Pause \(name)" : "Play \(name)")
-            .sensoryFeedback(.selection, trigger: isPlaying)
+            .contentShape(Rectangle())
         }
-        .padding(14)
-        .paperCard(radius: 20)
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("shell.row.a11y", name, level.title))
+        .accessibilityHint(L("shell.card.hint"))
+    }
+
+    private var playButton: some View {
+        Button {
+            // A failed player can't resume, so start over.
+            if player.failed && player.current?.id == item.id { player.play(item) }
+            else { player.toggle(item) }
+        } label: {
+            Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                .font(.system(size: 42))
+                .foregroundStyle(Color.paper, item.category.foreground)
+                .frame(minWidth: 48, minHeight: 48)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isPlaying ? L("shell.pause.a11y", name) : L("shell.play.a11y", name))
+        .sensoryFeedback(.selection, trigger: isPlaying)
     }
 }

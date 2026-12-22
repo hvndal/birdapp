@@ -23,6 +23,13 @@ final class MixPlayer: ObservableObject {
                   AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
             Task { @MainActor in self?.pause() }
         }
+        _ = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            guard let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                  AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable else { return }
+            Task { @MainActor in self?.pause() }
+        }
     }
 
     /// The critters in the current mix, in order.
@@ -32,7 +39,9 @@ final class MixPlayer: ObservableObject {
 
     /// Replaces the current mix. Tracks whose sound is missing or locked are left out.
     func load(_ saved: Mix, sounds: [SoundItem], entitlements: Entitlements) {
-        stop()
+        // Not stop(): a running sleep timer must survive choosing another mix.
+        pause()
+        voices = [:]
         var copy = saved
         for track in saved.tracks {
             if let item = sounds.first(where: { $0.id == track.soundID }), entitlements.isUnlocked(item) {

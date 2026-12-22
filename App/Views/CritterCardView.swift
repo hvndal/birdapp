@@ -21,6 +21,13 @@ struct CritterCardScreen: View {
     let item: SoundItem
 
     @EnvironmentObject private var player: AudioPlayer
+    @EnvironmentObject private var radio: RadioController
+    /// True when the radio was already playing this critter as the card opened.
+    @State private var openedOverRadio = false
+
+    init(item: SoundItem) {
+        self.item = item
+    }
 
     var body: some View {
         ScrollView {
@@ -29,9 +36,12 @@ struct CritterCardScreen: View {
         }
         .background(Color.cream.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            openedOverRadio = radio.isOnAir && radio.current?.id == item.id && player.isPlaying
+        }
         .onDisappear {
-            // Only our own sound: another screen may already have started something else.
-            if player.current?.id == item.id { player.stop() }
+            // Only our own sound: another screen (or the radio) may own what is playing.
+            if !openedOverRadio && player.current?.id == item.id { player.stop() }
         }
     }
 }
@@ -40,16 +50,25 @@ struct CritterCardScreen: View {
 struct CritterCardView: View {
     let item: SoundItem
 
+    @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: AudioPlayer
-    @EnvironmentObject private var soundBook: SoundBookStore
+    @EnvironmentObject private var game: GameStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @ScaledMetric(relativeTo: .title) private var playSize: CGFloat = 76
+    @State private var showsPaywall = false
 
-    private var record: CritterRecord? { soundBook.book.record(for: item.id) }
-    private var level: FriendLevel { soundBook.book.level(for: item.id) }
+    init(item: SoundItem) {
+        self.item = item
+    }
+
+    private var record: CritterRecord? { game.book.record(for: item.id) }
+    private var level: FriendLevel { game.book.level(for: item.id) }
     private var isMet: Bool { level != .unmet }
+    private var isLocked: Bool { !purchases.entitlements.isUnlocked(item) }
     private var isCurrent: Bool { player.current?.id == item.id }
     private var isActive: Bool { isCurrent && player.isPlaying }
     private var hasFailed: Bool { isCurrent && player.failed }
+    private var name: String { isMet ? library.name(item) : L("collect.mystery") }
 
     /// The card gains colour as the friendship grows.
     private var richness: Double {
@@ -64,8 +83,16 @@ struct CritterCardView: View {
     var body: some View {
         VStack(spacing: 14) {
             portrait
+            if isMet, let photo = item.photo {
+                photoCredit(photo)
+            }
             details
-            playButton
+            facts
+            if isLocked {
+                unlockButton
+            } else {
+                playButton
+            }
             hint
             Divider()
             attribution
@@ -87,40 +114,61 @@ struct CritterCardView: View {
         }
         .foregroundStyle(Color.ink)
         .sensoryFeedback(.selection, trigger: isActive)
+        .sheet(isPresented: $showsPaywall) {
+            PaywallView(continent: item.continent)
+        }
     }
 
     private var portrait: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(LinearGradient(colors: isMet ? item.category.colors
-                                        : [Color.ink.opacity(0.06), Color.ink.opacity(0.12)],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
-                .saturation(isMet ? 0.55 + 0.45 * richness : 1)
-            if isActive {
-                WaveView(colors: [Color.paper, item.category.colors[0], Color.paper], amplitude: 10)
-                    .frame(height: 60)
-                    .frame(maxHeight: .infinity, alignment: .bottom)
-                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        // The photo sits in an overlay so that filling the frame never widens the card.
+        Color.clear
+            .frame(maxWidth: .infinity)
+            .frame(height: 220)
+            .overlay {
+                CritterPhoto(item: item, revealed: isMet)
+                    .saturation(isMet ? 0.55 + 0.45 * richness : 1)
             }
-            Image(systemName: item.category.stampSymbol)
-                .font(.system(size: 72))
-                .foregroundStyle(isMet ? Color.white : Color.ink.opacity(0.28))
-                .blur(radius: isMet ? 0 : 2.5)
-            if level == .friend {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 30))
-                    .foregroundStyle(Color.sunrise)
-                    .padding(12)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            .overlay(alignment: .bottom) {
+                if isActive {
+                    WaveView(colors: [Color.paper, item.category.colors[0], Color.paper], amplitude: 10)
+                        .frame(height: 60)
+                }
+            }
+            .overlay(alignment: .topTrailing) { portraitBadge }
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var portraitBadge: some View {
+        if isLocked {
+            LockedBadge()
+                .padding(12)
+        } else if level == .friend {
+            Image(systemName: "sparkles")
+                .font(.system(size: 30))
+                .foregroundStyle(Color.sunrise)
+                .padding(12)
+        }
+    }
+
+    /// The photo's licence asks for the author, the licence and links back.
+    private func photoCredit(_ photo: Photo) -> some View {
+        VStack(spacing: 0) {
+            Text(L("collect.photo.by", photo.author, photo.license))
+                .font(.cozy(12, relativeTo: .caption))
+                .multilineTextAlignment(.center)
+            creditLink(L("collect.photo.source"), to: photo.sourceURL, spoken: L("collect.photo.source"))
+            if let deed = photo.licenseDeedURL {
+                creditLink(L("collect.photo.licenceTerms"), to: deed, spoken: L("collect.photo.licenceTerms"))
             }
         }
-        .frame(height: 160)
-        .accessibilityHidden(true)
     }
 
     private var details: some View {
         VStack(spacing: 6) {
-            Text(isMet ? item.name : "A mystery voice")
+            Text(name)
                 .font(.display(28))
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
@@ -130,7 +178,7 @@ struct CritterCardView: View {
                     .italic()
                     .multilineTextAlignment(.center)
             }
-            Text(isMet ? Flavor.mood(for: item) : "Someone in the \(item.category.habitat) is waiting to meet you.")
+            Text(isMet ? Flavor.mood(for: item) : L("collect.card.waiting", item.category.habitat))
                 .font(.cozy(16))
                 .multilineTextAlignment(.center)
             Text(level.title)
@@ -139,15 +187,46 @@ struct CritterCardView: View {
                 .padding(.vertical, 5)
                 .foregroundStyle(isMet ? Color.plum : Color.ink)
                 .background(isMet ? Color.sunrise : Color.ink.opacity(0.1), in: Capsule())
-                .accessibilityLabel("Friendship level: \(level.title)")
+                .accessibilityLabel(L("collect.card.level", level.title))
             if let record {
-                Text("Met on \(record.metOn.formatted(date: .long, time: .omitted))")
+                Text(L("collect.card.metOn", record.metOn.formatted(date: .long, time: .omitted)))
                     .font(.cozy(13, relativeTo: .footnote))
-                Text(record.listens == 1 ? "1 listen" : "\(record.listens) listens")
+                Text(L("collect.card.listens", record.listens))
                     .font(.cozy(13, relativeTo: .footnote))
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// Country and continent, as far as they are known.
+    private var place: String? {
+        var parts: [String] = []
+        if let code = item.country { parts.append(countryName(code)) }
+        if let continent = item.continent { parts.append(continent.title) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    private var facts: some View {
+        VStack(spacing: 4) {
+            if let place {
+                Label(place, systemImage: "mappin.and.ellipse")
+                    .accessibilityLabel(L("collect.card.where", place))
+            }
+            if let time = item.timeOfDay {
+                Label(time.title, systemImage: symbol(for: time))
+                    .accessibilityLabel(L("collect.card.when", time.title))
+            }
+        }
+        .font(.cozy(14, relativeTo: .footnote))
+        .multilineTextAlignment(.center)
+    }
+
+    private func symbol(for time: TimeOfDay) -> String {
+        switch time {
+        case .dawn: "sunrise.fill"
+        case .day: "sun.max.fill"
+        case .night: "moon.stars.fill"
+        }
     }
 
     private var playButton: some View {
@@ -163,8 +242,28 @@ struct CritterCardView: View {
                 .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(isActive ? "Pause" : "Play \(isMet ? item.name : "the mystery voice")")
-        .accessibilityHint(isMet ? "" : "Listen to the end to collect")
+        .accessibilityLabel(playLabel)
+        .accessibilityHint(isMet ? "" : L("collect.card.playHint"))
+    }
+
+    private var playLabel: String {
+        if isActive { return L("collect.card.pause") }
+        return isMet ? L("collect.card.play", name) : L("collect.card.playMystery")
+    }
+
+    private var unlockButton: some View {
+        Button {
+            showsPaywall = true
+        } label: {
+            Label(L("collect.card.unlock"), systemImage: "lock.fill")
+                .font(.cozy(18, relativeTo: .headline).weight(.bold))
+                .foregroundStyle(Color.plum)
+                .padding(.horizontal, 28)
+                .padding(.vertical, 12)
+                .frame(minHeight: 48)
+                .background(Color.sunrise, in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private var hint: some View {
@@ -174,34 +273,44 @@ struct CritterCardView: View {
     }
 
     private var hintText: String {
-        if hasFailed { return "That sound would not load. Check your connection and tap play to try again." }
-        if isMet { return isActive ? "Enjoy the company." : "Tap to listen again." }
-        return isActive
-            ? "Stay a while. Listen to the very end to collect this one."
-            : "Listen to the very end to add this voice to your Sound Book."
+        if isLocked {
+            if let continent = item.continent, ProductID.pack(continent) != nil {
+                return L("collect.card.hint.lockedPack")
+            }
+            return L("collect.card.hint.lockedWorld")
+        }
+        if hasFailed { return L("collect.card.hint.failed") }
+        if isMet { return isActive ? L("collect.card.hint.enjoy") : L("collect.card.hint.again") }
+        let seconds = Int(CollectRule.longClipSeconds)
+        return isActive ? L("collect.card.hint.keepListening", seconds) : L("collect.card.hint.collect", seconds)
     }
 
     private var attribution: some View {
         VStack(spacing: 4) {
-            Text("Recording by \(item.author) · \(item.license)")
+            Text(L("collect.recording.by", item.author, item.license))
                 .font(.cozy(12, relativeTo: .caption))
                 .multilineTextAlignment(.center)
-            // The original title would give a mystery voice away; Credits always lists it.
+            // The original title would give a mystery voice away; Credits has it behind a warning.
             if isMet, let title = item.originalTitle {
-                Text("Original title: \(title)")
+                Text(L("collect.originalTitle", title))
                     .font(.cozy(12, relativeTo: .caption))
                     .multilineTextAlignment(.center)
             }
             if let licenseURL = item.licenseURL {
-                Link("Licence terms", destination: licenseURL)
-                    .font(.cozy(12, relativeTo: .caption).weight(.bold))
-                    .frame(minWidth: 44, minHeight: 44)
-                    .accessibilityLabel("Terms of the \(item.license) licence")
+                creditLink(L("collect.licenceTerms"), to: licenseURL,
+                           spoken: L("collect.licenceTerms.spoken", item.license))
             }
-            Link("Source", destination: item.sourceURL)
+            creditLink(L("collect.source"), to: item.sourceURL, spoken: L("collect.source.recording"))
+        }
+    }
+
+    private func creditLink(_ title: String, to url: URL, spoken: String) -> some View {
+        Link(destination: url) {
+            Text(title)
                 .font(.cozy(12, relativeTo: .caption).weight(.bold))
                 .frame(minWidth: 44, minHeight: 44)
-                .accessibilityLabel("Source of this recording")
+                .contentShape(Rectangle())
         }
+        .accessibilityLabel(spoken)
     }
 }

@@ -36,15 +36,21 @@ final class RadioController: ObservableObject {
 
     func togglePause() {
         guard let current else { return }
-        if isOnAir, !player.failed { player.toggle(current, mode: .quiet) } else { playCurrent() }
+        if isOnAir, !player.failed {
+            player.toggle(current, mode: .quiet)
+        } else {
+            failures = 0
+            playCurrent()
+        }
     }
 
     func next() {
-        queue?.next()
-        playCurrent()
+        failures = 0
+        advance()
     }
 
     func previous() {
+        failures = 0
         queue?.previous()
         playCurrent()
     }
@@ -67,18 +73,21 @@ final class RadioController: ObservableObject {
         }
     }
 
+    /// Moves on without forgetting how many tracks in a row have failed.
+    private func advance() {
+        queue?.next()
+        playCurrent()
+    }
+
     private func playCurrent() {
         guard let item = current else { return }
         player.play(item, mode: .quiet,
-                    onEnded: { [weak self] in
-                        self?.failures = 0
-                        self?.next()
-                    },
+                    onEnded: { [weak self] in self?.next() },
                     onFailed: { [weak self] in
                         guard let self else { return }
                         // Skip a broken track, but don't spin forever when offline.
                         self.failures += 1
-                        if self.failures < 3 { self.next() }
+                        if self.failures < 3 { self.advance() }
                     })
         objectWillChange.send()
     }

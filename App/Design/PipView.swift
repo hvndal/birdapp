@@ -32,10 +32,10 @@ struct PipView: View {
 
     private var spokenLabel: String {
         switch mood {
-        case .happy: "Pip, looking happy"
-        case .listening: "Pip, listening closely"
-        case .sleepy: "Pip, feeling sleepy"
-        case .excited: "Pip, very excited"
+        case .happy: L("shell.pip.happy")
+        case .listening: L("shell.pip.listening")
+        case .sleepy: L("shell.pip.sleepy")
+        case .excited: L("shell.pip.excited")
         }
     }
 

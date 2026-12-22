@@ -1,53 +1,75 @@
 import SwiftUI
 
-/// The three tabs, plus the celebration that floats over everything when a new critter is collected.
+/// The five tabs, plus the celebration that floats over everything when a new critter is collected.
 struct RootView: View {
-    private enum Tab: Hashable { case habitats, soundBook, play }
+    private enum AppTab: Hashable { case explore, habitats, radio, play, book }
 
-    @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: AudioPlayer
-    @EnvironmentObject private var soundBook: SoundBookStore
+    @EnvironmentObject private var radio: RadioController
+    @EnvironmentObject private var game: GameStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var selection: Tab = .habitats
+    @State private var selection: AppTab = .explore
 
     private var celebrating: SoundItem? {
-        soundBook.isCardSheetOpen ? nil : soundBook.newlyCollected
+        game.isCardSheetOpen ? nil : game.newlyCollected
     }
 
-    /// Stops the sound before the new tab appears, so it can't cut off the quiz's autoplay.
-    private var tabSelection: Binding<Tab> {
+    /// Stops a single sound before the new tab appears, so it can't cut off the quiz's autoplay.
+    /// The radio is meant to keep playing while you look around.
+    private var tabSelection: Binding<AppTab> {
         Binding(get: { selection }, set: { tab in
-            if tab != selection { player.stop() }
+            if tab != selection && !radio.isOnAir { player.stop() }
             selection = tab
+        })
+    }
+
+    private var isShowingMessage: Binding<Bool> {
+        Binding(get: { purchases.messageKey != nil }, set: { shown in
+            if !shown { purchases.messageKey = nil }
         })
     }
 
     var body: some View {
         ZStack {
-            TabView(selection: tabSelection) {
-                HomeView()
-                    .tabItem { Label("Habitats", systemImage: "leaf.fill") }
-                    .tag(Tab.habitats)
-
-                SoundBookView()
-                    .tabItem { Label("Sound Book", systemImage: "book.fill") }
-                    .tag(Tab.soundBook)
-
-                NavigationStack {
-                    QuizView(pool: library.sounds)
-                }
-                .tabItem { Label("Play", systemImage: "questionmark.bubble.fill") }
-                .tag(Tab.play)
-            }
-            .accessibilityHidden(celebrating != nil)
+            tabs
+                .accessibilityHidden(celebrating != nil)
 
             if let item = celebrating {
-                CelebrationView(item: item) { soundBook.newlyCollected = nil }
-                    .accessibilityAddTraits(.isModal)
+                CelebrationView(item: item) { game.newlyCollected = nil }
                     .transition(.opacity)
                     .zIndex(1)
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.3), value: celebrating?.id)
+        .alert(L("shell.alert.title"), isPresented: isShowingMessage, presenting: purchases.messageKey) { _ in
+            Button(L("shell.alert.ok"), role: .cancel) {}
+        } message: { key in
+            Text(L(key))
+        }
+    }
+
+    private var tabs: some View {
+        TabView(selection: tabSelection) {
+            MapScreen()
+                .tabItem { Label(L("shell.tab.explore"), systemImage: "map.fill") }
+                .tag(AppTab.explore)
+
+            HomeView()
+                .tabItem { Label(L("shell.tab.habitats"), systemImage: "leaf.fill") }
+                .tag(AppTab.habitats)
+
+            RadioScreen()
+                .tabItem { Label(L("shell.tab.radio"), systemImage: "antenna.radiowaves.left.and.right") }
+                .tag(AppTab.radio)
+
+            PlayScreen()
+                .tabItem { Label(L("shell.tab.play"), systemImage: "questionmark.bubble.fill") }
+                .tag(AppTab.play)
+
+            SoundBookView()
+                .tabItem { Label(L("shell.tab.book"), systemImage: "book.fill") }
+                .tag(AppTab.book)
+        }
     }
 }

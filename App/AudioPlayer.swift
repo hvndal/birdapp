@@ -35,6 +35,8 @@ final class AudioPlayer: ObservableObject {
     private var onEnded: (() -> Void)?
     private var onFailed: (() -> Void)?
     private var sessionActive = false
+    /// The clip has played to the end, so the next tap starts a new listen.
+    private var ended = false
 
     init() {
         // A phone call or Siri pauses the player; the UI must show that. Lives as long as the app.
@@ -45,10 +47,18 @@ final class AudioPlayer: ObservableObject {
                   AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
             Task { @MainActor in self?.pause() }
         }
+        // So does unplugging headphones or losing Bluetooth.
+        _ = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            guard let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                  AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable else { return }
+            Task { @MainActor in self?.pause() }
+        }
     }
 
     func toggle(_ item: SoundItem, mode: ListenMode = .collect) {
-        if current?.id == item.id, let player, !failed {
+        if current?.id == item.id, let player, !failed, !ended {
             if isPlaying { pause() } else {
                 willPlay?()
                 activateSession()
@@ -94,6 +104,8 @@ final class AudioPlayer: ObservableObject {
         }
         observe(.AVPlayerItemDidPlayToEndTime, playerItem) { [weak self] in
             guard let self, self.current?.id == item.id else { return }
+            // Before onEnded, which may start the next clip and reset this.
+            self.ended = true
             // Very short clips can end between two ticks of the time observer.
             if !collected { collected = true; self.onCollect?(item, mode == .collect) }
             self.isPlaying = false
@@ -154,6 +166,7 @@ final class AudioPlayer: ObservableObject {
         observers = []
         onEnded = nil
         onFailed = nil
+        ended = false
         isPlaying = false
     }
 }

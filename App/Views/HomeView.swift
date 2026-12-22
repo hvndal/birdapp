@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// The front porch: a greeting, today's visitor and the eight habitats.
+/// The front porch: a greeting, today's visitor, the World Pass and the eight habitats.
 struct HomeView: View {
     @EnvironmentObject private var library: Library
-    @EnvironmentObject private var soundBook: SoundBookStore
+    @EnvironmentObject private var game: GameStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var showingPaywall = false
 
     private var columns: [GridItem] {
         let column = GridItem(.flexible(), spacing: 14, alignment: .top)
@@ -16,61 +18,102 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
-
-                    if let visitor = Flavor.todaysVisitor(from: library.sounds) {
-                        let isMet = soundBook.book.level(for: visitor.id) != .unmet
-                        let name = isMet ? visitor.name : "A mystery voice"
-                        let line = isMet ? Flavor.mood(for: visitor)
-                            : "Someone in the \(visitor.category.habitat) is waiting to meet you."
-                        NavigationLink(value: visitor) {
-                            VisitorCard(item: visitor, name: name, line: line)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Today's visitor: \(name). \(line)")
-                        .accessibilityHint("Opens this critter's card")
+                    visitorLink
+                    if !purchases.entitlements.hasWorldPass {
+                        worldPassButton
                     }
-
                     LazyVGrid(columns: columns, spacing: 14) {
                         ForEach(SoundCategory.allCases) { category in
                             habitatLink(category)
                         }
                     }
-
-                    NavigationLink {
-                        CreditsView()
-                    } label: {
-                        Text("Credits and licences")
-                            .font(.cozy(15, relativeTo: .footnote))
-                            .underline()
-                            .foregroundStyle(Color.ink)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
                 }
                 .padding()
             }
             .background(Color.cream.ignoresSafeArea())
-            .navigationTitle("WildEar")
+            .navigationTitle(L("shell.app.name"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        SettingsView()
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                    }
+                    .accessibilityLabel(L("shell.settings.title"))
+                }
+            }
             .navigationDestination(for: SoundCategory.self) { HabitatView(category: $0) }
             .navigationDestination(for: SoundItem.self) { CritterCardScreen(item: $0) }
         }
+        .sheet(isPresented: $showingPaywall) { PaywallView() }
+    }
+
+    /// Picked from the voices you can hear, so the visitor is never behind a lock.
+    @ViewBuilder
+    private var visitorLink: some View {
+        let open: [SoundItem] = library.sounds.filter { purchases.entitlements.isUnlocked($0) }
+        if let visitor = Flavor.todaysVisitor(from: open) {
+            let isMet: Bool = game.book.has(visitor.id)
+            let name: String = isMet ? library.name(visitor) : L("shell.mystery")
+            let line: String = isMet ? Flavor.mood(for: visitor)
+                : L("shell.mystery.waiting", visitor.category.habitat)
+            NavigationLink(value: visitor) {
+                VisitorCard(item: visitor, isMet: isMet, name: name, line: line)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L("shell.visitor.a11y", name, line))
+            .accessibilityHint(L("shell.card.hint"))
+        }
+    }
+
+    private var worldPassButton: some View {
+        Button {
+            showingPaywall = true
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "globe")
+                    .font(.system(size: 34))
+                    .foregroundStyle(Color.terracotta)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("shell.pass.title"))
+                        .font(.display(20, relativeTo: .title3))
+                    Text(L("shell.pass.subtitle"))
+                        .font(.cozy(14, relativeTo: .footnote))
+                    if let price = purchases.price(ProductID.worldPass) {
+                        Text(price)
+                            .font(.cozy(15, relativeTo: .subheadline).weight(.bold))
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.right")
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(Color.ink)
+            .padding(16)
+            .paperCard()
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func habitatLink(_ category: SoundCategory) -> some View {
-        let progress = soundBook.book.progress(in: library.sounds(in: category))
+        let progress = game.book.progress(in: library.sounds(in: category))
         return NavigationLink(value: category) {
             HabitatCard(category: category, collected: progress.collected, total: progress.total)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(category.habitat), \(category.title)")
-        .accessibilityValue("\(progress.collected) of \(progress.total) collected")
+        .accessibilityLabel(L("shell.habitat.a11y", category.habitat, category.title))
+        .accessibilityValue(L("shell.progress.collected", progress.collected, progress.total))
     }
 
     private var greeting: String {
         switch Calendar.current.component(.hour, from: Date()) {
-        case 5..<12: "Good morning"
-        case 12..<18: "Good afternoon"
-        default: "Good evening"
+        case 5..<12: L("shell.greeting.morning")
+        case 12..<18: L("shell.greeting.afternoon")
+        default: L("shell.greeting.evening")
         }
     }
 
@@ -85,7 +128,7 @@ struct HomeView: View {
                     Text(greeting)
                         .font(.display(30, relativeTo: .largeTitle))
                         .accessibilityAddTraits(.isHeader)
-                    Text("Who shall we listen for today?")
+                    Text(L("shell.home.subtitle"))
                         .font(.cozy(16, relativeTo: .subheadline))
                 }
                 .foregroundStyle(Color.ink)
@@ -103,6 +146,7 @@ struct HomeView: View {
 
 private struct VisitorCard: View {
     let item: SoundItem
+    let isMet: Bool
     let name: String
     let line: String
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -112,12 +156,11 @@ private struct VisitorCard: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .center, spacing: 14))
         layout {
-            HabitatArt(category: item.category)
+            CritterPhoto(item: item, revealed: isMet)
                 .frame(width: 84, height: 84)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Today's visitor")
+                Text(L("shell.visitor.title"))
                     .font(.cozy(13, relativeTo: .caption))
                 Text(name)
                     .font(.display(22, relativeTo: .title2))
@@ -154,9 +197,9 @@ private struct HabitatCard: View {
                 Text(category.title)
                     .font(.cozy(14, relativeTo: .footnote))
                 HStack(spacing: 8) {
-                    ProgressRing(value: fraction, color: category.colors.first ?? .moss, lineWidth: 5)
+                    ProgressRing(value: fraction, color: category.foreground, lineWidth: 5)
                         .frame(width: 30, height: 30)
-                    Text("\(collected) of \(total)")
+                    Text(L("shell.progress.of", collected, total))
                         .font(.cozy(13, relativeTo: .caption))
                 }
             }

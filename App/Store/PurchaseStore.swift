@@ -20,12 +20,13 @@ final class PurchaseStore: ObservableObject {
     func start() {
         guard updates == nil else { return }
         updates = Task { [weak self] in
-            for await result in Transaction.updates { await self?.handle(result) }
+            for await result in StoreKit.Transaction.updates { await self?.handle(result) }
         }
         Task {
-            await loadProducts()
-            for await result in Transaction.unfinished { await handle(result) }
+            // What is already owned first: it needs no network, and prices can wait.
             await refreshEntitlements()
+            for await result in StoreKit.Transaction.unfinished { await handle(result) }
+            await loadProducts()
         }
     }
 
@@ -69,7 +70,7 @@ final class PurchaseStore: ObservableObject {
         }
     }
 
-    private func handle(_ result: VerificationResult<Transaction>) async {
+    private func handle(_ result: VerificationResult<StoreKit.Transaction>) async {
         guard case .verified(let transaction) = result else { return }
         if ProductID.consumables.contains(transaction.productID), transaction.revocationDate == nil {
             onConsumable?(transaction.productID, String(transaction.id))
@@ -80,7 +81,7 @@ final class PurchaseStore: ObservableObject {
 
     private func refreshEntitlements() async {
         var owned = Set<String>()
-        for await result in Transaction.currentEntitlements {
+        for await result in StoreKit.Transaction.currentEntitlements {
             guard case .verified(let transaction) = result, transaction.revocationDate == nil,
                   !ProductID.consumables.contains(transaction.productID) else { continue }
             owned.insert(transaction.productID)

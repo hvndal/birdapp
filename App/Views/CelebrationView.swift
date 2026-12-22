@@ -5,6 +5,7 @@ struct CelebrationView: View {
     let item: SoundItem
     let onDismiss: () -> Void
 
+    @EnvironmentObject private var library: Library
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var stamped = false
 
@@ -35,7 +36,7 @@ struct CelebrationView: View {
                                        : .spring(response: 0.45, dampingFraction: 0.55).delay(0.25)) {
                 stamped = true
             }
-            AccessibilityNotification.Announcement("New friend collected: \(item.name)").post()
+            AccessibilityNotification.Announcement(L("shell.celebrate.announce", library.name(item))).post()
         }
     }
 
@@ -43,19 +44,19 @@ struct CelebrationView: View {
         VStack(spacing: 16) {
             PipView(mood: .excited, size: 120)
                 .accessibilityHidden(true)
-            Text("A new friend!")
+            Text(L("shell.celebrate.title"))
                 .font(.display(30, relativeTo: .largeTitle))
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
             stamp
-            Text(item.name)
+            Text(library.name(item))
                 .font(.display(24, relativeTo: .title2))
                 .multilineTextAlignment(.center)
-            Text("Stamped into your Sound Book.")
+            Text(L("shell.celebrate.stamped"))
                 .font(.cozy())
                 .multilineTextAlignment(.center)
             Button(action: onDismiss) {
-                Text("Lovely")
+                Text(L("shell.celebrate.dismiss"))
                     .font(.cozy(18, relativeTo: .headline).weight(.bold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -72,13 +73,11 @@ struct CelebrationView: View {
 
     private var stamp: some View {
         ZStack {
-            Circle()
-                .fill(item.category.colors[0].opacity(0.25))
+            CritterPhoto(item: item)
+                .frame(width: 116, height: 116)
+                .clipShape(Circle())
             Circle()
                 .strokeBorder(item.category.foreground, style: StrokeStyle(lineWidth: 4, dash: [8, 5]))
-            Image(systemName: item.category.stampSymbol)
-                .font(.system(size: 54))
-                .foregroundStyle(item.category.foreground)
         }
         .frame(width: 130, height: 130)
         .rotationEffect(.degrees(stamped && !reduceMotion ? -10 : 0))

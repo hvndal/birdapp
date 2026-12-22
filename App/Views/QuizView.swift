@@ -1,62 +1,61 @@
 import SwiftUI
 
-/// "Who's that?" game. Pip listens along and is kind about every answer.
+/// "Guess who" game. It only asks about critters you have already met, and Pip is kind about every answer.
 struct QuizView: View {
-    let pool: [SoundItem]
-
+    @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: AudioPlayer
-    @EnvironmentObject private var soundBook: SoundBookStore
+    @EnvironmentObject private var game: GameStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var round: QuizRound?
     @State private var picked: SoundItem?
+    /// Ids of the wrong answers Pip's Hint took away this round.
+    @State private var removed: Set<String> = []
     @State private var guessed = 0
     @State private var played = 0
-    /// The app's "finished listening" handler, set aside while the answer is secret.
-    @State private var heldHandler: ((SoundItem) -> Void)?
+    @State private var showPaywall = false
 
     @ScaledMetric(relativeTo: .title) private var playSize: CGFloat = 96
+
+    private var pool: [SoundItem] {
+        PlayPool.critters(library: library, game: game, purchases: purchases)
+    }
+
+    /// How many more different critters must be met before a round can be made.
+    private var missing: Int {
+        let names: Set<String> = Set(pool.map(\.name))
+        return max(Quiz.optionCount - names.count, 0)
+    }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                if !Quiz.canPlay(pool) {
-                    ContentUnavailableView {
-                        Label("Not enough sounds yet", systemImage: "waveform")
-                    } description: {
-                        Text("The game needs at least four different sounds.")
-                    }
-                } else if let round {
+                if let round {
                     header(for: round)
                     playButton(for: round)
-                    VStack(spacing: 12) {
-                        ForEach(round.options) { option in
-                            optionButton(option, in: round)
-                        }
+                    options(for: round)
+                    if picked == nil {
+                        hintButton(for: round)
                     }
-                    if picked != nil {
-                        Button { nextRound() } label: {
-                            Text("Next sound")
-                                .font(.display(20))
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .foregroundStyle(Color.plum)
-                                .background(Color.sunrise, in: Capsule())
-                        }
-                        .buttonStyle(.plain)
-                    }
+                } else if missing > 0 {
+                    PlayMessageCard(mood: .sleepy, title: L("play.quiz.empty.title"),
+                                    text: L("play.quiz.empty.body", missing))
                 }
             }
             .padding()
         }
         .background(Color.cream.ignoresSafeArea())
-        .navigationTitle("Guess the sound")
-        .navigationBarTitleDisplayMode(.inline)
-        .onAppear { if round == nil { nextRound() } }
-        .onDisappear {
-            player.stop()
-            restoreCollecting()
+        .safeAreaInset(edge: .bottom) {
+            if picked != nil {
+                nextButton
+            }
         }
+        .navigationTitle(L("play.quiz.title"))
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showPaywall) { PaywallView() }
+        .onAppear { if round == nil { nextRound() } }
+        .onDisappear { stopSound() }
         .sensoryFeedback(.success, trigger: guessed)
     }
 
@@ -65,12 +64,12 @@ struct QuizView: View {
     private func header(for round: QuizRound) -> some View {
         VStack(spacing: 8) {
             PipView(mood: mood(for: round), size: 110)
-            Text(message(for: round))
+            Text(message(for: round, picked: picked))
                 .font(.display(22))
                 .foregroundStyle(Color.ink)
                 .multilineTextAlignment(.center)
             if played > 0 {
-                Text("\(guessed) of \(played) guessed")
+                Text(L("play.quiz.score", guessed, played))
                     .font(.cozy(15, relativeTo: .subheadline))
                     .foregroundStyle(Color.ink)
             }
@@ -79,7 +78,12 @@ struct QuizView: View {
     }
 
     private func playButton(for round: QuizRound) -> some View {
-        VStack(spacing: 8) {
+        let failed: Bool = player.failed && player.current?.id == round.answer.id
+        let label: String = picked == nil
+            ? L("play.quiz.playMystery")
+            : L("play.quiz.playAgain", library.name(round.answer))
+
+        return VStack(spacing: 8) {
             Button { play(round.answer) } label: {
                 Image(systemName: "speaker.wave.3.fill")
                     .font(.system(size: playSize * 0.4))
@@ -88,33 +92,48 @@ struct QuizView: View {
                     .background(Color.sky, in: Circle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(picked == nil ? "Play the mystery sound" : "Play \(round.answer.name) again")
+            .accessibilityLabel(label)
 
             if isSounding(round.answer) {
                 WaveView(colors: [.sky, .moss, .plum], amplitude: 8)
                     .frame(height: 36)
             }
-            if player.failed {
-                Text("That sound couldn't load. Check your connection, or try again in a moment.")
+            if failed {
+                Text(L("play.quiz.loadFailed"))
                     .font(.cozy(15, relativeTo: .subheadline))
                     .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.center)
                 if picked == nil {
-                    Button("Try a different sound") { nextRound() }
-                        .font(.cozy())
+                    Button { nextRound() } label: {
+                        Text(L("play.quiz.tryAnother"))
+                            .font(.cozy().weight(.bold))
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
                 }
             }
         }
     }
 
+    private func options(for round: QuizRound) -> some View {
+        let shown: [SoundItem] = round.options.filter { !removed.contains($0.id) }
+        return VStack(spacing: 12) {
+            ForEach(shown) { option in
+                optionButton(option, in: round)
+            }
+        }
+    }
+
     private func optionButton(_ option: SoundItem, in round: QuizRound) -> some View {
-        let revealed = picked != nil
-        let isAnswer = revealed && round.isCorrect(option)
-        let isMiss = revealed && !isAnswer && picked?.id == option.id
+        let revealed: Bool = picked != nil
+        let isAnswer: Bool = revealed && round.isCorrect(option)
+        let isMiss: Bool = revealed && !isAnswer && picked?.id == option.id
+        let border: Color = isAnswer ? Color.moss : (isMiss ? Color.peach : Color.clear)
+        let value: String = isAnswer ? L("play.quiz.correct") : (isMiss ? L("play.quiz.yourGuess") : "")
+        let name: String = library.name(option)
 
         return Button { choose(option, in: round) } label: {
             HStack(spacing: 10) {
-                Text(option.name)
+                Text(name)
                     .font(.cozy(18))
                     .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.leading)
@@ -126,16 +145,53 @@ struct QuizView: View {
                 }
             }
             .padding()
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 44)
             .paperCard(radius: 18)
             .overlay {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(isAnswer ? Color.moss : (isMiss ? Color.peach : .clear), lineWidth: 3)
+                    .strokeBorder(border, lineWidth: 3)
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(option.name)
-        .accessibilityValue(isAnswer ? "Correct answer" : (isMiss ? "Your guess" : ""))
+        .accessibilityLabel(name)
+        .accessibilityValue(value)
+    }
+
+    private func hintButton(for round: QuizRound) -> some View {
+        let used: Bool = !removed.isEmpty
+        let title: String = game.wallet.hints > 0
+            ? L("play.quiz.hint", game.wallet.hints)
+            : L("play.quiz.getHints")
+
+        return Button { useHint(for: round) } label: {
+            Label(title, systemImage: "lightbulb.fill")
+                .font(.cozy(16).weight(.bold))
+                .foregroundStyle(Color.ink)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 8)
+                .frame(minHeight: 44)
+                .paperCard(radius: 22)
+        }
+        .buttonStyle(.plain)
+        .disabled(used)
+        .opacity(used ? 0.5 : 1)
+        .accessibilityHint(L("play.quiz.hintExplained"))
+    }
+
+    private var nextButton: some View {
+        Button { nextRound() } label: {
+            Text(L("play.quiz.next"))
+                .font(.display(20))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.vertical, 6)
+                .foregroundStyle(Color.plum)
+                .background(Color.sunrise, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(Color.cream)
     }
 
     private func mood(for round: QuizRound) -> PipMood {
@@ -143,10 +199,10 @@ struct QuizView: View {
         return round.isCorrect(picked) ? .excited : .happy
     }
 
-    private func message(for round: QuizRound) -> String {
-        guard let picked else { return "Who could that be?" }
-        if round.isCorrect(picked) { return "You know that voice! It's \(round.answer.name)." }
-        return "Good try! That one was \(round.answer.name)."
+    private func message(for round: QuizRound, picked: SoundItem?) -> String {
+        guard let picked else { return L("play.quiz.who") }
+        let name: String = library.name(round.answer)
+        return round.isCorrect(picked) ? L("play.quiz.right", name) : L("play.quiz.wrong", name)
     }
 
     // MARK: - Game
@@ -155,47 +211,60 @@ struct QuizView: View {
         player.isPlaying && player.current?.id == item.id
     }
 
+    /// Before the answer a full listen must not count, so the player is told to keep it secret.
+    private func play(_ item: SoundItem) {
+        let mode: ListenMode = picked == nil ? .secret : .collect
+        player.play(item, mode: mode)
+    }
+
+    /// Stops only this game's own sound.
+    private func stopSound() {
+        if let answer = round?.answer, player.current?.id == answer.id { player.stop() }
+    }
+
     private func choose(_ option: SoundItem, in round: QuizRound) {
         guard picked == nil else { return }
         player.stop()
-        restoreCollecting()
         played += 1
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
             picked = option
         }
         if round.isCorrect(option) {
             guessed += 1
-            soundBook.guessedRight(round.answer)
+            game.guessedRight(round.answer)
         }
-        UIAccessibility.post(notification: .announcement, argument: message(for: round))
+        announce(message(for: round, picked: option))
+    }
+
+    /// Takes two wrong answers away for one hint, or offers more hints when there are none.
+    private func useHint(for round: QuizRound) {
+        guard picked == nil, removed.isEmpty else { return }
+        guard game.useHint() else {
+            player.pause()
+            showPaywall = true
+            return
+        }
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+            removed = Quiz.hintRemovals(for: round)
+        }
+        announce(L("play.quiz.hintUsed"))
     }
 
     private func nextRound() {
+        guard let new = Quiz.makeRound(from: pool, avoiding: round?.answer) else {
+            stopSound()
+            round = nil
+            picked = nil
+            return
+        }
         player.stop()
-        // Prefer critters already in the Sound Book, if there are enough of them.
-        let collected = pool.filter { soundBook.book.record(for: $0.id) != nil }
-        let source = Quiz.canPlay(collected) ? collected : pool
-        guard let new = Quiz.makeRound(from: source, avoiding: round?.answer) else { return }
         picked = nil
+        removed = []
         round = new
-        play(new.answer)
+        player.play(new.answer, mode: .secret)
     }
 
-    /// Before an answer, a full listen must not collect (the celebration would give it away).
-    private func play(_ item: SoundItem) {
-        if picked == nil { holdCollecting() } else { restoreCollecting() }
-        player.play(item)
-    }
-
-    private func holdCollecting() {
-        guard let handler = player.onFinished else { return }
-        heldHandler = handler
-        player.onFinished = nil
-    }
-
-    private func restoreCollecting() {
-        guard let handler = heldHandler else { return }
-        player.onFinished = handler
-        heldHandler = nil
+    private func announce(_ text: String) {
+        UIAccessibility.post(notification: .announcement, argument: text)
     }
 }
