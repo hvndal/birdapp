@@ -1,0 +1,19 @@
+name: Build sound catalog
+
+on:
+  workflow_dispatch:
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build catalog
+        env:
+          CONTACT: ${{ github.repository }}
+          OPENVERSE_TOKEN: ${{ secrets.OPENVERSE_TOKEN }}
+        run: python3 tools/build_catalog.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: App/Resources/catalog.json

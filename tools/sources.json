@@ -1,0 +1,26 @@
+{
+  "_note": "Category names are best guesses and UNVERIFIED. The script prints every category it cannot find; edit this file to fix them. Browse https://commons.wikimedia.org/wiki/Category:Sounds_of_animals to discover real ones.",
+  "commons": {
+    "birds":     ["Category:Sounds of birds"],
+    "mammals":   ["Category:Sounds of mammals"],
+    "animals":   ["Category:Sounds of animals", "Category:Sounds of domestic animals"],
+    "insects":   ["Category:Sounds of insects"],
+    "arachnids": ["Category:Sounds of arachnids"],
+    "frogs":     ["Category:Sounds of amphibians", "Category:Sounds of frogs"],
+    "ocean":     ["Category:Sounds of marine mammals", "Category:Sounds of whales"],
+    "fantasy":   []
+  },
+  "openverse": {
+    "_note": "Optional. Searches CC0/public-domain/CC BY audio. Set OPENVERSE_TOKEN for higher rate limits.",
+    "fantasy":   ["dragon roar", "monster growl", "fantasy creature", "mythical beast"],
+    "arachnids": ["spider hiss", "tarantula", "scorpion"],
+    "birds":     [],
+    "mammals":   [],
+    "animals":   [],
+    "insects":   [],
+    "frogs":     [],
+    "ocean":     []
+  },
+  "per_category_limit": 40,
+  "subcategory_depth": 1
+}
