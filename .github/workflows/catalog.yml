@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  actions: write # to start the iOS build after committing
 
 concurrency:
   group: catalog-${{ github.ref }}
@@ -51,6 +50,3 @@ jobs:
           git commit -m "Update sound catalog" -- App/Resources/catalog.json
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
-          # Pushes made with GITHUB_TOKEN do not trigger workflows, so start the build.
-          gh workflow run ios.yml --ref "$GITHUB_REF_NAME" \
-            || echo "::warning::Could not start the iOS build; run it from the Actions tab."

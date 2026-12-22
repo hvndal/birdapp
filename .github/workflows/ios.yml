@@ -1,8 +1,7 @@
 name: iOS build
 
+# Manual only for now: the iOS build is deferred.
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
