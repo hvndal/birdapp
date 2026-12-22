@@ -1,11 +1,26 @@
-import SwiftUI
+import Foundation
 
-/// Home-screen categories. Order here is the order on screen.
-enum SoundCategory: String, CaseIterable, Codable, Identifiable {
+/// The eight habitats. rawValue is what catalog.json stores, so don't rename cases.
+enum SoundCategory: String, CaseIterable, Codable, Identifiable, Sendable {
     case birds, mammals, animals, insects, arachnids, frogs, ocean, fantasy
 
     var id: String { rawValue }
 
+    /// Cozy place name shown big on screen.
+    var habitat: String {
+        switch self {
+        case .birds: "Meadow"
+        case .mammals: "Forest"
+        case .animals: "Barnyard"
+        case .insects: "Garden"
+        case .arachnids: "Cobweb Nook"
+        case .frogs: "Pond"
+        case .ocean: "Shore"
+        case .fantasy: "Dreamland"
+        }
+    }
+
+    /// Plain category name shown under the habitat.
     var title: String {
         switch self {
         case .birds: "Birds"
@@ -21,47 +36,20 @@ enum SoundCategory: String, CaseIterable, Codable, Identifiable {
 
     var tagline: String {
         switch self {
-        case .birds: "Dawn chorus & night calls"
+        case .birds: "Dawn chorus and night calls"
         case .mammals: "Howls, roars and squeaks"
-        case .animals: "Farm, pets & friends"
+        case .animals: "Farm, pets and friends"
         case .insects: "Buzz, chirp, drone"
         case .arachnids: "Eight legs, rare sounds"
         case .frogs: "Ribbits and peepers"
         case .ocean: "Whales, seals, splashes"
-        case .fantasy: "Dragons & made-up things"
-        }
-    }
-
-    var emoji: String {
-        switch self {
-        case .birds: "🐦"
-        case .mammals: "🦊"
-        case .animals: "🐄"
-        case .insects: "🦗"
-        case .arachnids: "🕷️"
-        case .frogs: "🐸"
-        case .ocean: "🐋"
-        case .fantasy: "🐉"
-        }
-    }
-
-    /// Two or three colours used for the card and its wave.
-    var colors: [Color] {
-        switch self {
-        case .birds: [.cyan, .blue, .indigo]
-        case .mammals: [.orange, .red, .pink]
-        case .animals: [.yellow, .orange, .brown]
-        case .insects: [.green, .mint, .yellow]
-        case .arachnids: [.purple, .indigo, .pink]
-        case .frogs: [.mint, .green, .teal]
-        case .ocean: [.teal, .blue, .cyan]
-        case .fantasy: [.pink, .purple, .orange]
+        case .fantasy: "Dragons and made-up things"
         }
     }
 }
 
 /// One playable recording. Everything needed for legal attribution is stored with it.
-struct SoundItem: Codable, Identifiable, Hashable {
+struct SoundItem: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let name: String
     let scientificName: String?
@@ -77,18 +65,17 @@ struct CatalogFile: Codable {
 }
 
 /// Only these licences may ever ship. Anything NC, ND, SA or unknown is rejected.
+/// Mirrored by license_allowed() in tools/build_catalog.py.
 enum LicensePolicy {
     static func isAllowed(_ license: String) -> Bool {
         let tokens = license.lowercased()
             .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
             .map(String.init)
-        if tokens.isEmpty { return false }
+        guard let first = tokens.first else { return false }
         if tokens.contains("nc") || tokens.contains("nd") || tokens.contains("sa") { return false }
-        if tokens.first == "cc0" { return true }
+        if first == "cc0" || first == "pd" { return true }
         if tokens.contains("public") && tokens.contains("domain") { return true }
-        if tokens == ["pd"] || tokens.first == "pd" { return true }
-        if tokens.count >= 2 && tokens[0] == "cc" && tokens[1] == "by" { return true }
-        return false
+        return tokens.count >= 2 && first == "cc" && tokens[1] == "by"
     }
 }
 
@@ -102,6 +89,7 @@ enum CatalogLoader {
 
     static func decode(_ data: Data) -> [SoundItem] {
         guard let file = try? JSONDecoder().decode(CatalogFile.self, from: data) else { return [] }
-        return file.sounds.filter { LicensePolicy.isAllowed($0.license) }
+        var seen = Set<String>()
+        return file.sounds.filter { LicensePolicy.isAllowed($0.license) && seen.insert($0.id).inserted }
     }
 }
