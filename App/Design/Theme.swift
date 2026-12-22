@@ -15,6 +15,8 @@ extension Color {
     static let cream = adaptive(light: 0xFFF6E5, dark: 0x231C33)
     static let paper = adaptive(light: 0xFFFDF7, dark: 0x322847)
     static let ink = adaptive(light: 0x3A2E2A, dark: 0xFFF1DC)
+    /// Text and control tint: readable on cream and paper. Matches the AccentColor asset.
+    static let terracotta = adaptive(light: 0xA8461F, dark: 0xFFB347)
     static let plum = Color(hex: 0x3B2F5C)
     static let sunrise = Color(hex: 0xFFB347)
     static let peach = Color(hex: 0xFF8A7A)
@@ -38,6 +40,13 @@ extension SoundCategory {
     }
 }
 
+extension SoundCategory {
+    /// For glyphs and strokes on cream or paper: the deep shade in light mode, the pale one in dark.
+    var foreground: Color {
+        Color(UIColor { UIColor(colors[$0.userInterfaceStyle == .dark ? 0 : 2]) })
+    }
+}
+
 extension Font {
     /// Display face (Sniglet) and body face (Quicksand). Both scale with Dynamic Type.
     /// If the font files are missing, iOS falls back to the system font.
@@ -46,7 +55,7 @@ extension Font {
     }
 
     static func cozy(_ size: CGFloat = 17, relativeTo style: Font.TextStyle = .body) -> Font {
-        .custom("Quicksand", size: size, relativeTo: style)
+        .custom("Quicksand", size: size, relativeTo: style).weight(.medium)
     }
 }
 

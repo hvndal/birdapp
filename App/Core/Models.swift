@@ -58,6 +58,8 @@ struct SoundItem: Codable, Identifiable, Hashable, Sendable {
     let license: String       // e.g. "CC BY 4.0", "CC0", "Public domain"
     let author: String
     let sourceURL: URL        // page where the recording lives
+    var licenseURL: URL? = nil        // licence deed; CC BY requires a link to it
+    var originalTitle: String? = nil  // the work's title as its author published it
 }
 
 struct CatalogFile: Codable {
@@ -68,15 +70,12 @@ struct CatalogFile: Codable {
 /// Mirrored by license_allowed() in tools/build_catalog.py.
 enum LicensePolicy {
     static func isAllowed(_ license: String) -> Bool {
-        let tokens = license.lowercased()
-            .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
-            .map(String.init)
-        guard let first = tokens.first else { return false }
-        if tokens.contains("nc") || tokens.contains("nd") || tokens.contains("sa") { return false }
-        if first == "cc0" || first == "pd" { return true }
-        if tokens.contains("public") && tokens.contains("domain") { return true }
-        return tokens.count >= 2 && first == "cc" && tokens[1] == "by"
+        license.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
     }
+
+    /// The whole string must match. Country-limited "PD-US" and spelled-out restrictions do not.
+    private static let pattern =
+        #"\A(cc0([ -]1\.0)?|public domain|pd|cc[ -]by[ -][1-4]\.[0-9]([ -](?!nc|nd|sa)([a-z]{2}|igo|scotland))?)\z"#
 }
 
 enum CatalogLoader {

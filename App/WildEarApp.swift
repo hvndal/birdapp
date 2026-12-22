@@ -29,7 +29,7 @@ struct WildEarApp: App {
                 .environmentObject(player)
                 .environmentObject(soundBook)
                 .font(.cozy())
-                .tint(Color.peach)
+                .tint(Color.terracotta)
                 .onAppear {
                     player.onFinished = { [weak soundBook] item in soundBook?.finishedListening(to: item) }
                 }

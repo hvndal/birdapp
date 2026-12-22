@@ -5,9 +5,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-test:
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
@@ -17,12 +25,66 @@ jobs:
       - name: Pick a simulator
         id: sim
         run: |
-          NAME=$(xcrun simctl list devices available | grep -m1 -o 'iPhone [0-9A-Za-z ]*' | sed 's/ *$//')
-          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          UDID=$(python3 - "$SDK" "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          sdk = tuple(int(x) for x in sys.argv[1].split(".")[:2])
+          found = []
+          for runtime, devices in json.load(open(sys.argv[2]))["devices"].items():
+              m = re.search(r"SimRuntime\.iOS-(\d+)-(\d+)", runtime)
+              if not m:
+                  continue
+              version = (int(m[1]), int(m[2]))
+              for d in devices:
+                  if d["name"].startswith("iPhone") and d.get("isAvailable", True):
+                      # Prefer runtimes this Xcode's SDK supports, then the newest.
+                      found.append((version <= sdk, version, d["name"], d["udid"]))
+          if not found:
+              sys.exit("No available iPhone simulator")
+          best = max(found)
+          print(f"Using {best[2]} (iOS {best[1][0]}.{best[1][1]})", file=sys.stderr)
+          print(best[3])
+          PY
+          )
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
       - name: Build and test
         run: |
+          set -o pipefail
           xcodebuild test \
             -project WildEar.xcodeproj \
             -scheme WildEar \
-            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
-            CODE_SIGNING_ALLOWED=NO
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log
+      - name: Annotate errors
+        if: failure()
+        run: |
+          [ -f xcodebuild.log ] || exit 0
+          python3 - <<'PY'
+          import os, re
+          root = os.environ["GITHUB_WORKSPACE"] + "/"
+          def esc(s):
+              return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          seen = []
+          for line in open("xcodebuild.log", errors="replace"):
+              line = line.rstrip()
+              m = re.match(r"(/[^:]+):(\d+):(?:(\d+):)? (?:fatal )?error: (.*)", line)
+              if m:
+                  path = m[1].removeprefix(root)
+                  col = f",col={m[3]}" if m[3] else ""
+                  out = f"::error file={path},line={m[2]}{col}::{esc(m[4])}"
+              elif re.match(r"(?:xcodebuild: |ld: |clang: )?error: |.*: error: ", line):
+                  out = f"::error::{esc(line)}"
+              else:
+                  continue
+              if out not in seen:
+                  seen.append(out)
+                  print(out)
+          PY
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
+          if-no-files-found: ignore

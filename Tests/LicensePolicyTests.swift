@@ -10,6 +10,8 @@ final class LicensePolicyTests: XCTestCase {
 
     func testRejectedLicenses() {
         for license in ["CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY-SA 4.0", "CC BY-NC-SA 3.0",
+                        "CC BY NonCommercial 4.0", "CC BY-ShareAlike 3.0", "Not public domain",
+                        "PD-US", "CC BY", "CC BY 4.0 sa", "CC0 2.0",
                         "All rights reserved", "", "Unknown", "GFDL"] {
             XCTAssertFalse(LicensePolicy.isAllowed(license), license)
         }

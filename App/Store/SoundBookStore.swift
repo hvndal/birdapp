@@ -6,6 +6,8 @@ final class SoundBookStore: ObservableObject {
     @Published private(set) var book: SoundBook
     /// Set when a new critter is collected so the UI can celebrate, then cleared.
     @Published var newlyCollected: SoundItem?
+    /// While a card sheet is open it shows the celebration itself, so the root view must not.
+    @Published var isCardSheetOpen = false
 
     private let defaults: UserDefaults
     private let key = "soundbook.v1"

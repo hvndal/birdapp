@@ -1,26 +1,29 @@
 {
-  "_note": "Category names are best guesses and UNVERIFIED. The script prints every category it cannot find; edit this file to fix them. Browse https://commons.wikimedia.org/wiki/Category:Sounds_of_animals to discover real ones.",
+  "_note": "Commons categories checked through the MediaWiki API (2026-12). Keys are processed in this order and a file is used only once, so specific worlds (ocean, animals) come before broad ones (mammals). Commons has no arachnid or fantasy audio categories, so those come only from Openverse. The licence filter is applied to every file whatever its category.",
   "commons": {
-    "birds":     ["Category:Sounds of birds"],
-    "mammals":   ["Category:Sounds of mammals"],
-    "animals":   ["Category:Sounds of animals", "Category:Sounds of domestic animals"],
-    "insects":   ["Category:Sounds of insects"],
-    "arachnids": ["Category:Sounds of arachnids"],
-    "frogs":     ["Category:Sounds of amphibians", "Category:Sounds of frogs"],
-    "ocean":     ["Category:Sounds of marine mammals", "Category:Sounds of whales"],
+    "ocean":     ["Category:Audio files of Cetacea", "Category:Audio files of Balaenopteridae", "Category:Audio files of Delphinidae"],
+    "animals":   ["Category:Cat sounds", "Category:Audio files of Canis", "Category:Audio files of Bovidae", "Category:Audio files of Equidae", "Category:Audio files of Suidae", "Category:Audio files of Gallus"],
+    "frogs":     ["Category:Audio files of Anura", "Category:Sounds of Dutch amphibians (Odé Collection)", "Category:Audio files of Amphibia"],
+    "insects":   ["Category:Audio files of Insecta"],
+    "arachnids": [],
+    "birds":     ["Category:Audio files of Aves", "Category:Sounds of birds", "Category:Sounds of birds recorded in the Netherlands", "Category:Sounds of birds recorded in England", "Category:Sounds of birds recorded in the United States", "Category:Sounds of birds recorded in Australia", "Category:Sounds of birds recorded in India"],
+    "mammals":   ["Category:Audio files of Mammalia"],
     "fantasy":   []
   },
+  "exclude_subcategories": {
+    "mammals": ["Cetacea", "Delphinidae", "Balaenopter"]
+  },
   "openverse": {
-    "_note": "Optional. Searches CC0/public-domain/CC BY audio. Set OPENVERSE_TOKEN for higher rate limits.",
-    "fantasy":   ["dragon roar", "monster growl", "fantasy creature", "mythical beast"],
-    "arachnids": ["spider hiss", "tarantula", "scorpion"],
-    "birds":     [],
-    "mammals":   [],
-    "animals":   [],
-    "insects":   [],
-    "frogs":     [],
-    "ocean":     []
+    "_note": "Tops up thin categories with CC0 / public domain / CC BY audio. Each query gets an equal share of the free slots. OPENVERSE_TOKEN is optional.",
+    "ocean":     ["humpback whale song", "dolphin clicks", "seal barking", "orca call"],
+    "animals":   ["dog bark", "cat meow", "cow moo", "sheep bleat", "horse neigh", "pig oink", "goat bleat", "rooster crow"],
+    "frogs":     ["frog croak", "toad call", "spring peeper"],
+    "insects":   ["cricket chirp", "bee buzzing", "cicada"],
+    "arachnids": ["spider hiss", "tarantula", "rattling spider"],
+    "birds":     ["owl hoot", "songbird singing"],
+    "mammals":   ["wolf howl", "lion roar", "elephant trumpet", "monkey call"],
+    "fantasy":   ["dragon roar", "monster growl", "fantasy creature", "mythical beast"]
   },
   "per_category_limit": 40,
-  "subcategory_depth": 1
+  "subcategory_depth": 2
 }

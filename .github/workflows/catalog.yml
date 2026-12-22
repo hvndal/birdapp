@@ -2,18 +2,55 @@ name: Build sound catalog
 
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/vigilant-goldberg-ehnyz7]
+    paths:
+      - "tools/**"
+      - ".github/workflows/catalog.yml"
+
+permissions:
+  contents: write
+  actions: write # to start the iOS build after committing
+
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   catalog:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false # only the commit step gets the token
+      - name: Test the builder
+        run: python3 -m unittest discover -s tools -v
       - name: Build catalog
         env:
-          CONTACT: ${{ github.repository }}
+          CONTACT: https://github.com/${{ github.repository }}
           OPENVERSE_TOKEN: ${{ secrets.OPENVERSE_TOKEN }}
+          PYTHONUNBUFFERED: "1"
         run: python3 tools/build_catalog.py
       - uses: actions/upload-artifact@v4
         with:
           name: catalog
           path: App/Resources/catalog.json
+      - name: Commit the catalog if it changed
+        if: github.ref == 'refs/heads/claude/vigilant-goldberg-ehnyz7'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- App/Resources/catalog.json; then
+            echo "Catalog unchanged."
+            exit 0
+          fi
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update sound catalog" -- App/Resources/catalog.json
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          # Pushes made with GITHUB_TOKEN do not trigger workflows, so start the build.
+          gh workflow run ios.yml --ref "$GITHUB_REF_NAME" \
+            || echo "::warning::Could not start the iOS build; run it from the Actions tab."
