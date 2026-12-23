@@ -176,6 +176,7 @@
 "map.done" = "完了";
 "map.zoomIn" = "拡大";
 "map.zoomOut" = "縮小";
+"map.crt" = "レトロ画面エフェクト";
 "map.surprise" = "おまかせ";
 "map.surprise.found" = "%@はいかがですか？";
 "map.a11y.map" = "世界地図";

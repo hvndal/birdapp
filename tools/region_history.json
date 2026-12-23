@@ -1,0 +1,836 @@
+[
+ {
+  "id": "punjab",
+  "name": "Punjab",
+  "states": [
+   "Punjab",
+   "Chandigarh",
+   "Haryana"
+  ],
+  "tagline": "Land of rivers, shared by India and Pakistan",
+  "history": [
+   {
+    "when": "c. 2600–1900 BCE",
+    "text": "Harappan towns thrive. Harappa, now in Pakistan, gives the civilisation its name, while Rakhigarhi in today's Haryana was another large settlement."
+   },
+   {
+    "when": "326 BCE",
+    "text": "Alexander of Macedon defeats the local king Porus at the Battle of the Hydaspes, on the river now called the Jhelum."
+   },
+   {
+    "when": "1469",
+    "text": "Guru Nanak, founder of Sikhism, is born at Talwandi, today's Nankana Sahib in Pakistan."
+   },
+   {
+    "when": "1699",
+    "text": "At Anandpur, Guru Gobind Singh founds the Khalsa, a committed community of Sikhs. The occasion is linked with the spring festival of Vaisakhi."
+   },
+   {
+    "when": "1799–1849",
+    "text": "Ranjit Singh takes Lahore and builds the Sikh Empire, becoming Maharaja in 1801. After the Second Anglo-Sikh War, the British annex Punjab in 1849."
+   },
+   {
+    "when": "1919",
+    "text": "Troops under General Dyer fire on a crowd at Jallianwala Bagh in Amritsar. The official count was 379 dead; other estimates are higher. It deeply affects the independence movement."
+   },
+   {
+    "when": "1947",
+    "text": "Partition divides Punjab: the west joins Pakistan and the east joins India. Vast numbers of people are uprooted amid terrible violence."
+   },
+   {
+    "when": "1966",
+    "text": "Indian Punjab is reorganised. Haryana becomes a state, some hill areas join Himachal Pradesh, and Chandigarh becomes a union territory and shared capital."
+   }
+  ],
+  "wildlife": "Wetlands such as Harike, where the Beas and Sutlej meet, and Haryana's Sultanpur draw many waterbirds, including winter visitors. The black francolin, Indian grey hornbill and northern goshawk are the state birds of Haryana, Chandigarh and Punjab.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rakhigarhi",
+   "https://en.wikipedia.org/wiki/Battle_of_the_Hydaspes",
+   "https://en.wikipedia.org/wiki/Sikh_raj",
+   "https://www.worldhistory.org/Jallianwala_Bagh_Massacre/",
+   "https://en.wikipedia.org/wiki/Punjab_Reorganisation_Act,_1966",
+   "https://en.wikipedia.org/wiki/Harike_Wetland",
+   "https://rsis.ramsar.org/ris/2457",
+   "https://en.wikipedia.org/wiki/List_of_Indian_state_birds"
+  ]
+ },
+ {
+  "id": "kashmir-and-ladakh",
+  "name": "Kashmir and Ladakh",
+  "states": [
+   "Jammu and Kashmir",
+   "Ladakh"
+  ],
+  "tagline": "Mountain valleys and high cold deserts",
+  "history": [
+   {
+    "when": "c. 3000–1000 BCE",
+    "text": "People live at Burzahom, near present-day Srinagar, leaving a record of early village life from the New Stone Age onwards."
+   },
+   {
+    "when": "3rd century BCE to 8th century",
+    "text": "Buddhism reaches the Kashmir valley in Ashoka's time. Much later the Karkota dynasty flourishes, notably under King Lalitaditya in the 8th century."
+   },
+   {
+    "when": "1339–1586",
+    "text": "Shah Mir begins the valley's first Muslim ruling dynasty in 1339. In 1586 Kashmir becomes part of the Mughal Empire."
+   },
+   {
+    "when": "c. 1460–1842",
+    "text": "The Namgyal dynasty rules Ladakh, with Leh as its royal seat. Forces led by the Dogra general Zorawar Singh arrive in 1834, and Ladakh is annexed by 1842."
+   },
+   {
+    "when": "1846",
+    "text": "After the First Anglo-Sikh War, the Treaty of Amritsar places Kashmir under Gulab Singh, beginning a century of Dogra rule as a princely state."
+   },
+   {
+    "when": "1947–1949",
+    "text": "Amid a revolt in Poonch and an incursion by tribal fighters from Pakistan, the Maharaja accedes to India. India and Pakistan fight until a ceasefire on 1 January 1949. The region remains disputed."
+   },
+   {
+    "when": "2019",
+    "text": "An Act of India's Parliament reorganises the state into two union territories, Jammu and Kashmir, and Ladakh, effective 31 October."
+   }
+  ],
+  "wildlife": "Habitats range from forested valleys to Ladakh's high-altitude lakes and marshes. The kalij pheasant is the bird of Jammu and Kashmir, and the Tso Kar wetlands are an important breeding place for Ladakh's black-necked cranes.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burzahom_archaeological_site",
+   "https://en.wikipedia.org/wiki/History_of_Kashmir",
+   "https://en.wikipedia.org/wiki/Namgyal_dynasty_of_Ladakh",
+   "https://en.wikipedia.org/wiki/Zorawar_Singh_(Dogra_general)",
+   "https://en.wikipedia.org/wiki/1947_Poonch_rebellion",
+   "https://en.wikipedia.org/wiki/47_war",
+   "https://en.wikipedia.org/wiki/Jammu_and_Kashmir_Reorganisation_Act,_2019",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1683303",
+   "https://en.wikipedia.org/wiki/List_of_Indian_state_birds"
+  ]
+ },
+ {
+  "id": "himalayan-hills",
+  "name": "Himalayan hills",
+  "states": [
+   "Himachal Pradesh",
+   "Uttarakhand",
+   "Sikkim"
+  ],
+  "tagline": "Old hill kingdoms beneath high peaks",
+  "history": [
+   {
+    "when": "1642",
+    "text": "Phuntsog Namgyal is consecrated at Yuksom as the first Chogyal, or king, of Sikkim, beginning a dynasty that lasts more than three centuries."
+   },
+   {
+    "when": "1790–1816",
+    "text": "Gurkha forces from Nepal take Kumaon and later Garhwal. After the Anglo-Gurkha War, Kumaon and part of Garhwal pass to the British, while a Garhwal ruler continues at Tehri."
+   },
+   {
+    "when": "1861",
+    "text": "The Treaty of Tumlong between Sikkim and the British leaves the kingdom effectively a British protectorate."
+   },
+   {
+    "when": "1948–1971",
+    "text": "Many small hill states are brought together as Himachal Pradesh in 1948. The territory grows in 1966 and becomes a full state on 25 January 1971."
+   },
+   {
+    "when": "1973",
+    "text": "In Chamoli district, villagers begin the Chipko movement, known for hugging trees to protect their forests from felling."
+   },
+   {
+    "when": "1975",
+    "text": "After political upheaval and a referendum, whose conduct some have questioned, Sikkim's monarchy ends and Sikkim becomes a state of India."
+   },
+   {
+    "when": "2000",
+    "text": "A new state is formed from the hill region of Uttar Pradesh on 9 November. First called Uttaranchal, it is renamed Uttarakhand in 2007."
+   }
+  ],
+  "wildlife": "Mountain forests and meadows are home to the western tragopan, Himalayan monal and blood pheasant, the state birds of Himachal Pradesh, Uttarakhand and Sikkim. Great Himalayan and Khangchendzonga National Parks are World Heritage sites.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kingdom_of_Sikkim",
+   "https://en.wikipedia.org/wiki/Nepal_War",
+   "https://en.wikipedia.org/wiki/Kumaon_Kingdom",
+   "https://himachal.gov.in/en-IN/post-independence-period.html",
+   "https://en.wikipedia.org/wiki/Chipko",
+   "https://en.wikipedia.org/wiki/Uttarakhand_Day",
+   "https://greathimalayannationalpark.org/?p=412",
+   "https://whc.unesco.org/en/list/1513/kN7zbJ",
+   "https://en.wikipedia.org/wiki/List_of_Indian_state_birds"
+  ]
+ },
+ {
+  "id": "rajasthan",
+  "name": "Rajasthan",
+  "states": [
+   "Rajasthan"
+  ],
+  "tagline": "Desert forts, royal cities and wetlands",
+  "history": [
+   {
+    "when": "c. 2900 BCE",
+    "text": "Kalibangan, in northern Rajasthan, develops as a planned settlement. It later becomes a town of the Indus, or Harappan, civilisation."
+   },
+   {
+    "when": "c. 7th–12th century",
+    "text": "Several ruling houses, later known as Rajput, rise to power, including lines in Mewar and Ajmer. They shape the region's politics for centuries."
+   },
+   {
+    "when": "1303",
+    "text": "The great hill fort of Chittorgarh falls to Alauddin Khalji, Sultan of Delhi."
+   },
+   {
+    "when": "1576",
+    "text": "At Haldighati, a Mughal army led by Man Singh of Amber defeats the forces of Maharana Pratap of Mewar, but Pratap escapes capture."
+   },
+   {
+    "when": "1727",
+    "text": "Sawai Jai Singh II founds the planned city of Jaipur."
+   },
+   {
+    "when": "1818",
+    "text": "Jaisalmer, like other Rajput states of the time, makes a treaty with the British East India Company, while keeping its own ruler."
+   },
+   {
+    "when": "1948–1956",
+    "text": "Princely states join independent India and are combined in stages, taking the shape of present-day Rajasthan by 1 November 1956."
+   }
+  ],
+  "wildlife": "Desert National Park's dry country shelters the critically endangered great Indian bustard, the state bird, and hosts demoiselle cranes in winter. The wetlands of Keoladeo National Park are a famous World Heritage bird haven.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kalibangan",
+   "https://en.wikipedia.org/wiki/List_of_Rajput_dynasties_and_states",
+   "https://en.wikipedia.org/wiki/Siege_of_Chittorgarh_(1303)",
+   "https://www.wikiwand.com/en/articles/Battle_of_Haldighati",
+   "https://en.wikipedia.org/wiki/History_of_Jaipur",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Jaisalmer",
+   "https://rajras.in/ras/pre/rajasthan/history/formation/",
+   "https://en.wikipedia.org/wiki/Desert_National_Park",
+   "https://en.wikipedia.org/wiki/Keoladeo_National_Park",
+   "https://en.wikipedia.org/wiki/List_of_Indian_state_birds"
+  ]
+ },
+ {
+  "id": "delhi-and-the-gangetic-plain",
+  "name": "Delhi and the Gangetic plain",
+  "states": [
+   "Delhi",
+   "Uttar Pradesh"
+  ],
+  "tagline": "River plains and centuries of capitals",
+  "history": [
+   {
+    "when": "c. 6th–5th century BCE",
+    "text": "The Buddha gives his first sermon at Sarnath, near Varanasi; exact dates are debated. The lion capital Ashoka later set up there inspires India's State Emblem."
+   },
+   {
+    "when": "1206",
+    "text": "Qutb-ud-din Aibak becomes sultan, beginning what is known as the Delhi Sultanate. Delhi soon becomes its main seat of power."
+   },
+   {
+    "when": "1526",
+    "text": "Babur defeats Sultan Ibrahim Lodi at the First Battle of Panipat and founds the Mughal Empire."
+   },
+   {
+    "when": "17th century",
+    "text": "Shah Jahan builds the Taj Mahal at Agra in memory of Mumtaz Mahal, and in Delhi a new walled city, Shahjahanabad, with the Red Fort."
+   },
+   {
+    "when": "1857",
+    "text": "A major uprising against East India Company rule breaks out at Meerut and spreads to Delhi. The British retake Delhi, and direct Crown rule follows in 1858."
+   },
+   {
+    "when": "1911–1931",
+    "text": "The British announce that their capital will move from Calcutta to Delhi. New Delhi, designed chiefly by Edwin Lutyens with Herbert Baker, is inaugurated in 1931."
+   },
+   {
+    "when": "1950",
+    "text": "The United Provinces are renamed Uttar Pradesh."
+   }
+  ],
+  "wildlife": "Yamuna wetlands such as Okhla Bird Sanctuary, and the dry scrub of the Delhi Ridge, host many birds. The house sparrow is Delhi's state bird, and the tall sarus crane is Uttar Pradesh's.",
+  "sources": [
+   "https://orias.berkeley.edu/lion-capital-ashoka",
+   "https://www.worldhistory.org/article/493/the-dates-of-the-buddha/",
+   "https://en.wikipedia.org/wiki/Qutb_ud-Din_Aibak",
+   "https://en.wikipedia.org/wiki/First_Battle_of_Panipat",
+   "https://tajmahal.gov.in/maker-of-the-taj-mahal.aspx",
+   "https://www.nam.ac.uk/explore/indian-mutiny-1857-59",
+   "https://en.wikipedia.org/wiki/New_Delhi",
+   "https://nri.up.gov.in/article/en/uttar-pradesh-divas",
+   "https://datazone.birdlife.org/site/factsheet/okhla-bird-sanctuary-iba-india",
+   "https://en.wikipedia.org/wiki/List_of_Indian_state_birds"
+  ]
+ },
+ {
+  "id": "bihar-and-jharkhand",
+  "name": "Bihar and Jharkhand",
+  "states": [
+   "Bihar",
+   "Jharkhand"
+  ],
+  "tagline": "Ancient learning, forests and great rivers",
+  "history": [
+   {
+    "when": "c. 6th–5th century BCE",
+    "text": "Siddhartha Gautama attains enlightenment at Bodh Gaya and becomes known as the Buddha. Exact dates differ between traditions and scholars."
+   },
+   {
+    "when": "c. 321 BCE",
+    "text": "Chandragupta Maurya founds the Maurya Empire, ruled from Pataliputra, today's Patna. His grandson Ashoka later turns towards Buddhism."
+   },
+   {
+    "when": "5th century to c. 1200",
+    "text": "Nalanda flourishes as a great Buddhist centre of learning, drawing scholars for centuries. It suffers heavy destruction around 1200 and declines."
+   },
+   {
+    "when": "16th century",
+    "text": "Sher Shah Suri rises from Sasaram to rule much of northern India, rebuilding and extending the old route later known as the Grand Trunk Road."
+   },
+   {
+    "when": "1855–1900",
+    "text": "In 1855 Santhals led by Sidhu and Kanhu rise against exploitation under colonial rule. In 1899–1900 Birsa Munda leads the Ulgulan, an uprising tied to tribal land rights."
+   },
+   {
+    "when": "1917",
+    "text": "In Champaran, Gandhi leads his first satyagraha in India, a non-violent campaign supporting farmers made to grow indigo."
+   },
+   {
+    "when": "2000",
+    "text": "Jharkhand becomes a separate state from southern Bihar on 15 November, the birth anniversary of Birsa Munda."
+   }
+  ],
+  "wildlife": "The Ganga shelters river dolphins at Vikramshila sanctuary, while wetlands such as Kabartal in Bihar and Udhwa in Jharkhand attract waterbirds. The house sparrow is Bihar's state bird and the Asian koel is Jharkhand's.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gautama%20Buddha",
+   "https://ebsco.com/research-starters/history/chandragupta-maurya",
+   "https://en.wikipedia.org/wiki/Nalanda_mahavihara",
+   "https://en.wikipedia.org/wiki/Grand_Trunk_Road",
+   "https://en.wikipedia.org/wiki/Santal_revolt",
+   "https://en.banglapedia.org/index.php/Munda_Rebellion",
+   "https://en.wikipedia.org/wiki/Champaran_Satyagraha",
+   "https://jharkhand.gov.in/home/AboutState",
+   "https://datazone.birdlife.org/site/factsheet/vikramshila-gangetic-dolphin-sanctuary-iba-india",
+   "https://rsis.ramsar.org/ris/2436",
+   "https://rsis.ramsar.org/ris/2559",
+   "https://en.wikipedia.org/wiki/List_of_Indian_state_birds"
+  ]
+ },
+ {
+  "id": "bengal",
+  "name": "Bengal",
+  "states": [
+   "West Bengal"
+  ],
+  "tagline": "River delta of poets, traders and tigers",
+  "history": [
+   {
+    "when": "c. 750 CE",
+    "text": "Regional chiefs chose Gopala as ruler, beginning the Pala dynasty. The Palas supported great Buddhist centres of learning such as Nalanda, Vikramashila and Somapura, in today's Bihar and Bangladesh."
+   },
+   {
+    "when": "c. 1204",
+    "text": "Bakhtiyar Khalji captured Nadia from the Sena king Lakshmana Sena and went on to hold Gauda. A long period of rule by Muslim governors and sultans followed. Sena rule continued for a time in the southeast."
+   },
+   {
+    "when": "1352",
+    "text": "Shamsuddin Ilyas Shah brought three smaller sultanates under one government and took the title Shah of Bangalah, shaping an independent Bengal Sultanate."
+   },
+   {
+    "when": "1757 to 1765",
+    "text": "The East India Company won the Battle of Plassey in 1757. In 1765 the Mughal emperor granted it the right to collect revenue in Bengal, Bihar and Orissa."
+   },
+   {
+    "when": "1905 to 1911",
+    "text": "The British divided Bengal, citing its size. Many opposed this and boycotted British goods, while many Muslim leaders supported the new eastern province. The division was reversed in 1911."
+   },
+   {
+    "when": "1913",
+    "text": "Poet, songwriter and thinker Rabindranath Tagore received the Nobel Prize in Literature. Songs he wrote are the national anthems of India and Bangladesh."
+   },
+   {
+    "when": "1947",
+    "text": "Bengal was partitioned along religious lines, and many people moved across the new border. West Bengal joined India; East Bengal joined Pakistan and became independent Bangladesh in 1971."
+   }
+  ],
+  "wildlife": "West Bengal stretches from the oak and rhododendron forests of the Darjeeling hills to the Sundarbans mangroves, home of the Bengal tiger. The white-throated kingfisher is the state bird.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/History_of_Bengal",
+   "https://en.wikipedia.org/wiki/Pala_Empire",
+   "https://en.banglapedia.org/index.php/Bakhtiyar_Khalji",
+   "https://en.banglapedia.org/index.php/Laksmanasena",
+   "https://en.wikipedia.org/wiki/Treaty_of_Allahabad",
+   "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)",
+   "https://en.wikipedia.org/wiki/Rabindranath_Tagore",
+   "https://en.wikipedia.org/wiki/West_Bengal"
+  ]
+ },
+ {
+  "id": "northeast",
+  "name": "Northeast",
+  "states": [
+   "Assam",
+   "Arunachal Pradesh",
+   "Nagaland",
+   "Manipur",
+   "Mizoram",
+   "Tripura",
+   "Meghalaya"
+  ],
+  "tagline": "Seven states of hills, rivers and rainforest",
+  "history": [
+   {
+    "when": "4th century",
+    "text": "Pushyavarman founded the Varman dynasty of Kamarupa, an early kingdom centred in Assam. Kamarupa is named as a frontier kingdom in the Allahabad pillar inscription of the Gupta ruler Samudragupta."
+   },
+   {
+    "when": "1228",
+    "text": "Sukaphaa, a Shan (Tai) prince, founded the Ahom kingdom in the Brahmaputra valley. It lasted for about six centuries, until 1826."
+   },
+   {
+    "when": "1671",
+    "text": "At the Battle of Saraighat, fought on the Brahmaputra, Ahom forces led by Lachit Borphukan defeated a Mughal army."
+   },
+   {
+    "when": "1826",
+    "text": "The Treaty of Yandabo ended the First Anglo-Burmese War and brought Assam under British control. Commercial tea growing developed from the 1830s."
+   },
+   {
+    "when": "1944",
+    "text": "British and Indian troops halted a Japanese advance at Kohima, part of a wider campaign around Imphal in which the Indian National Army fought alongside Japan."
+   },
+   {
+    "when": "1949",
+    "text": "The princely states of Manipur and Tripura joined the Indian Union under merger agreements signed that year. The way Manipur's agreement was obtained is still disputed."
+   },
+   {
+    "when": "1963 to 1987",
+    "text": "Nagaland became a state in 1963. Manipur, Meghalaya and Tripura followed in 1972, and Arunachal Pradesh and Mizoram in 1987."
+   }
+  ],
+  "wildlife": "Forests, wetlands and river grasslands shelter the one-horned rhino and birds such as hornbills, the white-winged wood duck and Blyth's tragopan. Amur falcons stop over in Nagaland each year on their long migration.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pushyavarman",
+   "https://en.wikipedia.org/wiki/Battle_of_Saraighat",
+   "https://en.wikipedia.org/wiki/Treaty_of_Yandabo",
+   "https://industries.assam.gov.in/node/89212",
+   "https://www.cwgc.org/stories/themes/kohima-and-imphal/",
+   "https://en.wikipedia.org/wiki/Battles_and_operations_of_the_Indian_National_Army",
+   "https://satp.org/document/paper-acts-and-oridinances/manipur-merger-agreement-1949",
+   "https://en.wikipedia.org/wiki/Bodhchandra_Singh",
+   "https://en.wikipedia.org/wiki/Tripura_Merger_Agreement",
+   "https://en.wikipedia.org/wiki/Northeast_India",
+   "https://en.wikipedia.org/wiki/Blyth%27s_tragopan",
+   "https://en.wikipedia.org/wiki/White-winged_duck",
+   "https://www.cms.int/node/1034"
+  ]
+ },
+ {
+  "id": "odisha-chhattisgarh",
+  "name": "Odisha and Chhattisgarh",
+  "states": [
+   "Odisha",
+   "Chhattisgarh",
+   "Andaman and Nicobar"
+  ],
+  "tagline": "Temple coasts, deep forests and far islands",
+  "history": [
+   {
+    "when": "c. 261 BCE",
+    "text": "The Mauryan emperor Ashoka conquered Kalinga, in and around today's Odisha, in a war with heavy loss of life. His edicts express remorse for the suffering it caused."
+   },
+   {
+    "when": "c. 1st century BCE",
+    "text": "King Kharavela ruled Kalinga. His long inscription at the Hathigumpha cave near Bhubaneswar is the main record of his reign; scholars still debate its exact date."
+   },
+   {
+    "when": "6th to 8th century",
+    "text": "In Dakshina Kosala, much of it today's Chhattisgarh, Sirpur served as a capital for the Sharabhapuriya and then the Panduvamshi rulers. Their exact dates are uncertain."
+   },
+   {
+    "when": "12th to 13th century",
+    "text": "Under the Eastern Ganga dynasty, Anantavarman Chodaganga built the Jagannath temple at Puri, and Narasimhadeva I later built the Sun Temple at Konark."
+   },
+   {
+    "when": "1858 to 1906",
+    "text": "After the 1857 uprising, the British set up a penal colony at Port Blair in the Andamans, long home to Indigenous peoples, who suffered badly from colonial contact. The Cellular Jail was built from 1896 to 1906."
+   },
+   {
+    "when": "1936",
+    "text": "Orissa, now Odisha, became a separate province, drawn largely around where Odia was spoken. Many princely states merged into it after independence."
+   },
+   {
+    "when": "2000",
+    "text": "Chhattisgarh became a separate state on 1 November, formed from the southeastern part of Madhya Pradesh, with Raipur as its capital."
+   }
+  ],
+  "wildlife": "Chilika lagoon draws huge flocks of wintering waterbirds, and the Indian roller is Odisha's state bird. Chhattisgarh's sal forests are linked with its state bird, the hill myna, while the Narcondam hornbill lives on just one small island in the Andamans.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kalinga_War",
+   "https://odisha.gov.in/odisha-profile/ancient",
+   "https://en.wikipedia.org/wiki/Sharabhapuriya_dynasty",
+   "https://en.wikipedia.org/wiki/Panduvamshis_of_Dakshina_Kosala",
+   "https://en.wikipedia.org/wiki/Anantavarman_Chodaganga",
+   "https://www.worldhistory.org/Konark_Sun_Temple",
+   "https://en.wikipedia.org/wiki/Cellular_Jail",
+   "https://www.refworld.org/reference/countryrep/mrgi/2008/en/107304",
+   "https://en.wikipedia.org/wiki/Orissa_Province",
+   "https://www.indiacode.nic.in/bitstream/123456789/1992/1/A2000-28.pdf",
+   "https://datazone.birdlife.org/site/factsheet/nalabana-bird-sanctuary-(chilika-lake)-iba-india",
+   "https://en.wikipedia.org/wiki/Indian_roller",
+   "https://india.mongabay.com/2021/02/efforts-on-to-protect-chattisgarhs-state-bird-the-common-hill-mynah-from-extinction/",
+   "https://datazone.birdlife.org/species/factsheet/narcondam-hornbill-rhyticeros-narcondami/text"
+  ]
+ },
+ {
+  "id": "central-india",
+  "name": "Central India",
+  "states": [
+   "Madhya Pradesh"
+  ],
+  "tagline": "Painted rocks, great temples and sal forests",
+  "history": [
+   {
+    "when": "Prehistory",
+    "text": "People painted animals and scenes of life in the rock shelters of Bhimbetka. Estimates of the oldest paintings' age vary widely, from about 10,000 to as much as 40,000 years. It is now a World Heritage Site."
+   },
+   {
+    "when": "3rd century BCE",
+    "text": "The Mauryan emperor Ashoka commissioned the Great Stupa at Sanchi. Later enlarged, it remains one of India's best-known Buddhist monuments."
+   },
+   {
+    "when": "c. 885 to 1000",
+    "text": "Chandela rulers oversaw the building of most of the temples at Khajuraho, famous for their detailed stone carving. About 25 of an estimated 85 survive."
+   },
+   {
+    "when": "c. 1010 to 1055",
+    "text": "King Bhoja of the Paramara dynasty ruled Malwa from Dhar. A noted patron of learning and the arts, he made his capital a centre of scholarship."
+   },
+   {
+    "when": "1550 to 1564",
+    "text": "Rani Durgavati, born a Chandel and married into a Gond royal family, ruled as regent for her young son. She died in 1564 while resisting a Mughal invasion."
+   },
+   {
+    "when": "1767 to 1795",
+    "text": "Ahilyabai Holkar ruled the Holkar state from Maheshwar. She is remembered for building temples, wells and rest houses, and for supporting weavers."
+   },
+   {
+    "when": "1956",
+    "text": "Madhya Bharat, Vindhya Pradesh and Bhopal were among the areas merged into an enlarged Madhya Pradesh, with Bhopal as capital. Chhattisgarh became a separate state in 2000."
+   }
+  ],
+  "wildlife": "Sal and bamboo forests and open meadows in places such as Kanha support tigers, the swamp deer called barasingha, peafowl and hornbills. The Indian paradise flycatcher is the state bird.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bhimbetka_rock_shelters",
+   "https://en.wikipedia.org/wiki/Sanchi",
+   "https://en.wikipedia.org/wiki/Khajuraho_Group_of_Monuments",
+   "https://en.wikipedia.org/wiki/Bhoja",
+   "https://en.wikipedia.org/wiki/Rani_Durgavati",
+   "https://en.wikipedia.org/wiki/Ahilyabai_Holkar",
+   "https://en.wikipedia.org/wiki/Madhya_Pradesh_Day",
+   "https://en.wikipedia.org/wiki/Kanha_Tiger_Reserve"
+  ]
+ },
+ {
+  "id": "gujarat",
+  "name": "Gujarat",
+  "states": [
+   "Gujarat",
+   "Dadra and Nagar Haveli and Daman and Diu"
+  ],
+  "tagline": "Ancient harbours, stepwells and flamingo flats",
+  "history": [
+   {
+    "when": "c. 2600–1900 BCE",
+    "text": "Harappan settlements flourish here. Dholavira in Kutch built large reservoirs to hold water, while Lothal had carefully made brick drains and wells."
+   },
+   {
+    "when": "c. 940–1244 CE",
+    "text": "The Chaulukya, or Solanki, rulers govern from Anhilwara, today's Patan. The richly carved stepwell Rani ki Vav dates from the 11th century."
+   },
+   {
+    "when": "c. 1400–1573",
+    "text": "The Gujarat Sultanate rules independently of Delhi. Sultan Ahmad Shah I founds Ahmedabad, which becomes his capital in 1411."
+   },
+   {
+    "when": "1573 onwards",
+    "text": "The Mughal emperor Akbar takes Gujarat. Under Mughal rule, Surat grows into a leading port for trade across the seas."
+   },
+   {
+    "when": "16th century–1961",
+    "text": "Portugal holds Daman and Diu, and from the late 1700s Dadra and Nagar Haveli. Portuguese control of the latter ends in 1954, and all of these are part of India by the end of 1961."
+   },
+   {
+    "when": "1930",
+    "text": "Mahatma Gandhi's Salt March reaches the coastal village of Dandi, where on 6 April he makes salt in protest against the British salt law."
+   },
+   {
+    "when": "1960 and 2020",
+    "text": "Gujarat becomes a state on 1 May 1960 when Bombay State is divided. In 2020 the two western union territories merge into one."
+   }
+  ],
+  "wildlife": "Salt flats in the Rann of Kutch and wetlands such as Nal Sarovar host flamingos and many winter visitors, including cranes. The Greater Flamingo is Gujarat's state bird, and the tall Sarus Crane lives here too.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dholavira",
+   "https://en.wikipedia.org/wiki/Lothal",
+   "https://en.wikipedia.org/wiki/Chaulukya_dynasty",
+   "https://en.wikipedia.org/wiki/Gujarat_Sultanate",
+   "https://en.wikipedia.org/wiki/History_of_Gujarat",
+   "https://en.wikipedia.org/wiki/Salt_March",
+   "https://en.wikipedia.org/wiki/Dadra_and_Nagar_Haveli_and_Daman_and_Diu",
+   "https://en.wikipedia.org/wiki/Annexation_of_Dadra_and_Nagar_Haveli",
+   "https://en.wikipedia.org/wiki/Nal_Sarovar_Bird_Sanctuary",
+   "https://www.natureinfocus.in/animals/the-wetlands-of-gujarat",
+   "https://natureinfocus.in/animals/meet-the-official-bird-of-every-state-union-territory-of-india/"
+  ]
+ },
+ {
+  "id": "maharashtra-and-goa",
+  "name": "Maharashtra and Goa",
+  "states": [
+   "Maharashtra",
+   "Goa"
+  ],
+  "tagline": "Painted caves, hill forts and a green coast",
+  "history": [
+   {
+    "when": "c. 2nd century BCE onwards",
+    "text": "Early Buddhist caves are cut into the cliffs at Ajanta, probably around the Satavahana age. A second great burst of carving and painting comes around the 5th century CE."
+   },
+   {
+    "when": "8th century",
+    "text": "The Kailasa temple at Ellora, generally credited to the Rashtrakuta king Krishna I, is carved out of solid rock."
+   },
+   {
+    "when": "1510",
+    "text": "Portuguese forces under Afonso de Albuquerque take Goa from the Bijapur Sultanate, beginning about 450 years of Portuguese rule."
+   },
+   {
+    "when": "1674",
+    "text": "Shivaji is crowned Chhatrapati at Raigad Fort, formally establishing a Maratha kingdom that later grows into a wide empire."
+   },
+   {
+    "when": "1713–1818",
+    "text": "The Peshwas, or chief ministers, become the leading power among the Marathas, later ruling from Pune. In 1818 Peshwa Bajirao II surrenders to the British East India Company."
+   },
+   {
+    "when": "1960–1961",
+    "text": "Maharashtra becomes a state on 1 May 1960, after a campaign for a Marathi-speaking state. In December 1961, India takes control of Goa."
+   },
+   {
+    "when": "1987",
+    "text": "Goa becomes a full state of India, following a language movement in support of Konkani."
+   }
+  ],
+  "wildlife": "The forested Western Ghats run through both states and shelter birds such as the Malabar Grey Hornbill. The Yellow-footed Green Pigeon is Maharashtra's state bird, and the Flame-throated Bulbul is Goa's.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ajanta_Caves",
+   "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+   "https://en.wikipedia.org/wiki/History_of_Goa",
+   "https://en.wikipedia.org/wiki/Shivaji",
+   "https://en.wikipedia.org/wiki/Peshwa",
+   "https://en.wikipedia.org/wiki/Samyukta_Maharashtra_Movement",
+   "https://en.wikipedia.org/wiki/Konkani_language_agitation",
+   "https://en.wikipedia.org/wiki/Malabar_grey_hornbill",
+   "https://natureinfocus.in/animals/meet-the-official-bird-of-every-state-union-territory-of-india/"
+  ]
+ },
+ {
+  "id": "karnataka",
+  "name": "Karnataka",
+  "states": [
+   "Karnataka"
+  ],
+  "tagline": "Stone temples, Hampi's ruins and stork islands",
+  "history": [
+   {
+    "when": "c. 450 CE",
+    "text": "The Halmidi inscription, often linked to the Kadamba rulers, is an early record of the Kannada language being used for official purposes."
+   },
+   {
+    "when": "6th–8th centuries",
+    "text": "The Chalukyas of Badami rule a large part of the Deccan. In the 8th century the Rashtrakutas take over as the leading power."
+   },
+   {
+    "when": "12th century",
+    "text": "Under the Hoysalas, finely carved temples rise, including Chennakesava at Belur and Hoysaleswara at Halebidu."
+   },
+   {
+    "when": "1336–1646",
+    "text": "The Vijayanagara Empire rules from near today's Hampi at its height, under Krishnadevaraya. A major defeat at Talikota in 1565 leaves Hampi plundered, and the empire later fades."
+   },
+   {
+    "when": "1399–1799",
+    "text": "The Wadiyar family rules Mysore. In the later 1700s Hyder Ali and then Tipu Sultan hold power; after Tipu dies in 1799, a Wadiyar is restored to the throne under British oversight."
+   },
+   {
+    "when": "1956 and 1973",
+    "text": "Kannada-speaking areas are brought together in Mysore State in 1956. In 1973 the state takes the name Karnataka."
+   }
+  ],
+  "wildlife": "River islets at Ranganathittu are busy nesting grounds for Painted Storks, pelicans and ibises, while the Western Ghats offer rich forest. The Indian Roller is the state bird.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Halmidi_inscription",
+   "https://en.wikipedia.org/wiki/History_of_Karnataka",
+   "https://en.wikipedia.org/wiki/Hoysala_architecture",
+   "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "https://en.wikipedia.org/wiki/Ranganathittu_Bird_Sanctuary",
+   "https://natureinfocus.in/animals/meet-the-official-bird-of-every-state-union-territory-of-india/"
+  ]
+ },
+ {
+  "id": "kerala",
+  "name": "Kerala",
+  "states": [
+   "Kerala",
+   "Lakshadweep"
+  ],
+  "tagline": "Spice coast, backwaters and coral islands",
+  "history": [
+   {
+    "when": "3rd century BCE onwards",
+    "text": "Edicts of the emperor Ashoka mention the Chera rulers. In later centuries their port of Muziris sends pepper and other goods across the seas."
+   },
+   {
+    "when": "825 CE",
+    "text": "The Kollam Era, the starting point of the traditional Malayalam calendar, begins."
+   },
+   {
+    "when": "1498",
+    "text": "The Portuguese navigator Vasco da Gama reaches the Kozhikode coast by sea, opening a new chapter of European rivalry over the spice trade."
+   },
+   {
+    "when": "16th century–1908",
+    "text": "The Arakkal family of Kannur is granted islands in Lakshadweep in the mid-1500s. British rule later takes over the islands in stages."
+   },
+   {
+    "when": "1741",
+    "text": "King Marthanda Varma of Travancore defeats Dutch forces at Colachel, and Travancore grows into a powerful kingdom."
+   },
+   {
+    "when": "1924–1936",
+    "text": "The Vaikom Satyagraha campaigns for equal access to roads around a temple. In 1936 Travancore proclaims temple entry open to Hindus of all castes."
+   },
+   {
+    "when": "1956 and 1973",
+    "text": "Kerala is formed from most of Travancore-Cochin, with Malabar and Kasaragod. Lakshadweep becomes a separate union territory in 1956 and takes its present name in 1973."
+   }
+  ],
+  "wildlife": "Western Ghats forests such as Thattekad and Silent Valley are rich in birdlife, and the Great Hornbill is Kerala's state bird. In Lakshadweep, tiny Pitti islet is a nesting site for seabirds such as the Sooty Tern.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chera_dynasty",
+   "https://en.wikipedia.org/wiki/Kollam_Era",
+   "https://en.wikipedia.org/wiki/Lakshadweep",
+   "https://en.wikipedia.org/wiki/Arakkal_kingdom",
+   "https://en.wikipedia.org/wiki/Battle_of_Colachel",
+   "https://en.wikipedia.org/wiki/Vaikom_Satyagraha",
+   "https://en.wikipedia.org/wiki/Temple_Entry_Proclamation",
+   "https://en.wikipedia.org/wiki/Madras_State",
+   "https://en.wikipedia.org/wiki/Thattekad_Bird_Sanctuary",
+   "https://en.wikipedia.org/wiki/Silent_Valley_National_Park",
+   "https://thewire.in/environment/an-illegal-eggs-trade-is-threatening-the-seabirds-of-lakshadweep",
+   "https://natureinfocus.in/animals/meet-the-official-bird-of-every-state-union-territory-of-india/"
+  ]
+ },
+ {
+  "id": "tamil-nadu",
+  "name": "Tamil Nadu",
+  "states": [
+   "Tamil Nadu",
+   "Puducherry"
+  ],
+  "tagline": "Sangam poetry, great temples and bird wetlands",
+  "history": [
+   {
+    "when": "c. 300 BCE–300 CE",
+    "text": "The age linked with Sangam literature, classical Tamil poetry that tells of love, war, kings, trade and everyday life."
+   },
+   {
+    "when": "Around the 1st century CE",
+    "text": "At Arikamedu, near today's Puducherry, traders deal with the Roman world, as finds of pottery and wine jars show."
+   },
+   {
+    "when": "4th–9th centuries",
+    "text": "The Pallavas rule from Kanchipuram. Their port town Mamallapuram gains rock-cut monuments and, in the early 8th century, the Shore Temple."
+   },
+   {
+    "when": "985–1010",
+    "text": "The Chola king Rajaraja I comes to the throne in 985 and builds the great Brihadisvara Temple at Thanjavur, completed around 1010."
+   },
+   {
+    "when": "1639–1674",
+    "text": "The English East India Company gains land at Madras and builds Fort St George. The French later begin developing Pondicherry in the 1670s."
+   },
+   {
+    "when": "1954–1962",
+    "text": "French India's territories pass to Indian administration in 1954, and the legal transfer is completed in 1962."
+   },
+   {
+    "when": "1956–1969",
+    "text": "State borders are redrawn largely by language in 1956, and on 14 January 1969 Madras State is renamed Tamil Nadu."
+   }
+  ],
+  "wildlife": "Tree-filled wetlands at Vedanthangal draw nesting waterbirds, and coastal Point Calimere hosts flamingos. The Asian Emerald Dove is Tamil Nadu's state bird, and the Asian Koel is Puducherry's.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sangam_period",
+   "https://en.wikipedia.org/wiki/Arikamedu",
+   "https://en.wikipedia.org/wiki/Pallava_dynasty",
+   "https://en.wikipedia.org/wiki/Rajaraja_I",
+   "https://en.wikipedia.org/wiki/Fort_St._George,_India",
+   "https://en.wikipedia.org/wiki/French_India",
+   "https://en.wikipedia.org/wiki/Madras_State",
+   "https://en.wikipedia.org/wiki/Vedanthangal_Bird_Sanctuary",
+   "https://en.wikipedia.org/wiki/Point_Calimere_Wildlife_and_Bird_Sanctuary",
+   "https://natureinfocus.in/animals/meet-the-official-bird-of-every-state-union-territory-of-india/"
+  ]
+ },
+ {
+  "id": "andhra-and-telangana",
+  "name": "Andhra and Telangana",
+  "states": [
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "tagline": "Great stupas, Warangal gates and pearl-city tales",
+  "history": [
+   {
+    "when": "c. 230 BCE–220 CE",
+    "text": "The Satavahana dynasty holds sway in the Deccan (exact dates are debated). The great Buddhist stupa at Amaravati, begun earlier, is enlarged and adorned with fine stone carving."
+   },
+   {
+    "when": "1163–1323",
+    "text": "The Kakatiyas rule, later from Warangal, with Rudrama Devi among their best-known monarchs. Forces of the Delhi Sultanate take the kingdom in 1323."
+   },
+   {
+    "when": "1591",
+    "text": "Muhammad Quli Qutb Shah of the Golconda Sultanate founds the city of Hyderabad and has the Charminar built."
+   },
+   {
+    "when": "1687–1724",
+    "text": "The Mughal emperor Aurangzeb takes Golconda in 1687. In 1724 the Asaf Jahi line, known as the Nizams, begins its rule of the Deccan, later centred on Hyderabad."
+   },
+   {
+    "when": "1948",
+    "text": "Indian forces enter Hyderabad State in Operation Polo, and it becomes part of India. Many people, including many civilians, were killed during and after this time."
+   },
+   {
+    "when": "1953–1956",
+    "text": "Andhra State is formed from Telugu-speaking areas of Madras State in 1953. In 1956 it joins Telugu-speaking areas of Hyderabad to form Andhra Pradesh."
+   },
+   {
+    "when": "2014",
+    "text": "On 2 June, Telangana becomes a separate state. Hyderabad is set as a shared capital for up to ten years."
+   }
+  ],
+  "wildlife": "Kolleru, a large lake between the Godavari and Krishna deltas, attracts pelicans, storks and ibises. The Indian Roller is Telangana's state bird, and the Rose-ringed Parakeet is Andhra Pradesh's.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/History_of_Andhra_Pradesh",
+   "https://en.wikipedia.org/wiki/Amaravati_Stupa",
+   "https://en.wikipedia.org/wiki/Kakatiya_dynasty",
+   "https://en.wikipedia.org/wiki/Hyderabad",
+   "https://en.wikipedia.org/wiki/Annexation_of_Hyderabad",
+   "https://www.deccanherald.com/amp/story/india%2Ftelangana%2Fhyderabad-ceases-to-be-common-capital-of-telangana-andhra-pradesh-3048375",
+   "https://en.wikipedia.org/wiki/Kolleru_Lake",
+   "https://natureinfocus.in/animals/meet-the-official-bird-of-every-state-union-territory-of-india/"
+  ]
+ }
+]

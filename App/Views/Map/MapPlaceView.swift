@@ -62,6 +62,7 @@ struct MapPlaceView: View {
     private var title: String {
         switch place {
         case .country(let code): countryName(code)
+        case .region(let region): region.name
         case .sea: L("map.sea.title")
         case .dreamland: isHidden ? L("map.dreamland.mystery") : L("map.dreamland.title")
         }
@@ -95,6 +96,7 @@ struct MapPlaceView: View {
         let items = place.sounds(in: library)
         header(items)
         if let country = mapCountry { fogCard(country) }
+        if case .region(let region) = place { historyCard(region) }
         if items.isEmpty {
             Text(L("map.noCritters"))
                 .font(.cozy())
@@ -140,6 +142,40 @@ struct MapPlaceView: View {
         .frame(maxWidth: .infinity)
         .padding(16)
         .paperCard(radius: 20)
+    }
+
+    // MARK: - History
+
+    /// Written in English for now, and marked so VoiceOver reads it that way.
+    private func historyCard(_ region: Region) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(verbatim: region.tagline)
+                .font(.display(20, relativeTo: .title3))
+            ForEach(region.history, id: \.self) { moment in
+                HStack(alignment: .top, spacing: 12) {
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(Color.terracotta)
+                        .frame(width: 4)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(verbatim: moment.when)
+                            .font(.cozy(14, relativeTo: .footnote).weight(.bold))
+                            .foregroundStyle(Color.terracotta)
+                        Text(verbatim: moment.text)
+                            .font(.cozy(16, relativeTo: .body))
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityElement(children: .combine)
+            }
+            Text(verbatim: region.wildlife)
+                .font(.cozy(15, relativeTo: .subheadline))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .paperCard(radius: 20)
+        .environment(\.layoutDirection, .leftToRight)
+        .environment(\.locale, Locale(identifier: "en"))
     }
 
     // MARK: - Fog

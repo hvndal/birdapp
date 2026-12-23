@@ -19,13 +19,17 @@ struct GlobeState: Encodable, Equatable {
     var pins: [GlobePin] = []
     /// The country whose border glows.
     var selected: String?
+    /// The region whose border glows.
+    var region: String?
+    /// The old-television look.
+    var crt = true
     var paused = true
     var still = false
 }
 
 enum GlobeTap {
     case pin(String)
-    case point(lon: Double, lat: Double)
+    case point(lon: Double, lat: Double, zoom: Double)
 }
 
 /// The renderer lives in world.html (built from docs/brand/world). This holds the web view,
@@ -35,10 +39,19 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
     var onTap: ((GlobeTap) -> Void)?
     private(set) var webView: WKWebView?
     private var countries: [MapCountry] = []
+    private var regions: [Region] = []
     private var state = GlobeState()
     private var isReady = false
     /// Where the camera was last sent, kept so a page that is still loading can be turned there.
     private var target: (lon: Double, lat: Double, span: Double)?
+
+    private struct Outline: Encodable {
+        let id: String
+        let n: String
+        let country: String
+        let ctr: [Double]
+        let r: [[[Double]]]
+    }
 
     private struct Land: Encodable {
         let c: String
@@ -47,9 +60,10 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
         let r: [[[Double]]]
     }
 
-    func makeWebView(countries: [MapCountry]) -> WKWebView {
+    func makeWebView(countries: [MapCountry], regions: [Region]) -> WKWebView {
         if let webView { return webView }
         self.countries = countries
+        self.regions = regions
         let configuration = WKWebViewConfiguration()
         configuration.userContentController.add(WeakHandler(self), name: "world")
         let view = WKWebView(frame: .zero, configuration: configuration)
@@ -107,13 +121,17 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
             isReady = true
             let lands = countries.map { Land(c: $0.code, n: countryName($0.code), ctr: $0.center, r: $0.rings) }
             if let text = json(lands) { run("window.app.world(\(text))") }
+            let outlines = regions.map {
+                Outline(id: $0.id, n: $0.name, country: $0.country, ctr: $0.center, r: $0.rings)
+            }
+            if let text = json(outlines) { run("window.app.regions(\(text))") }
             sendState()
             if let target { fly(lon: target.lon, lat: target.lat, span: target.span) }
         case "pin":
             if let id = body["id"] as? String { onTap?(.pin(id)) }
         case "tap":
             if let lon = body["lon"] as? Double, let lat = body["lat"] as? Double {
-                onTap?(.point(lon: lon, lat: lat))
+                onTap?(.point(lon: lon, lat: lat, zoom: body["zoom"] as? Double ?? 1))
             }
         case "lost":
             load()
@@ -141,9 +159,10 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
 struct GlobeView: UIViewRepresentable {
     let controller: GlobeController
     let countries: [MapCountry]
+    let regions: [Region]
 
     func makeUIView(context: Context) -> WKWebView {
-        controller.makeWebView(countries: countries)
+        controller.makeWebView(countries: countries, regions: regions)
     }
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}

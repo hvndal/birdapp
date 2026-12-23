@@ -167,6 +167,17 @@ final class GameLogicTests: XCTestCase {
         XCTAssertEqual(map.tour(of: ["IN", "KE", "GH"]).map(\.code), ["GH", "KE", "IN"])
     }
 
+    func testRegionKnowsWhatIsInsideIt() {
+        let data = Data(#"""
+        {"regions":[{"id":"box","country":"IN","name":"Box","tagline":"t","center":[1,1],"wildlife":"w",
+        "history":[{"when":"then","text":"x"}],"sources":[],"rings":[[[0,0],[2,0],[2,2],[0,2]]]}]}
+        """#.utf8)
+        let region = Regions.decode(data)[0]
+        XCTAssertTrue(region.contains(lon: 1, lat: 1))
+        XCTAssertFalse(region.contains(lon: 3, lat: 1))
+        XCTAssertEqual(region.span, 2)
+    }
+
     #if os(iOS)
     func testGlobePageShipsWithTheApp() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "world", withExtension: "html"))

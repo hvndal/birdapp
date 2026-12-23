@@ -177,6 +177,7 @@
 "map.done" = "완료";
 "map.zoomIn" = "확대";
 "map.zoomOut" = "축소";
+"map.crt" = "레트로 화면 효과";
 "map.surprise" = "깜짝 추천";
 "map.surprise.found" = "%@, 어때요?";
 "map.a11y.map" = "세계 지도";

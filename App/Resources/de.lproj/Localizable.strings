@@ -176,6 +176,7 @@
 "map.done" = "Fertig";
 "map.zoomIn" = "Vergrößern";
 "map.zoomOut" = "Verkleinern";
+"map.crt" = "Retro-Bildschirmeffekt";
 "map.surprise" = "Überrasch mich";
 "map.surprise.found" = "Wie wär’s damit: %@?";
 "map.a11y.map" = "Weltkarte";

@@ -5,13 +5,15 @@ import SwiftUI
 final class Library: ObservableObject {
     let sounds: [SoundItem]
     let map: WorldMap
+    let regions: [Region]
     private let byID: [String: SoundItem]
     private let byCategory: [SoundCategory: [SoundItem]]
     private let byCountry: [String: [SoundItem]]
 
-    init(sounds: [SoundItem] = CatalogLoader.load(), map: WorldMap = .load()) {
+    init(sounds: [SoundItem] = CatalogLoader.load(), map: WorldMap = .load(), regions: [Region] = Regions.load()) {
         self.sounds = sounds
         self.map = map
+        self.regions = regions
         byID = Dictionary(sounds.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         byCategory = Dictionary(grouping: sounds, by: \.category)
         byCountry = Dictionary(grouping: sounds.filter { $0.country != nil }, by: { $0.country! })

@@ -175,6 +175,7 @@
 "map.done" = "סיום";
 "map.zoomIn" = "התקרבות";
 "map.zoomOut" = "התרחקות";
+"map.crt" = "אפקט מסך רטרו";
 "map.surprise" = "הפתיעו אותי";
 "map.surprise.found" = "מה דעתכם על %@?";
 "map.a11y.map" = "מפת העולם";

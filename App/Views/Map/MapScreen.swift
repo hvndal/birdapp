@@ -28,6 +28,9 @@ struct MapScreen: View {
     @State private var suggestion: String?
     /// The country shown in the middle of the strip below the globe.
     @State private var focus: String?
+    /// The region picked inside that country.
+    @State private var area: Region?
+    @AppStorage("wildear.crt") private var crt = true
     @State private var sheet: MapSheet?
     @State private var isVisible = false
     @State private var placedCamera = false
@@ -38,7 +41,11 @@ struct MapScreen: View {
                 .background(Color.plum.ignoresSafeArea())
                 .overlay(alignment: .bottom) { controls }
                 .overlay(alignment: .topTrailing) {
-                    zoomButtons
+                    VStack(spacing: 8) {
+                        zoomButtons
+                        roundButton(crt ? "tv.fill" : "tv", label: L("map.crt")) { crt.toggle() }
+                            .accessibilityAddTraits(crt ? .isSelected : [])
+                    }
                         .padding(12)
                         .foregroundStyle(Color.ink)
                 }
@@ -64,7 +71,7 @@ struct MapScreen: View {
     }
 
     private var mapView: some View {
-        GlobeView(controller: globe, countries: library.map.countries)
+        GlobeView(controller: globe, countries: library.map.countries, regions: library.regions)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(L("map.a11y.map")))
             .accessibilityHint(Text(L("map.a11y.hint")))
@@ -102,7 +109,7 @@ struct MapScreen: View {
             if radio.isOnAir, let item = radio.current { radioBar(item) }
             HStack(spacing: 8) {
                 surpriseButton
-                continentChips
+                if regionsHere.isEmpty { continentChips } else { regionChips }
             }
             .padding(.horizontal, 12)
             countryStrip
@@ -133,6 +140,51 @@ struct MapScreen: View {
                 }
             }
         }
+    }
+
+    private var regionsHere: [Region] {
+        library.regions.filter { $0.country == focus }
+    }
+
+    /// Inside a country with regions: a way back out, then each region.
+    private var regionChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                Button {
+                    focus = nil
+                    area = nil
+                    globe.fly(lon: 40, lat: 15, span: 90)
+                } label: {
+                    Image(systemName: "globe")
+                        .frame(width: 44, height: 44)
+                        .background(Color.paper, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(L("map.jump")))
+
+                ForEach(regionsHere) { region in
+                    let isHere = area == region
+                    Button {
+                        if isHere { sheet = .place(.region(region)) } else { visit(region) }
+                    } label: {
+                        Text(verbatim: region.name)
+                            .font(.cozy(14, relativeTo: .subheadline).weight(.bold))
+                            .foregroundStyle(isHere ? Color.plum : Color.ink)
+                            .padding(.horizontal, 12)
+                            .frame(minHeight: 44)
+                            .background(isHere ? Color.sunrise : Color.paper, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isHere ? .isSelected : [])
+                }
+            }
+        }
+    }
+
+    private func visit(_ region: Region) {
+        area = region
+        guard region.center.count >= 2 else { return }
+        globe.fly(lon: region.center[0], lat: region.center[1], span: max(region.span * 1.3, 9))
     }
 
     /// Swipe through the lands; the globe turns to whichever card is in front.
@@ -321,7 +373,8 @@ struct MapScreen: View {
                              mark: Exploration.dreamlandRevealed(book: game.book) ? "✦" : "?"))
         var fog = clarity
         fog["DREAM"] = Exploration.dreamlandRevealed(book: game.book) ? 1 : 0
-        return GlobeState(clarity: fog, pins: pins, selected: focus, paused: !isVisible || sheet != nil, still: reduceMotion)
+        return GlobeState(clarity: fog, pins: pins, selected: area == nil ? focus : nil, region: area?.id,
+                          crt: crt, paused: !isVisible || sheet != nil, still: reduceMotion)
     }
 
     private func appear() {
@@ -337,7 +390,7 @@ struct MapScreen: View {
     /// The globe keeps its old fog while a sheet covers it, so it lifts in front of the player.
     private func refresh() {
         let next = state
-        globe.update(next.paused ? GlobeState(still: reduceMotion) : next)
+        globe.update(next.paused ? GlobeState(crt: crt, still: reduceMotion) : next)
     }
 
     // MARK: - Moving around
@@ -350,11 +403,14 @@ struct MapScreen: View {
     private func turn(to code: String) {
         guard let country = library.map.country(code: code), country.center.count >= 2 else { return }
         if code != suggestion { suggestion = nil }
+        if area?.country != code { area = nil }
         // The longest outline stands for the mainland.
         let ring = country.rings.max { $0.count < $1.count } ?? []
         let lons = ring.map { $0[0] }, lats = ring.map { $0[1] }
         let span = max((lons.max() ?? 0) - (lons.min() ?? 0), (lats.max() ?? 0) - (lats.min() ?? 0))
-        globe.fly(lon: country.center[0], lat: country.center[1], span: max(span, 8))
+        // Countries with regions fill the screen, so that their parts can be told apart.
+        let isMapped = library.regions.contains { $0.country == code }
+        globe.fly(lon: country.center[0], lat: country.center[1], span: isMapped ? 22 : max(span, 8))
     }
 
     private func jump(to continent: Continent) {
@@ -395,8 +451,16 @@ struct MapScreen: View {
         case .pin("sea"): sheet = .place(.sea)
         case .pin("dreamland"): sheet = .place(.dreamland)
         case .pin(let code): sheet = .place(.country(code))
-        case .point(let lon, let lat):
-            if let country = library.map.country(lon: lon, lat: lat) {
+        case .point(let lon, let lat, let zoom):
+            if let region = library.regions.first(where: { $0.contains(lon: lon, lat: lat) }) {
+                // The first tap flies in; once close, a tap opens the region's story.
+                if focus == region.country && zoom >= 3.4 {
+                    area = region
+                    sheet = .place(.region(region))
+                } else {
+                    show(region.country)
+                }
+            } else if let country = library.map.country(lon: lon, lat: lat) {
                 if critterCountries.contains(country.code) { focus = country.code }
                 sheet = .place(.country(country.code))
             } else if abs(lon - Self.dreamland.lon) < 14 && abs(lat - Self.dreamland.lat) < 9 {
