@@ -103,7 +103,7 @@ function paintFog(){
 
 const NOISE=`float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float fbm(vec3 p){float a=.55,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.1+3.7;a*=.5;}return s;}`;
+float fbm(vec3 p){float a=.58,s=0.;for(int i=0;i<3;i++){s+=a*noise(p);p=p*2.1+3.7;a*=.5;}return s;}`;
 const HEAD=`precision highp float;uniform vec2 uRes,uCenter;uniform float uRad,uTime,uLon,uLat;uniform vec3 uSkyA,uSkyB,uLo,uHi,uRim,uMistA,uMistB;
 const float PI=3.14159265;
 bool surface(out vec3 n,out vec3 w){vec2 p=(vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)-uCenter)/uRad;p.y=-p.y;float r=dot(p,p);
@@ -124,7 +124,7 @@ void main(){vec3 n,w;vec2 f=gl_FragCoord.xy;float d=length(vec2(f.x,uRes.y-f.y)-
 const MISTFS=HEAD+NOISE+`uniform sampler2D uTex;
 uniform float uLift;
 void main(){vec3 n,w;if(!surface(n,w))discard;vec3 drift=vec3(uTime*.012,0.,uTime*.007);
- vec3 q=w*14.+drift*14.;vec3 warp=vec3(fbm(q),fbm(q+5.),fbm(q+9.))-.5;
+ vec3 q=w*14.+drift*14.;vec3 warp=vec3(noise(q),noise(q+5.),noise(q+9.))-.5;
  vec2 both=texture2D(uTex,equi(normalize(w+warp*.035))).rg;float pick=texture2D(uTex,equi(w)).b;float hidden=mix(both.g,both.r,uLift);
  float puff=fbm(w*26.+warp*2.+drift*22.);
  float a=hidden*smoothstep(.26,.70,puff+.08)*.82+hidden*.10;
@@ -134,22 +134,16 @@ void main(){vec3 n,w;if(!surface(n,w))discard;vec3 drift=vec3(uTime*.012,0.,uTim
  col=mix(col,vec3(1.,.83,.38),clamp(edge*2.+pick*.5,0.,1.));
  gl_FragColor=vec4(col,max(a,max(min(1.,edge*1.6),pick*(.13+.07*sin(uTime*4.)))));}`;
 const CRTFS=`precision highp float;uniform sampler2D uTex;uniform vec2 uRes;uniform float uTime,uPx,uK,uLive;
-float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 uv=gl_FragCoord.xy/uRes,c=uv-.5,w=.5+c*(1.+uK*dot(c,c));
  if(w.x<0.||w.x>1.||w.y<0.||w.y>1.){gl_FragColor=vec4(.01,.01,.02,1.);return;}
- float line=floor(gl_FragCoord.y/(uPx*3.));
- float jolt=uLive*step(.996,rnd(vec2(floor(uTime*9.),floor(line/14.))))*.006;
- vec2 split=c*dot(c,c)*.022+vec2(.0009,0.);
- vec3 col=vec3(texture2D(uTex,w+split+vec2(jolt,0.)).r,texture2D(uTex,w+vec2(jolt,0.)).g,texture2D(uTex,w-split+vec2(jolt,0.)).b);
- vec3 glow=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.785398;vec3 s=texture2D(uTex,w+vec2(cos(a),sin(a))*uPx*3.5/uRes).rgb;glow+=max(s-.74,0.);}
- col+=glow*.11;
- col*=.80+.28*sin(gl_FragCoord.y/uPx*2.0944);
- float m=mod(floor(gl_FragCoord.x/uPx),3.);col*=m<.5?vec3(1.12,.92,.92):m<1.5?vec3(.92,1.12,.92):vec3(.92,.92,1.14);
- float band=fract(uv.y*.7+uTime*.11*uLive);col+=vec3(.05,.10,.12)*smoothstep(.93,1.,band)*uLive;
- col+=(rnd(gl_FragCoord.xy+fract(uTime))-.5)*.07*uLive;
- col*=1.+.015*sin(uTime*95.)*uLive;
- vec2 e=smoothstep(vec2(0.),vec2(.05),w)*smoothstep(vec2(0.),vec2(.05),1.-w);
- col*=e.x*e.y*(1.-.55*dot(c,c))*.98;
+ vec2 split=vec2(c.x*dot(c,c)*.006,0.);
+ vec3 col=vec3(texture2D(uTex,w+split).r,texture2D(uTex,w).g,texture2D(uTex,w-split).b);
+ vec3 near=(texture2D(uTex,w+vec2(1./uRes.x,0.)).rgb+texture2D(uTex,w-vec2(1./uRes.x,0.)).rgb)*.5;
+ col+=(col-near)*.45;
+ float row=mod(floor(gl_FragCoord.y),3.);col*=row<.5?.82:1.06;
+ float m=mod(floor(gl_FragCoord.x),3.);col*=m<.5?vec3(1.05,.975,.975):m<1.5?vec3(.975,1.05,.975):vec3(.975,.975,1.06);
+ float band=fract(uv.y*.5+uTime*.16*uLive);col+=vec3(.015,.035,.045)*smoothstep(.96,1.,band)*uLive;
+ col*=(1.-.32*dot(c,c))*1.03;
  gl_FragColor=vec4(col,1.);}`;
 const LINEVS=`attribute vec3 aA,aB;attribute vec2 aSide;uniform vec2 uRes,uCenter;uniform float uRad,uLon,uLat,uWidth;
 vec3 turn(vec3 p){float cl=cos(uLon),sl=sin(uLon),c=cos(uLat),s=sin(uLat);vec3 t=vec3(p.x*cl-p.z*sl,p.y,p.x*sl+p.z*cl);return vec3(t.x,t.y*c-t.z*s,t.y*s+t.z*c);}
@@ -188,7 +182,7 @@ function applyTheme(hour){
   else for(let i=0;i<4;i++)life.insertAdjacentHTML('beforeend',`<i class="bird" style="top:${16+i*9+(i%2)*4}%;animation-delay:-${i*7+(i%2)*2}s;scale:${1-i*.12}"></i>`);
 }
 let crt=true,tube,lines,fbo=null,fboTex=null,fboW=0,fboH=0,lineBuf=null,ranges={},regions=[],region=null;
-const CURVE=.09;
+const CURVE=.05;
 /* where on the flat picture the curved screen point (x,y) in css pixels is looking, and the reverse */
 function warp(x,y){if(!crt)return[x,y];const w=canvas.clientWidth,h=canvas.clientHeight,cx=x/w-.5,cy=y/h-.5,k=1+CURVE*(cx*cx+cy*cy);return[(.5+cx*k)*w,(.5+cy*k)*h];}
 function unwarp(x,y){if(!crt)return[x,y];let a=x,b=y;for(let i=0;i<4;i++){const [u,v]=warp(a,b);a+=x-u;b+=y-v;}return[a,b];}
@@ -255,7 +249,7 @@ const radius=()=>W*.45*view.zoom, center=()=>[W/2,H*(view.selected?.33:native?.4
 function common(pr){const u=pr.u,[cx,cy]=center();gl.uniform2f(u.uRes,W,H);gl.uniform2f(u.uCenter,cx,cy);gl.uniform1f(u.uRad,radius());gl.uniform1f(u.uLon,view.lon);gl.uniform1f(u.uLat,view.lat);if(u.uTime)gl.uniform1f(u.uTime,time);for(const k of ['uSkyA','uSkyB','uLo','uHi','uRim','uMistA','uMistB'])if(u[k])gl.uniform3fv(u[k],theme[k]);if(u.uTint)gl.uniform3fv(u.uTint,theme.sprite);if(u.uLift)gl.uniform1f(u.uLift,lift*lift*(3-2*lift));}
 function full(pr,tex){gl.useProgram(pr.p);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(pr.a.a);gl.vertexAttribPointer(pr.a.a,2,gl.FLOAT,false,0,0);gl.bindTexture(gl.TEXTURE_2D,tex);common(pr);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(pr.a.a);}
 function draw(){
-  DPR=Math.min(native?1.5:2,devicePixelRatio||1);const w=Math.round(canvas.clientWidth*DPR),h=Math.round(canvas.clientHeight*DPR);
+  DPR=Math.min(sharp,devicePixelRatio||1);const w=Math.round(canvas.clientWidth*DPR),h=Math.round(canvas.clientHeight*DPR);
   if(w!==W||h!==H){W=canvas.width=w;H=canvas.height=h;}
   target();gl.viewport(0,0,W,H);gl.disable(gl.BLEND);full(ground,texGround);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -372,19 +366,19 @@ canvas.onpointerup=canvas.onpointercancel=e=>{if(!fingers.delete(e.pointerId))re
   const pin=Object.entries(pinEls).find(([,el])=>{if(el.hidden)return false;const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
   if(pin){ripple(e.clientX,e.clientY);if(native)native.postMessage({type:'pin',id:pin[0]});else select(pin[0]);return;}
   const now=e.timeStamp,at=pick(e.clientX,e.clientY);
-  if(at&&now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
+  if(at&&now-lastTap.t<230&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
     clearTimeout(lastTap.timer);lastTap.t=0;view.fly={lon:rad(at[0]),lat:rad(at[1]),zoom:Math.min(14,view.zoom*2)};return;}
   ripple(e.clientX,e.clientY);
   // Wait a moment so that a second tap can zoom instead.
   lastTap={t:now,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
     if(native){if(at)native.postMessage({type:'tap',lon:at[0],lat:at[1],zoom:view.zoom});}
-    else{const c=at&&countryAt(...at);select(c?c.c:null);}},300)};
+    else{const c=at&&countryAt(...at);select(c?c.c:null);}},200)};
 };
 canvas.addEventListener('wheel',e=>{e.preventDefault();view.zoom*=e.deltaY<0?1.12:.89;view.fly=null;limit();},{passive:false});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(native)native.postMessage({type:'lost'});});
 $('#in').onclick=()=>{view.fly={lon:view.lon,lat:view.lat,zoom:Math.min(10,view.zoom*1.8)};};
 $('#out').onclick=()=>{view.fly={lon:view.lon,lat:view.lat,zoom:Math.max(1,view.zoom/1.8)};};
-let last=0,ticks=false;
+let last=0,sharp=2.5,slow=0,quick=0;
 window.app={
   regions(list){setRegions(list);},
   world(list){DATA.countries=list.concat({c:'DREAM',n:'',ctr:[-130,-40],r:[__DREAM__]});DATA.sized=null;repaintFog();},
@@ -394,12 +388,14 @@ window.app={
 };
 function frame(now){if(frozen)return;if(paused){last=now/1000;requestAnimationFrame(frame);return;}const t=now/1000,dt=Math.min(.05,t-last);last=t;if(!still)time=t;
   lift=still?1:Math.min(1,lift+dt/1.6);
-  const f=view.fly;if(f){const k=Math.min(1,dt*3.5),d=Math.atan2(Math.sin(f.lon-view.lon),Math.cos(f.lon-view.lon));view.lon+=d*k;view.lat+=(f.lat-view.lat)*k;view.zoom+=(f.zoom-view.zoom)*k;
+  const f=view.fly;if(f){const k=Math.min(1,dt*7),d=Math.atan2(Math.sin(f.lon-view.lon),Math.cos(f.lon-view.lon));view.lon+=d*k;view.lat+=(f.lat-view.lat)*k;view.zoom+=(f.zoom-view.zoom)*k;
     if(Math.abs(d)<.002&&Math.abs(f.zoom-view.zoom)<.02)view.fly=null;}
   else if(!fingers.size&&Math.hypot(...spin)>.02){view.lon+=spin[0]*dt;view.lat+=spin[1]*dt;const k=Math.exp(-dt*3.2);spin=[spin[0]*k,spin[1]*k];limit();}
   else if(!fingers.size&&!view.selected&&view.zoom<1.2&&!still)view.lon+=dt*.04;
-  const busy=fingers.size||view.fly||lift<1||Math.hypot(...spin)>.02;
-  if(busy||(ticks=!ticks))draw();requestAnimationFrame(frame);}
+  // Every frame is drawn. Resolution gives way before smoothness does.
+  if(dt>.022){slow++;quick=0;}else if(dt<.0175){quick++;slow=0;}
+  if(slow>20&&sharp>1.25){sharp-=.25;slow=0;}else if(quick>240&&sharp<2.5){sharp+=.25;quick=0;}
+  draw();requestAnimationFrame(frame);}
 window.demo=o=>{frozen=true;lift=1;themeName='';applyTheme(o.hour==null?18:o.hour);if('select' in o){view.selected=o.select;dialog();}view.lon=rad(o.lon);view.lat=rad(o.lat);view.zoom=o.zoom;time=o.time||7;draw();};
 applyTheme(new Date().getHours());
 setup().then(()=>{if(native)native.postMessage({type:'ready'});else dialog();window.ready=true;requestAnimationFrame(frame);}).catch(e=>{console.error(e);$('#dialog').textContent='This browser could not draw the world: '+e.message;});

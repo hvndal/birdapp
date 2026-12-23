@@ -413,7 +413,8 @@ struct MapScreen: View {
         let span = max((lons.max() ?? 0) - (lons.min() ?? 0), (lats.max() ?? 0) - (lats.min() ?? 0))
         // Countries with regions fill the screen, so that their parts can be told apart.
         let isMapped = library.regions.contains { $0.country == code }
-        globe.fly(lon: country.center[0], lat: country.center[1], span: isMapped ? 22 : max(span, 8))
+        globe.fly(lon: country.center[0], lat: country.center[1],
+                  span: isMapped ? min(max(span * 0.8, 14), 55) : max(span, 8))
     }
 
     private func jump(to continent: Continent) {

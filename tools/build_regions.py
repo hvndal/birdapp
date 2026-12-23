@@ -37,8 +37,8 @@ def simplify(points, tolerance=TOLERANCE):
 def outer_rings(geometry):
     polygons = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
     for polygon in polygons:
-        ring = [[round(x, 3), round(y, 3)] for x, y in simplify(polygon[0])]
-        if len(ring) > 3:
+        ring = [[round(x, 2), round(y, 2)] for x, y in simplify(polygon[0])]
+        if len(ring) > 3 and area(ring) > 0.02:
             yield ring
 
 
@@ -50,7 +50,8 @@ def build(features, text):
     shapes = {(f["properties"]["iso_a2"], f["properties"]["name"]): f["geometry"] for f in features}
     regions = []
     for entry in text:
-        wanted = [("IN", s) for s in entry["states"]] + ACROSS.get(entry["id"], [])
+        country = entry.get("country", "IN")
+        wanted = [(country, s) for s in entry["states"]] + ACROSS.get(entry["id"], [])
         missing = [w for w in wanted if w not in shapes]
         if missing:
             raise ValueError("no outline for %s" % missing)
@@ -59,7 +60,7 @@ def build(features, text):
         main = rings[0]
         xs, ys = [p[0] for p in main], [p[1] for p in main]
         regions.append({
-            "id": entry["id"], "country": "IN", "name": entry["name"], "tagline": entry["tagline"],
+            "id": entry["id"], "country": country, "name": entry["name"], "tagline": entry["tagline"],
             "center": [round((min(xs) + max(xs)) / 2, 2), round((min(ys) + max(ys)) / 2, 2)],
             "history": entry["history"], "wildlife": entry["wildlife"], "sources": entry["sources"],
             "rings": rings,

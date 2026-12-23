@@ -16,7 +16,7 @@ It does **not** identify sounds with the microphone. No ads, no subscription.
 - One-time purchases: World Pass, six continent packs, Fog Lanterns and quiz hints
 - 16 app languages and listing text for 21 App Store locales
 
-1,215 real recordings (851 free, 364 in the paid tier) with 1,208 photos, plus 10 made-up Dreamland
+1,215 real recordings (851 free, 364 in the paid tier) with 1,190 photos, plus 10 made-up Dreamland
 creatures synthesised by `tools/make_dreamland.py`.
 
 ## Status
