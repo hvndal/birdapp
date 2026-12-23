@@ -37,6 +37,8 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
     private var countries: [MapCountry] = []
     private var state = GlobeState()
     private var isReady = false
+    /// Where the camera was last sent, kept so a page that is still loading can be turned there.
+    private var target: (lon: Double, lat: Double, span: Double)?
 
     private struct Land: Encodable {
         let c: String
@@ -69,6 +71,7 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
 
     /// Turns the globe to a place. `span` is how many degrees should be easy to see.
     func fly(lon: Double, lat: Double, span: Double) {
+        target = (lon, lat, span)
         run("window.app.fly(\(lon),\(lat),\(span))")
     }
 
@@ -105,6 +108,7 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
             let lands = countries.map { Land(c: $0.code, n: countryName($0.code), ctr: $0.center, r: $0.rings) }
             if let text = json(lands) { run("window.app.world(\(text))") }
             sendState()
+            if let target { fly(lon: target.lon, lat: target.lat, span: target.span) }
         case "pin":
             if let id = body["id"] as? String { onTap?(.pin(id)) }
         case "tap":

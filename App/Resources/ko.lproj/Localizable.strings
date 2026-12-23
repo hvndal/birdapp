@@ -175,12 +175,10 @@
 "map.list.elsewhere" = "그 밖의 곳";
 "map.search" = "국가 검색";
 "map.done" = "완료";
-"map.close" = "닫기";
 "map.zoomIn" = "확대";
 "map.zoomOut" = "축소";
 "map.surprise" = "깜짝 추천";
 "map.surprise.found" = "%@, 어때요?";
-"map.surprise.look" = "구경하기";
 "map.a11y.map" = "세계 지도";
 "map.a11y.hint" = "지도 없이 둘러보려면 국가 목록을 이용하세요.";
 "map.progress" = "만난 친구: %1$lld / %2$lld";

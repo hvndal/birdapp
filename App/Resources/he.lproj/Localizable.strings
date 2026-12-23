@@ -173,12 +173,10 @@
 "map.list.elsewhere" = "מקומות אחרים";
 "map.search" = "חיפוש מדינות";
 "map.done" = "סיום";
-"map.close" = "סגירה";
 "map.zoomIn" = "התקרבות";
 "map.zoomOut" = "התרחקות";
 "map.surprise" = "הפתיעו אותי";
 "map.surprise.found" = "מה דעתכם על %@?";
-"map.surprise.look" = "בואו נציץ";
 "map.a11y.map" = "מפת העולם";
 "map.a11y.hint" = "אפשר להשתמש ברשימת המדינות כדי לגלות בלי המפה.";
 "map.progress" = "פגשתם: %1$lld מתוך %2$lld";

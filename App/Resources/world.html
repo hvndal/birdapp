@@ -57,7 +57,7 @@ nav span:first-child{color:#b5511f;text-decoration:underline 3px}
 <section id="dialog" class="box" aria-live="polite"></section>
 <nav class="box" aria-hidden="true"><span>Explore</span><span>Habitats</span><span>Radio</span><span>Play</span><span>Book</span></nav>
 </div>
-<style>body.app{background:#1b1a3a}.app #phone{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;margin:0}.app #title,.app #count,.app #zoom,.app #dialog,.app nav{display:none}</style>
+<style>body.app{background:#1b1a3a}.app #phone{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;margin:0}.app .pin{pointer-events:none}.app #title,.app #count,.app #zoom,.app #dialog,.app nav{display:none}</style>
 <script>
 "use strict";
 const native=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.world;
@@ -262,12 +262,14 @@ function countryAt(lon,lat){
 }
 function pick(x,y){const b=canvas.getBoundingClientRect(),[cx,cy]=center(),R=radius(),px=((x-b.left)*DPR-cx)/R,py=-((y-b.top)*DPR-cy)/R;
   if(px*px+py*py>=1)return null;const z=Math.sqrt(1-px*px-py*py),c=Math.cos(view.lat),s=Math.sin(view.lat),ty=py*c+z*s,tz=-py*s+z*c;
-  return[((deg(Math.atan2(px,tz)+view.lon)+540)%360)-180,deg(Math.asin(Math.max(-1,Math.min(1,ty))))];}
+  return[((deg(Math.atan2(px,tz)+view.lon)%360)+540)%360-180,deg(Math.asin(Math.max(-1,Math.min(1,ty))))];}
 const limit=()=>{view.lat=Math.max(-1.25,Math.min(1.25,view.lat));view.zoom=Math.max(1,Math.min(10,view.zoom));};
 const fingers=new Map();let moved=0,pinch=0,spin=[0,0],lastMove=0,lastTap={t:0,x:0,y:0};
 function ripple(x,y){const b=$('#phone').getBoundingClientRect(),el=document.createElement('i');el.className='tap';el.style.left=(x-b.left)+'px';el.style.top=(y-b.top)+'px';$('#phone').append(el);setTimeout(()=>el.remove(),650);}
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);if(fingers.size===1)moved=0;else moved+=100;spin=[0,0];view.fly=null;};
-canvas.onpointermove=e=>{const p=fingers.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];fingers.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);
+  // A touch that stops a moving globe is not a tap.
+  const moving=view.fly||Math.hypot(...spin)>.3;if(fingers.size===1)moved=moving?100:0;else{moved+=100;clearTimeout(lastTap.timer);}spin=[0,0];view.fly=null;};
+canvas.onpointermove=e=>{const p=fingers.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];fingers.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);if(moved>=8)clearTimeout(lastTap.timer);
   if(fingers.size===2){const [a,b]=[...fingers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)view.zoom*=d/pinch;pinch=d;
     view.lon-=dx*DPR/radius()/2;view.lat+=dy*DPR/radius()/2;}
   else{const x=-dx*DPR/radius(),y=dy*DPR/radius(),now=e.timeStamp,dt=Math.max(8,now-lastMove)/1000;view.lon+=x;view.lat+=y;spin=[x/dt,y/dt];lastMove=now;}
@@ -276,6 +278,9 @@ canvas.onpointerup=canvas.onpointercancel=e=>{if(!fingers.delete(e.pointerId))re
   if(fingers.size){spin=[0,0];return;}
   if(e.timeStamp-lastMove>100||moved<8||still)spin=[0,0];
   if(moved>=8||e.type!=='pointerup')return;
+  // Pins let touches through to the globe, so that dragging and pinching work on them.
+  const pin=Object.entries(pinEls).find(([,el])=>{if(el.hidden)return false;const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
+  if(pin){ripple(e.clientX,e.clientY);if(native)native.postMessage({type:'pin',id:pin[0]});else select(pin[0]);return;}
   const now=e.timeStamp,at=pick(e.clientX,e.clientY);
   if(at&&now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
     clearTimeout(lastTap.timer);lastTap.t=0;view.fly={lon:rad(at[0]),lat:rad(at[1]),zoom:Math.min(10,view.zoom*2)};return;}

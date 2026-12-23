@@ -174,12 +174,10 @@
 "map.list.elsewhere" = "Outros lugares";
 "map.search" = "Buscar países";
 "map.done" = "OK";
-"map.close" = "Fechar";
 "map.zoomIn" = "Aproximar";
 "map.zoomOut" = "Afastar";
 "map.surprise" = "Me surpreenda";
 "map.surprise.found" = "Que tal %@?";
-"map.surprise.look" = "Dar uma olhada";
 "map.a11y.map" = "Mapa-múndi";
 "map.a11y.hint" = "Use a lista de países para explorar sem o mapa.";
 "map.progress" = "Conhecidos: %1$lld de %2$lld";

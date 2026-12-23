@@ -174,12 +174,10 @@
 "map.list.elsewhere" = "Elders";
 "map.search" = "Zoek een land";
 "map.done" = "Gereed";
-"map.close" = "Sluiten";
 "map.zoomIn" = "Inzoomen";
 "map.zoomOut" = "Uitzoomen";
 "map.surprise" = "Verras me";
 "map.surprise.found" = "Wat dacht je hiervan: %@?";
-"map.surprise.look" = "Neem een kijkje";
 "map.a11y.map" = "Wereldkaart";
 "map.a11y.hint" = "Gebruik de landenlijst om zonder de kaart op ontdekking te gaan.";
 "map.progress" = "Ontmoet: %1$lld van %2$lld";

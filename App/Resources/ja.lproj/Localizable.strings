@@ -174,12 +174,10 @@
 "map.list.elsewhere" = "そのほか";
 "map.search" = "国を検索";
 "map.done" = "完了";
-"map.close" = "閉じる";
 "map.zoomIn" = "拡大";
 "map.zoomOut" = "縮小";
 "map.surprise" = "おまかせ";
 "map.surprise.found" = "%@はいかがですか？";
-"map.surprise.look" = "のぞいてみる";
 "map.a11y.map" = "世界地図";
 "map.a11y.hint" = "地図を使わずに探検するには、国の一覧を使ってください。";
 "map.progress" = "出会った数：%1$lld / %2$lld";

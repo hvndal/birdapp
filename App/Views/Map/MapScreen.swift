@@ -119,7 +119,7 @@ struct MapScreen: View {
                 ForEach(Continent.land) { continent in
                     let isHere = focus.flatMap { library.map.country(code: $0)?.continent } == continent
                     Button {
-                        focus = tour.first { $0.continent == continent }?.code
+                        if let code = tour.first(where: { $0.continent == continent })?.code { show(code) }
                     } label: {
                         Text(continent.title)
                             .font(.cozy(14, relativeTo: .subheadline).weight(.bold))
@@ -137,6 +137,13 @@ struct MapScreen: View {
 
     /// Swipe through the lands; the globe turns to whichever card is in front.
     private var countryStrip: some View {
+        GeometryReader { strip in
+            cards(width: strip.size.width)
+        }
+        .frame(height: 84)
+    }
+
+    private func cards(width: CGFloat) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(spacing: 10) {
                 ForEach(tour) { country in
@@ -148,8 +155,9 @@ struct MapScreen: View {
         }
         .scrollTargetBehavior(.viewAligned)
         .scrollPosition(id: $focus)
-        .contentMargins(.horizontal, 12, for: .scrollContent)
-        .frame(height: 84)
+        .contentMargins(.leading, 12, for: .scrollContent)
+        // Room after the last card, so that it too can come to the front.
+        .contentMargins(.trailing, max(12, width - 222), for: .scrollContent)
     }
 
     private func countryCard(_ country: MapCountry) -> some View {

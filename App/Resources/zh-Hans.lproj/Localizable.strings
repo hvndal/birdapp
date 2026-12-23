@@ -172,12 +172,10 @@
 "map.list.elsewhere" = "其他地方";
 "map.search" = "搜索国家/地区";
 "map.done" = "完成";
-"map.close" = "关闭";
 "map.zoomIn" = "放大";
 "map.zoomOut" = "缩小";
 "map.surprise" = "给我惊喜";
 "map.surprise.found" = "%@怎么样？";
-"map.surprise.look" = "去看看";
 "map.a11y.map" = "世界地图";
 "map.a11y.hint" = "不看地图也可以用国家/地区列表来探索。";
 "map.progress" = "已认识：%1$lld / %2$lld";

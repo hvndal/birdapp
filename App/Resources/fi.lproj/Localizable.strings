@@ -172,12 +172,10 @@
 "map.list.elsewhere" = "Muualla";
 "map.search" = "Hae maita";
 "map.done" = "Valmis";
-"map.close" = "Sulje";
 "map.zoomIn" = "Lähennä";
 "map.zoomOut" = "Loitonna";
 "map.surprise" = "Yllätä minut";
 "map.surprise.found" = "Entä %@?";
-"map.surprise.look" = "Kurkista";
 "map.a11y.map" = "Maailmankartta";
 "map.a11y.hint" = "Maaluettelon avulla voit tutkia ilman karttaa.";
 "map.progress" = "Tavattu: %1$lld/%2$lld";

@@ -172,12 +172,10 @@
 "map.list.elsewhere" = "Andre steder";
 "map.search" = "Søk etter land";
 "map.done" = "Ferdig";
-"map.close" = "Lukk";
 "map.zoomIn" = "Zoom inn";
 "map.zoomOut" = "Zoom ut";
 "map.surprise" = "Overrask meg";
 "map.surprise.found" = "Hva med %@?";
-"map.surprise.look" = "Ta en titt";
 "map.a11y.map" = "Verdenskart";
 "map.a11y.hint" = "Bruk landlisten for å utforske uten kartet.";
 "map.progress" = "Møtt: %1$lld av %2$lld";

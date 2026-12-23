@@ -173,12 +173,10 @@
 "map.list.elsewhere" = "Elsewhere";
 "map.search" = "Search countries";
 "map.done" = "Done";
-"map.close" = "Close";
 "map.zoomIn" = "Zoom in";
 "map.zoomOut" = "Zoom out";
 "map.surprise" = "Surprise me";
 "map.surprise.found" = "How about %@?";
-"map.surprise.look" = "Take a look";
 "map.a11y.map" = "World map";
 "map.a11y.hint" = "Use the country list to explore without the map.";
 "map.progress" = "Met: %1$lld of %2$lld";

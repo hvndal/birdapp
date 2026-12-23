@@ -172,12 +172,10 @@
 "map.list.elsewhere" = "På andra håll";
 "map.search" = "Sök land";
 "map.done" = "Klar";
-"map.close" = "Stäng";
 "map.zoomIn" = "Zooma in";
 "map.zoomOut" = "Zooma ut";
 "map.surprise" = "Överraska mig";
 "map.surprise.found" = "Vad sägs om %@?";
-"map.surprise.look" = "Ta en titt";
 "map.a11y.map" = "Världskarta";
 "map.a11y.hint" = "Använd landlistan för att utforska utan kartan.";
 "map.progress" = "Träffade: %1$lld av %2$lld";

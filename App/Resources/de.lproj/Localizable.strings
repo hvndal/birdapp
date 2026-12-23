@@ -174,12 +174,10 @@
 "map.list.elsewhere" = "Anderswo";
 "map.search" = "Länder suchen";
 "map.done" = "Fertig";
-"map.close" = "Schließen";
 "map.zoomIn" = "Vergrößern";
 "map.zoomOut" = "Verkleinern";
 "map.surprise" = "Überrasch mich";
 "map.surprise.found" = "Wie wär’s damit: %@?";
-"map.surprise.look" = "Mal ansehen";
 "map.a11y.map" = "Weltkarte";
 "map.a11y.hint" = "Mit der Länderliste kannst du auch ohne Karte auf Entdeckungsreise gehen.";
 "map.progress" = "Kennengelernt: %1$lld von %2$lld";
