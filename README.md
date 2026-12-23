@@ -1,27 +1,100 @@
 # WildEar
 
-A playful sound-learning app: tap a world (Birds, Mammals, Animals, Insects, Arachnids, Frogs, Ocean, Fantasy), hear real recordings, then play a guessing game.
+A cozy sound-collecting game for iPhone. Listen to a real animal recording to collect it, watch the
+fog lift from a world map, tune a continent radio, guess who's calling, and mix your own night.
 
-Only **CC0, public domain and CC BY** recordings are allowed. NC, ND, SA and unknown licences are rejected both in `tools/build_catalog.py` and at app load (`LicensePolicy`). CC BY attribution is shown in the in-app Credits screen.
+It does **not** identify sounds with the microphone. No ads, no subscription.
+
+## What's in it
+
+- **Map** with fog of war by country, and a hidden Dreamland island
+- **Habitats**, **Sound Book** and a **passport** of continents and countries
+- **Radio** by continent, country or habitat, with dawn and night moods and a sleep timer
+- **Guess who** quiz, **flip cards** and a four-voice **mixer**
+- One-time purchases: World Pass, six continent packs, Fog Lanterns and quiz hints
+- 16 app languages and listing text for 21 App Store locales
+
+652 real recordings (464 free, 188 in the paid tier) with 648 photos, plus 10 made-up Dreamland
+creatures synthesised by `tools/make_dreamland.py`.
 
 ## Status
-- Swift/SwiftUI source written but **not yet compiled** (no Swift toolchain where it was written). First compile happens in CI (`.github/workflows/ios.yml`, macOS runner via XcodeGen).
-- `App/Resources/catalog.json` is built by GitHub Actions (`.github/workflows/catalog.yml`). It runs on pushes to `claude/vigilant-goldberg-ehnyz7` that change `tools/**` or the workflow (or manually), tests the builder, and commits the catalog back if it changed. To run it yourself:
 
-```bash
-CONTACT="you@example.com" python3 tools/build_catalog.py
-python3 -m unittest discover -s tools   # offline tests
-```
+- The app builds and its unit tests pass in GitHub Actions. **Nobody has run the screens on a
+  simulator or a phone yet.**
+- The map in the app is flat. A CRT-style globe is only a browser mock-up in `docs/brand/globe/`.
 
-- Sources are listed in `tools/sources.json`. Wikimedia Commons has no arachnid or fantasy audio categories, so those two worlds rely on Openverse searches (mostly Freesound). Such results are keyword matches: "fantasy" sounds are designed effects, and any entry may not be exactly what its title says, so listen before shipping. A category can be small or empty.
+## Before release
+
+- [ ] **Settle the iNaturalist question.** The app streams sounds and photos from their servers, and it
+      is not confirmed that a paid app may. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+- [ ] Run every screen on a phone, including Hebrew (right to left) and long German and Finnish text.
+- [ ] Have native speakers read the translations and listings. None has.
+- [ ] Test the keywords. They were chosen without search-volume data.
+- [ ] Create the products and prices in App Store Connect ([docs/MONETIZATION.md](docs/MONETIZATION.md)).
+- [ ] Take real screenshots to go with `docs/aso/screenshots/`.
+- [ ] If selling in mainland China, check whether the app needs an ICP filing number.
 
 ## Build
+
 ```bash
 brew install xcodegen
+```
+
+```bash
 xcodegen generate
+```
+
+```bash
 open WildEar.xcodeproj
 ```
 
-## Notes
-- Audio streams from the original hosts (Wikimedia / Openverse results). iOS cannot play Ogg, so Commons entries use the MP3 transcode listed by the Commons API, and the builder checks that it responds.
-- Swift language mode is 5 until CI is green; then set `SWIFT_VERSION: "6.0"` in `project.yml`.
+The **iOS build** workflow (`.github/workflows/ios.yml`) is run by hand.
+
+## Test
+
+The game logic in `App/Core` also builds on Linux:
+
+```bash
+swift test
+```
+
+```bash
+python3 -m unittest discover -s tools
+```
+
+```bash
+python3 tools/check_strings.py
+```
+
+```bash
+python3 tools/validate_listings.py
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `App/Core` | Game rules with no UI: collecting, fog, unlocks, wallet, radio, flip cards, mixes |
+| `App/Views`, `App/Design` | SwiftUI screens, Pip the mascot, habitat art |
+| `App/Services`, `App/Store` | Audio, radio, mixer, saved game, StoreKit |
+| `App/Resources` | Sound catalog, world map, Dreamland sounds, translations, fonts |
+| `fastlane/metadata`, `docs/aso` | Store listings, purchase names, screenshot captions, keyword notes |
+| `tools` | Builders and checkers for the data above |
+
+## Rebuilding the data
+
+```bash
+python3 tools/build_inat_catalog.py
+```
+
+Needs `ffmpeg`. It takes a long time and respects iNaturalist's request limits; see
+[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Photos picked by hand are kept in
+`tools/photo_overrides.json`. The world map comes from `tools/build_map.py`.
+
+## Licences and credits
+
+- Recordings and photos: **CC0, CC BY or public domain only**, from iNaturalist. Each one is credited in
+  the app's Credits screen. The builder and the app both reject every other licence.
+- Only CC0 or public-domain recordings are ever paid; CC BY recordings are always free.
+- Map: [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Fonts: Sniglet and Quicksand, SIL Open Font License.

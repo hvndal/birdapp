@@ -34,6 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "App" / "Resources" / "catalog.json"
+OVERRIDES = Path(__file__).with_name("photo_overrides.json")
 WORLD = ROOT / "App" / "Resources" / "world.json"
 UA = "WildEar/0.2 (+https://github.com/hvndal/birdapp)"
 API = "https://api.inaturalist.org/v1"
@@ -751,6 +752,18 @@ def add_photos(client: Client, entries, english_taxa: dict):
 
 # ---------------------------------------------------------------- tiers and output
 
+def apply_photo_overrides(entries, overrides: dict):
+    """Photos picked by hand, keyed by taxon id. None means show no photo."""
+    for entry in entries:
+        key = str(entry["taxonId"])
+        if key not in overrides:
+            continue
+        photo = overrides[key]
+        if photo and not license_allowed(photo["license"]):
+            raise ValueError("photo override for taxon %s has a licence we cannot ship" % key)
+        entry["photo"] = photo
+
+
 def assign_tiers(entries, familiarity: dict, share=PASS_SHARE):
     """Up to `share` of each land continent is "pass": CC0/PD only, least familiar first.
 
@@ -831,6 +844,7 @@ def main(argv=None) -> int:
         english = taxa_by_id(client, [e["taxonId"] for e in entries], "en")
         add_names(client, entries, english)
         add_photos(client, entries, english)
+        apply_photo_overrides(entries, json.loads(OVERRIDES.read_text()))
     except CapReached as e:
         print("::error::Stopped at a rate cap (%s). Run again tomorrow; progress is cached." % e)
         return 2

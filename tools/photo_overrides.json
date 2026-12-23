@@ -1,0 +1,381 @@
+{
+ "1738": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/649250384/medium.jpg",
+  "license": "CC0",
+  "author": "Andrew Deacon",
+  "sourceURL": "https://www.inaturalist.org/photos/649250384"
+ },
+ "1927": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/511490691/medium.jpg",
+  "license": "CC0",
+  "author": "Лариса Артемьева",
+  "sourceURL": "https://www.inaturalist.org/photos/511490691"
+ },
+ "4867": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/132780621/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Eduardo Luis Beltrocco",
+  "sourceURL": "https://www.inaturalist.org/photos/132780621"
+ },
+ "5305": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609117510/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Justin Flint",
+  "sourceURL": "https://www.inaturalist.org/photos/609117510"
+ },
+ "7513": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/95382849/medium.jpeg",
+  "license": "CC0",
+  "author": "Chrissy McClarren and Andy Reago",
+  "sourceURL": "https://www.inaturalist.org/photos/95382849"
+ },
+ "8010": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/353613168/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Jeremiah Degenhardt",
+  "sourceURL": "https://www.inaturalist.org/photos/353613168"
+ },
+ "8021": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/114598017/medium.jpeg",
+  "license": "CC0",
+  "author": "Steven Smethurst",
+  "sourceURL": "https://www.inaturalist.org/photos/114598017"
+ },
+ "8026": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/264499599/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Tejas M",
+  "sourceURL": "https://www.inaturalist.org/photos/264499599"
+ },
+ "8042": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/218118306/medium.jpeg",
+  "license": "CC0",
+  "author": "John Cull",
+  "sourceURL": "https://www.inaturalist.org/photos/218118306"
+ },
+ "8143": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/35108903/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Terra Occ",
+  "sourceURL": "https://www.inaturalist.org/photos/35108903"
+ },
+ "9083": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/644694259/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "MarvalPhotography19",
+  "sourceURL": "https://www.inaturalist.org/photos/644694259"
+ },
+ "10199": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/113028600/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Esteban Poveda",
+  "sourceURL": "https://www.inaturalist.org/photos/113028600"
+ },
+ "12580": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/490893512/medium.jpeg",
+  "license": "CC0",
+  "author": "Di and Gordon Purdie",
+  "sourceURL": "https://www.inaturalist.org/photos/490893512"
+ },
+ "12612": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/714795418/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Nathan",
+  "sourceURL": "https://www.inaturalist.org/photos/714795418"
+ },
+ "12878": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259541210/medium.jpeg",
+  "license": "CC0",
+  "author": "Chrissy McClarren and Andy Reago",
+  "sourceURL": "https://www.inaturalist.org/photos/259541210"
+ },
+ "13494": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/649989354/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "William Harland",
+  "sourceURL": "https://www.inaturalist.org/photos/649989354"
+ },
+ "14638": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/738992439/medium.jpg",
+  "license": "CC0",
+  "author": "Paulo Caseirito",
+  "sourceURL": "https://www.inaturalist.org/photos/738992439"
+ },
+ "14886": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/209802918/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Morgan Caygill",
+  "sourceURL": "https://www.inaturalist.org/photos/209802918"
+ },
+ "16737": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/272968810/medium.jpg",
+  "license": "CC0",
+  "author": "Whaldener Endo",
+  "sourceURL": "https://www.inaturalist.org/photos/272968810"
+ },
+ "16862": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/480291004/medium.jpeg",
+  "license": "CC0",
+  "author": "Julia Ariadna",
+  "sourceURL": "https://www.inaturalist.org/photos/480291004"
+ },
+ "19466": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337784688/medium.jpeg",
+  "license": "CC0",
+  "author": "James Eaton",
+  "sourceURL": "https://www.inaturalist.org/photos/337784688"
+ },
+ "20044": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/357170362/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Brooke J.",
+  "sourceURL": "https://www.inaturalist.org/photos/357170362"
+ },
+ "22028": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/226349307/medium.jpeg",
+  "license": "CC0",
+  "author": "Bethlea Bell",
+  "sourceURL": "https://www.inaturalist.org/photos/226349307"
+ },
+ "22956": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/105090910/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Tomás Carranza Perales",
+  "sourceURL": "https://www.inaturalist.org/photos/105090910"
+ },
+ "23144": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/248350063/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Henrique Nogueira",
+  "sourceURL": "https://www.inaturalist.org/photos/248350063"
+ },
+ "23512": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/197816967/medium.jpg",
+  "license": "CC0",
+  "author": "Marius Burger",
+  "sourceURL": "https://www.inaturalist.org/photos/197816967"
+ },
+ "23922": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/279640448/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Elia Lo Parrino",
+  "sourceURL": "https://www.inaturalist.org/photos/279640448"
+ },
+ "24045": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466657075/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Diego González Dopico",
+  "sourceURL": "https://www.inaturalist.org/photos/466657075"
+ },
+ "24994": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253064489/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Jeremy Gilmore",
+  "sourceURL": "https://www.inaturalist.org/photos/253064489"
+ },
+ "24999": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/447232495/medium.jpeg",
+  "license": "CC0",
+  "author": "Marius Burger",
+  "sourceURL": "https://www.inaturalist.org/photos/447232495"
+ },
+ "25233": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101035212/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Em Lamond",
+  "sourceURL": "https://www.inaturalist.org/photos/101035212"
+ },
+ "25234": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/562167786/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Mark Clarke",
+  "sourceURL": "https://www.inaturalist.org/photos/562167786"
+ },
+ "25311": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/528646360/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Diego González Dopico",
+  "sourceURL": "https://www.inaturalist.org/photos/528646360"
+ },
+ "26053": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/586016698/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Dmitry Ivanov",
+  "sourceURL": "https://www.inaturalist.org/photos/586016698"
+ },
+ "26214": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/81127543/medium.jpeg",
+  "license": "CC0",
+  "author": "Marius Burger",
+  "sourceURL": "https://www.inaturalist.org/photos/81127543"
+ },
+ "40905": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/304705158/medium.jpg",
+  "license": "CC0",
+  "author": "Barb",
+  "sourceURL": "https://www.inaturalist.org/photos/304705158"
+ },
+ "41964": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/158168063/medium.jpg",
+  "license": "CC0",
+  "author": "Dave Brown",
+  "sourceURL": "https://www.inaturalist.org/photos/158168063"
+ },
+ "42051": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/256573146/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Akr",
+  "sourceURL": "https://www.inaturalist.org/photos/256573146"
+ },
+ "42729": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/702818017/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Jan Ebr &amp; Ivana Ebrová",
+  "sourceURL": "https://www.inaturalist.org/photos/702818017"
+ },
+ "43175": null,
+ "43374": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/532038432/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Cristina Sininho Sa",
+  "sourceURL": "https://www.inaturalist.org/photos/532038432"
+ },
+ "46217": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/383789730/medium.jpeg",
+  "license": "CC0",
+  "author": "Yann Kemper",
+  "sourceURL": "https://www.inaturalist.org/photos/383789730"
+ },
+ "65982": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/221405419/medium.jpeg",
+  "license": "CC0",
+  "author": "Rob Norris",
+  "sourceURL": "https://www.inaturalist.org/photos/221405419"
+ },
+ "66331": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/47140910/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Frank Sengpiel",
+  "sourceURL": "https://www.inaturalist.org/photos/47140910"
+ },
+ "130356": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/707006346/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Steven J. Røste",
+  "sourceURL": "https://www.inaturalist.org/photos/707006346"
+ },
+ "144737": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/430574481/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Elspeth Swan",
+  "sourceURL": "https://www.inaturalist.org/photos/430574481"
+ },
+ "208182": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/59474397/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Thomas Mesaglio",
+  "sourceURL": "https://www.inaturalist.org/photos/59474397"
+ },
+ "335816": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466169331/medium.jpeg",
+  "license": "CC0",
+  "author": "galpinmd",
+  "sourceURL": "https://www.inaturalist.org/photos/466169331"
+ },
+ "342370": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/398763800/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Saryu Mae 前 朝琉",
+  "sourceURL": "https://www.inaturalist.org/photos/398763800"
+ },
+ "359390": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152401873/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "mister_bumble",
+  "sourceURL": "https://www.inaturalist.org/photos/152401873"
+ },
+ "362292": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155220973/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Philipp Pavelka",
+  "sourceURL": "https://www.inaturalist.org/photos/155220973"
+ },
+ "460838": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/415260647/medium.jpeg",
+  "license": "CC0",
+  "author": "Agnes Trekker",
+  "sourceURL": "https://www.inaturalist.org/photos/415260647"
+ },
+ "468533": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/542730390/medium.jpg",
+  "license": "CC0",
+  "author": "Crebassa Jason",
+  "sourceURL": "https://www.inaturalist.org/photos/542730390"
+ },
+ "469257": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/153849090/medium.jpeg",
+  "license": "CC0",
+  "author": "Yann Kemper",
+  "sourceURL": "https://www.inaturalist.org/photos/153849090"
+ },
+ "473983": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/104699369/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Thomas Mesaglio",
+  "sourceURL": "https://www.inaturalist.org/photos/104699369"
+ },
+ "496256": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/767638588/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Raphaël Jaunin",
+  "sourceURL": "https://www.inaturalist.org/photos/767638588"
+ },
+ "548416": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/474417524/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "David Pereira",
+  "sourceURL": "https://www.inaturalist.org/photos/474417524"
+ },
+ "548418": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/415364401/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Wouter Beukema",
+  "sourceURL": "https://www.inaturalist.org/photos/415364401"
+ },
+ "704267": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610393123/medium.jpg",
+  "license": "CC BY 4.0",
+  "author": "Matt B",
+  "sourceURL": "https://www.inaturalist.org/photos/610393123"
+ },
+ "886337": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/289251579/medium.jpeg",
+  "license": "CC0",
+  "author": "renshuchu",
+  "sourceURL": "https://www.inaturalist.org/photos/289251579"
+ },
+ "923300": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/340613436/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Yung-Lun Lin",
+  "sourceURL": "https://www.inaturalist.org/photos/340613436"
+ },
+ "980065": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/264278257/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "mami_t_t",
+  "sourceURL": "https://www.inaturalist.org/photos/264278257"
+ },
+ "1118599": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/372695984/medium.jpg",
+  "license": "CC0",
+  "author": "John Cull",
+  "sourceURL": "https://www.inaturalist.org/photos/372695984"
+ },
+ "1633158": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/216173836/medium.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Tony van Kampen",
+  "sourceURL": "https://www.inaturalist.org/photos/216173836"
+ }
+}

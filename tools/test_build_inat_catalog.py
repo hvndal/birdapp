@@ -401,5 +401,19 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(again.urls, [])  # everything came from the cache
 
 
+class PhotoOverrideTests(unittest.TestCase):
+    def test_replaces_and_removes_by_taxon(self):
+        good = {"url": "https://x/a.jpg", "license": "CC0", "author": "A", "sourceURL": "https://x/a"}
+        entries = [{"taxonId": 1, "photo": {"old": 1}}, {"taxonId": 2, "photo": {"old": 2}},
+                   {"taxonId": 3, "photo": {"old": 3}}]
+        bc.apply_photo_overrides(entries, {"1": good, "2": None})
+        self.assertEqual([e["photo"] for e in entries], [good, None, {"old": 3}])
+
+    def test_rejects_a_licence_we_cannot_ship(self):
+        bad = {"url": "https://x/a.jpg", "license": "CC BY-NC 4.0", "author": "A", "sourceURL": "https://x/a"}
+        with self.assertRaises(ValueError):
+            bc.apply_photo_overrides([{"taxonId": 1, "photo": None}], {"1": bad})
+
+
 if __name__ == "__main__":
     unittest.main()
