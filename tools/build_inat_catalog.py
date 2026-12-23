@@ -62,7 +62,9 @@ CONTINENT_PLACES = {"africa": 97392, "asia": 97395, "europe": 97391,
                     "north-america": 97394, "oceania": 97393, "south-america": 97389}
 GROUPS = {"birds": "Aves", "frogs": "Amphibia", "mammals": "Mammalia",
           "insects": "Insecta", "arachnids": "Arachnida"}
-TARGETS = {"birds": 55, "frogs": 20, "mammals": 15, "insects": 20, "arachnids": 1000}
+TARGETS = {"birds": 110, "frogs": 30, "mammals": 22, "insects": 30, "arachnids": 1000}
+# Countries shown region by region get extra birds of their own: code -> (place id, continent, how many).
+SPOTLIGHTS = {"IN": (6681, "asia", 120)}
 CATEGORY_ORDER = ["birds", "mammals", "animals", "insects", "arachnids", "frogs", "ocean"]
 
 CETACEA, PINNIPEDS = 152871, 372843
@@ -588,11 +590,12 @@ def build_domestic(client: Client, world: World):
     return entries, taken, heard
 
 
-def add_species(client, world, entries, used, names, heard, species, category, continent, prefer_cc0):
+def add_species(client, world, entries, used, names, heard, species, category, continent, prefer_cc0,
+                place_id=None):
     """Try one species; append its entry and return True when it has a good recording."""
     if species["id"] in used or species["name"].casefold() in names:
         return False
-    place = CONTINENT_PLACES.get(continent)
+    place = place_id or CONTINENT_PLACES.get(continent)
     try:
         observations = observations_for(client, species["id"], place_id=place,
                                         quality_grade="research", per_page=30)
@@ -651,6 +654,19 @@ def build_entries(client: Client, world: World, targets=TARGETS, ocean_target=OC
         if have[continent, category] < min(targets.get(category, 0), len(pool)):
             print("== %s %s (second pass)" % (continent, category), flush=True)
             fill(continent, category, order([s for s in pool if not s["introduced"]]))
+
+    for code, (place_id, continent, extra) in SPOTLIGHTS.items():
+        print("== spotlight %s" % code, flush=True)
+        added = 0
+        for species in order(species_counts(client, place_id=place_id, iconic_taxa="Aves")):
+            if added >= extra:
+                break
+            if add_species(client, world, entries, used, names, heard, species, "birds", continent,
+                           added >= extra // 2, place_id=place_id):
+                familiarity[species["id"]] = math.inf if species["scientific"] in ICONIC else species["familiarity"]
+                added += 1
+                if added % 10 == 0:
+                    print("  %s birds: %d" % (code, added), flush=True)
 
     print("== ocean", flush=True)
     marine = [s for taxon in (CETACEA, PINNIPEDS) for s in species_counts(client, taxon_id=taxon)]
