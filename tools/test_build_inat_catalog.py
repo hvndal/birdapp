@@ -415,5 +415,14 @@ class PhotoOverrideTests(unittest.TestCase):
             bc.apply_photo_overrides([{"taxonId": 1, "photo": None}], {"1": bad})
 
 
+class KeepPublishedTests(unittest.TestCase):
+    def test_keeps_shipped_entries_and_adds_only_new_species(self):
+        def entry(i, taxon, name, tier="free"):
+            return {"id": i, "taxonId": taxon, "name": name, "tier": tier}
+        old = [entry("a", 1, "Kite"), entry("b", 2, "Crow")]
+        new = [entry("c", 1, "Kite", "pass"), entry("d", 3, "crow"), entry("e", 4, "Myna")]
+        self.assertEqual([e["id"] for e in bc.keep_published(old, new)], ["a", "b", "e"])
+
+
 if __name__ == "__main__":
     unittest.main()

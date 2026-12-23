@@ -833,6 +833,26 @@ def report(entries) -> dict:
     }
 
 
+def keep_published(published, fresh):
+    """Players collect entries by id, so nothing already shipped may vanish or change.
+
+    Published entries stay as they are; fresh ones are added for species not yet there.
+    """
+    taxa = {e["taxonId"] for e in published}
+    names = {e["name"].casefold() for e in published}
+    ids = {e["id"] for e in published}
+    added = [e for e in fresh
+             if e["taxonId"] not in taxa and e["name"].casefold() not in names and e["id"] not in ids]
+    # The paid part stays within its share of the whole; only new entries are made free for that.
+    room = int((len(published) + len(added)) * PASS_SHARE) - sum(e["tier"] == "pass" for e in published)
+    for entry in added:
+        if entry["tier"] == "pass":
+            if room <= 0:
+                entry["tier"] = "free"
+            room -= 1
+    return published + added
+
+
 def existing_count(path: Path) -> int:
     try:
         data = json.loads(path.read_text())
@@ -869,6 +889,8 @@ def main(argv=None) -> int:
         return 1
     assign_tiers(entries, familiarity)
     sort_entries(entries, familiarity)
+    if args.out.exists():
+        entries = keep_published(json.loads(args.out.read_text())["sounds"], entries)
     print(json.dumps(report(entries), indent=1))
     old = existing_count(args.out)
     if not entries or (len(entries) < old / 2 and not args.force):
