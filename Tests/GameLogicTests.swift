@@ -158,6 +158,15 @@ final class GameLogicTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(PlayerState.self, from: JSONEncoder().encode(state)), state)
     }
 
+    func testTourGoesContinentByContinentAndWestToEast() {
+        func land(_ code: String, _ continent: Continent, _ lon: Double) -> MapCountry {
+            MapCountry(code: code, name: code, continent: continent, center: [lon, 0], rings: [])
+        }
+        let map = WorldMap(countries: [land("IN", .asia, 79), land("KE", .africa, 38),
+                                       land("GH", .africa, -1), land("XX", .africa, 0)])
+        XCTAssertEqual(map.tour(of: ["IN", "KE", "GH"]).map(\.code), ["GH", "KE", "IN"])
+    }
+
     #if os(iOS)
     func testGlobePageShipsWithTheApp() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "world", withExtension: "html"))

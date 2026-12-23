@@ -26,6 +26,8 @@ struct MapScreen: View {
 
     @StateObject private var globe = GlobeController()
     @State private var suggestion: String?
+    /// The country shown in the middle of the strip below the globe.
+    @State private var focus: String?
     @State private var sheet: MapSheet?
     @State private var isVisible = false
     @State private var placedCamera = false
@@ -35,6 +37,11 @@ struct MapScreen: View {
             mapView
                 .background(Color.plum.ignoresSafeArea())
                 .overlay(alignment: .bottom) { controls }
+                .overlay(alignment: .topTrailing) {
+                    zoomButtons
+                        .padding(12)
+                        .foregroundStyle(Color.ink)
+                }
                 .navigationTitle(L("map.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbarContent }
@@ -45,6 +52,9 @@ struct MapScreen: View {
             refresh()
         }
         .onChange(of: state) { _, _ in refresh() }
+        .onChange(of: focus) { _, code in
+            if let code { turn(to: code) }
+        }
         .onChange(of: game.exploration.homeCountry) { _, code in
             if let code { show(code) }
         }
@@ -88,17 +98,100 @@ struct MapScreen: View {
     }
 
     private var controls: some View {
-        VStack(spacing: 10) {
-            if let code = suggestion { suggestionBanner(code) }
+        VStack(spacing: 8) {
             if radio.isOnAir, let item = radio.current { radioBar(item) }
-            HStack(alignment: .bottom) {
+            HStack(spacing: 8) {
                 surpriseButton
-                Spacer(minLength: 12)
-                zoomButtons
+                continentChips
+            }
+            .padding(.horizontal, 12)
+            countryStrip
+        }
+        .padding(.bottom, 10)
+        .foregroundStyle(Color.ink)
+    }
+
+    private var tour: [MapCountry] { library.map.tour(of: critterCountries) }
+
+    private var continentChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(Continent.land) { continent in
+                    let isHere = focus.flatMap { library.map.country(code: $0)?.continent } == continent
+                    Button {
+                        focus = tour.first { $0.continent == continent }?.code
+                    } label: {
+                        Text(continent.title)
+                            .font(.cozy(14, relativeTo: .subheadline).weight(.bold))
+                            .foregroundStyle(isHere ? Color.plum : Color.ink)
+                            .padding(.horizontal, 12)
+                            .frame(minHeight: 44)
+                            .background(isHere ? Color.sunrise : Color.paper, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isHere ? .isSelected : [])
+                }
             }
         }
-        .padding(12)
-        .foregroundStyle(Color.ink)
+    }
+
+    /// Swipe through the lands; the globe turns to whichever card is in front.
+    private var countryStrip: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(spacing: 10) {
+                ForEach(tour) { country in
+                    countryCard(country)
+                        .id(country.code)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.viewAligned)
+        .scrollPosition(id: $focus)
+        .contentMargins(.horizontal, 12, for: .scrollContent)
+        .frame(height: 84)
+    }
+
+    private func countryCard(_ country: MapCountry) -> some View {
+        let sounds = library.sounds(inCountry: country.code)
+        let progress = game.book.progress(in: sounds)
+        let friend = sounds.first { game.book.has($0.id) && $0.photo != nil }
+        return Button {
+            if focus == country.code { sheet = .place(.country(country.code)) } else { focus = country.code }
+        } label: {
+            HStack(spacing: 10) {
+                AsyncImage(url: friend?.photo?.url) { image in
+                    image.resizable().scaledToFill()
+                } placeholder: {
+                    Image(systemName: "cloud.fog.fill")
+                        .font(.system(size: 22))
+                        .foregroundStyle(Color.plum.opacity(0.5))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.sunrise.opacity(0.35))
+                }
+                .frame(width: 52, height: 52)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(countryName(country.code))
+                        .font(.cozy(17, relativeTo: .headline).weight(.bold))
+                        .lineLimit(1)
+                    Text(verbatim: "\(progress.collected) / \(progress.total)")
+                        .font(.cozy(14, relativeTo: .subheadline))
+                    ProgressView(value: Double(progress.collected), total: Double(max(progress.total, 1)))
+                        .tint(Color.terracotta)
+                }
+            }
+            .padding(10)
+            .frame(width: 210, height: 76)
+            .paperCard(radius: 18)
+            .overlay {
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(focus == country.code ? Color.sunrise : .clear, lineWidth: 3)
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private var surpriseButton: some View {
@@ -134,26 +227,6 @@ struct MapScreen: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(label))
-    }
-
-    private func suggestionBanner(_ code: String) -> some View {
-        HStack(spacing: 8) {
-            Text(L("map.surprise.found", countryName(code)))
-                .font(.cozy(16, relativeTo: .subheadline))
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Button(L("map.surprise.look")) { sheet = .place(.country(code)) }
-                .font(.cozy(16, relativeTo: .subheadline).weight(.bold))
-                .frame(minWidth: 44, minHeight: 44)
-            Button { suggestion = nil } label: {
-                Image(systemName: "xmark")
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityLabel(Text(L("map.close")))
-        }
-        .padding(.leading, 14)
-        .padding(.vertical, 4)
-        .paperCard(radius: 18)
     }
 
     private func radioBar(_ item: SoundItem) -> some View {
@@ -224,11 +297,13 @@ struct MapScreen: View {
         for country in library.map.countries where country.center.count >= 2 {
             let isSuggested = country.code == suggestion
             let friend = friends[country.code]?.first { $0.photo != nil }
-            guard isSuggested || friend != nil else { continue }
+            let isSinging = radio.isOnAir && radio.current?.country == country.code
+            guard isSuggested || isSinging || friend != nil else { continue }
             pins.append(GlobePin(id: country.code, lon: country.center[0], lat: country.center[1],
                                  label: countryName(country.code),
                                  photo: isSuggested ? nil : friend?.photo?.url.absoluteString,
-                                 mark: isSuggested ? "!" : nil))
+                                 mark: isSuggested ? "!" : (isSinging && friend == nil ? "♪" : nil),
+                                 singing: isSinging))
         }
         // The first of two crowded pins wins, so the suggestion goes first.
         pins.sort { $0.mark != nil && $1.mark == nil }
@@ -236,7 +311,9 @@ struct MapScreen: View {
         pins.append(GlobePin(id: "dreamland", lon: Self.dreamland.lon, lat: Self.dreamland.lat,
                              label: dreamlandTitle,
                              mark: Exploration.dreamlandRevealed(book: game.book) ? "✦" : "?"))
-        return GlobeState(clarity: clarity, pins: pins, paused: !isVisible || sheet != nil, still: reduceMotion)
+        var fog = clarity
+        fog["DREAM"] = Exploration.dreamlandRevealed(book: game.book) ? 1 : 0
+        return GlobeState(clarity: fog, pins: pins, selected: focus, paused: !isVisible || sheet != nil, still: reduceMotion)
     }
 
     private func appear() {
@@ -257,9 +334,14 @@ struct MapScreen: View {
 
     // MARK: - Moving around
 
+    /// Brings a country to the front of the strip and the globe.
     private func show(_ code: String) {
+        if focus == code { turn(to: code) } else { focus = code }
+    }
+
+    private func turn(to code: String) {
         guard let country = library.map.country(code: code), country.center.count >= 2 else { return }
-        suggestion = nil
+        if code != suggestion { suggestion = nil }
         // The longest outline stands for the mainland.
         let ring = country.rings.max { $0.count < $1.count } ?? []
         let lons = ring.map { $0[0] }, lats = ring.map { $0[1] }
@@ -294,8 +376,8 @@ struct MapScreen: View {
         if pool.isEmpty { pool = known }
         if pool.count > 1, let last = suggestion { pool.removeAll { $0 == last } }
         guard let code = pool.randomElement() else { return }
-        show(code)
         suggestion = code
+        show(code)
         AccessibilityNotification.Announcement(L("map.surprise.found", countryName(code))).post()
     }
 
@@ -307,7 +389,10 @@ struct MapScreen: View {
         case .pin(let code): sheet = .place(.country(code))
         case .point(let lon, let lat):
             if let country = library.map.country(lon: lon, lat: lat) {
+                if critterCountries.contains(country.code) { focus = country.code }
                 sheet = .place(.country(country.code))
+            } else if abs(lon - Self.dreamland.lon) < 14 && abs(lat - Self.dreamland.lat) < 9 {
+                sheet = .place(.dreamland)
             }
         }
     }

@@ -40,6 +40,17 @@ struct WorldMap: Codable, Sendable {
         return decode(data)
     }
 
+    /// The countries in `codes`, continent by continent and west to east, so that
+    /// swiping through them travels around the world.
+    func tour(of codes: Set<String>) -> [MapCountry] {
+        let order = Dictionary(uniqueKeysWithValues: Continent.allCases.enumerated().map { ($1, $0) })
+        return countries.filter { codes.contains($0.code) }.sorted {
+            let a = (order[$0.continent] ?? 0, $0.center.first ?? 0, $0.code)
+            let b = (order[$1.continent] ?? 0, $1.center.first ?? 0, $1.code)
+            return a < b
+        }
+    }
+
     func country(code: String) -> MapCountry? { countries.first { $0.code == code } }
     func country(lon: Double, lat: Double) -> MapCountry? { countries.first { $0.contains(lon: lon, lat: lat) } }
 }

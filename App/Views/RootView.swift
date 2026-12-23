@@ -2,14 +2,24 @@ import SwiftUI
 
 /// The five tabs, plus the celebration that floats over everything when a new critter is collected.
 struct RootView: View {
-    private enum AppTab: Hashable { case explore, habitats, radio, play, book }
+    private enum AppTab: String, Hashable { case explore, habitats, radio, play, book }
 
     @EnvironmentObject private var player: AudioPlayer
     @EnvironmentObject private var radio: RadioController
     @EnvironmentObject private var game: GameStore
     @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var selection: AppTab = .explore
+    @State private var selection: AppTab = RootView.firstTab
+
+    private static var firstTab: AppTab {
+        #if DEBUG
+        // The build job opens each tab to photograph it: -wildear.tab radio
+        if let name = UserDefaults.standard.string(forKey: "wildear.tab"), let tab = AppTab(rawValue: name) {
+            return tab
+        }
+        #endif
+        return .explore
+    }
 
     private var celebrating: SoundItem? {
         game.isCardSheetOpen ? nil : game.newlyCollected

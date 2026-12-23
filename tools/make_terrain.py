@@ -28,6 +28,17 @@ RIVERS = [[(-73, -4), (-65, -3), (-58, -2), (-50, 0)], [(31, 30), (32, 24), (33,
           [(9, 48), (17, 48), (19, 45), (28, 45)], [(34, 57), (44, 56), (49, 54), (48, 46)]]
 
 
+DREAM_AT = (-130, -40)
+
+
+def dreamland():
+    """A wobbly island of our own for the made-up creatures, as one [lon, lat] ring."""
+    a = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+    r = 1 + 0.18 * np.sin(3 * a) + 0.10 * np.sin(7 * a + 1)
+    return [[round(float(DREAM_AT[0] + 11 * r_ * np.cos(a_)), 2), round(float(DREAM_AT[1] + 7 * r_ * np.sin(a_)), 2)]
+            for a_, r_ in zip(a, r)]
+
+
 def px(lon, lat):
     return (lon + 180) / 360 * W, (90 - lat) / 180 * H
 
@@ -70,7 +81,7 @@ def rgb(hexcode):
 
 
 def paint(world):
-    rings = [r for c in world["countries"] for r in c["rings"]]
+    rings = [r for c in world["countries"] for r in c["rings"]] + [dreamland()]
     land = mask_of(lambda d: [d.polygon([px(*p) for p in r], fill=255) for r in rings])
     wob, fine, detail = noise(1, 160), noise(2, 24), noise(3, 6, 2)
     lat = 90 - (np.arange(H, dtype=np.float32)[:, None] + 0.5) / H * 180
@@ -98,6 +109,7 @@ def paint(world):
     put(jungle, "2f6049", "62853a")
     put(desert, "dc9f5e", "efc27d")
     put(snow, "cfd3e6", "f4eef2")
+    put(regions([(*DREAM_AT, 17, 12)], np.full((H, W), 0.5, np.float32)), "7a5aa8", "b978b4", wob)
     ground += ((detail - 0.5) * 34)[..., None]
 
     # terraces: three steps of height, each with a warm lit cliff and a purple base
@@ -204,6 +216,11 @@ def scatter(land, desert, jungle, snow, cold):
                 kind = "bush" if r < 0.07 else "gold" if r < 0.09 else None
             if kind:
                 out.append([x, y, idx[kind], int(rng.integers(8))])
+    # Dreamland grows nothing but blossom
+    for s in out:
+        lon, lat = s[0] / W * 360 - 180, 90 - s[1] / H * 180
+        if abs(lon - DREAM_AT[0]) < 18 and abs(lat - DREAM_AT[1]) < 13:
+            s[2] = idx["blossom"] if s[3] < 6 else idx["pine2"]
     for line in RANGES:
         for a, b in zip(line, line[1:]):
             (ax, ay), (bx, by) = px(*a), px(*b)

@@ -9,6 +9,7 @@ It does **not** identify sounds with the microphone. No ads, no subscription.
 
 - **Storybook globe** you can spin and zoom into, with pink mist over lands you haven't heard yet,
   and a hidden Dreamland
+- Swipe through land cards to travel, flick to spin, double-tap to zoom. The lighting follows your clock
 - **Habitats**, **Sound Book** and a **passport** of continents and countries
 - **Radio** by continent, country or habitat, with dawn and night moods and a sleep timer
 - **Guess who** quiz, **flip cards** and a four-voice **mixer**

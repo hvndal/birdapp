@@ -54,7 +54,27 @@ jobs:
             -project WildEar.xcodeproj \
             -scheme WildEar \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log
+      - name: Photograph each screen
+        run: |
+          UDID="${{ steps.sim.outputs.udid }}"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/WildEar.app"
+          mkdir -p screens
+          for tab in explore habitats radio play book; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.mander.wildear -hasOnboarded YES -wildear.tab "$tab"
+            sleep 20
+            xcrun simctl io "$UDID" screenshot "screens/$tab.png"
+          done
+          xcrun simctl launch --terminate-running-process "$UDID" com.mander.wildear -hasOnboarded NO
+          sleep 8
+          xcrun simctl io "$UDID" screenshot screens/welcome.png
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: screens
       - name: Annotate errors
         if: failure()
         run: |

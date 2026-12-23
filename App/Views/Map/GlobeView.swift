@@ -10,12 +10,15 @@ struct GlobePin: Encodable, Equatable {
     let label: String
     var photo: String?
     var mark: String?
+    var singing = false
 }
 
 /// Everything the globe draws that depends on the player.
 struct GlobeState: Encodable, Equatable {
     var clarity: [String: Double] = [:]
     var pins: [GlobePin] = []
+    /// The country whose border glows.
+    var selected: String?
     var paused = true
     var still = false
 }
@@ -37,6 +40,7 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
 
     private struct Land: Encodable {
         let c: String
+        let n: String
         let ctr: [Double]
         let r: [[[Double]]]
     }
@@ -98,7 +102,7 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
         switch type {
         case "ready":
             isReady = true
-            let lands = countries.map { Land(c: $0.code, ctr: $0.center, r: $0.rings) }
+            let lands = countries.map { Land(c: $0.code, n: countryName($0.code), ctr: $0.center, r: $0.rings) }
             if let text = json(lands) { run("window.app.world(\(text))") }
             sendState()
         case "pin":
@@ -107,6 +111,8 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
             if let lon = body["lon"] as? Double, let lat = body["lat"] as? Double {
                 onTap?(.point(lon: lon, lat: lat))
             }
+        case "lost":
+            load()
         default:
             break
         }
