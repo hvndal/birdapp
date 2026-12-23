@@ -17,15 +17,15 @@ It does **not** identify sounds with the microphone. No ads, no subscription.
 - History for every country with recordings, and regions within 17 of them (English only)
 - 16 app languages and listing text for 21 App Store locales
 
-1,215 real recordings (851 free, 364 in the paid tier) with 1,190 photos, plus 10 made-up Dreamland
+2,122 real recordings (1,568 free, 554 in the paid tier) with 2,097 photos, plus 10 made-up Dreamland
 creatures synthesised by `tools/make_dreamland.py`.
 
 ## Status
 
-- The app builds and its unit tests pass in GitHub Actions. **Nobody has run the screens on a
-  simulator or a phone yet.**
+- The app builds, passes its unit tests and shows its main screens on the iPhone simulator in GitHub
+  Actions. **Nobody has run it on a phone yet.**
 - The globe is a WebGL page (`App/Resources/world.html`) in a web view. It has been tested in a desktop
-  browser with a stand-in for the app, not on an iPhone, so its speed and battery use are unknown.
+  browser and on the simulator, not on an iPhone, so its speed and battery use are unknown.
 
 ## Before release
 
