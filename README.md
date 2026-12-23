@@ -17,7 +17,7 @@ It does **not** identify sounds with the microphone. No ads, no subscription.
 - History for every country with recordings, and regions within 17 of them (English only)
 - 16 app languages and listing text for 21 App Store locales
 
-2,122 real recordings (1,568 free, 554 in the paid tier) with 2,097 photos, plus 10 made-up Dreamland
+2,122 real recordings (1,568 free, 554 in the paid tier) with 2,073 photos, plus 10 made-up Dreamland
 creatures synthesised by `tools/make_dreamland.py`.
 
 ## Status
