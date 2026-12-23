@@ -52,6 +52,9 @@ struct MapScreen: View {
                 .navigationTitle(L("map.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbarContent }
+                // The globe is dark; keep the bars readable over it.
+                .toolbarBackground(Color.paper, for: .navigationBar, .tabBar)
+                .toolbarBackground(.visible, for: .navigationBar, .tabBar)
         }
         .onAppear { appear() }
         .onDisappear {
