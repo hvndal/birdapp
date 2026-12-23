@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "Wereldpas", "description": "Alle vergrendelde stemmen, elk continent"},
+  "com.mander.wildear.continent.africa": {"name": "Afrika-pakket", "description": "Ontgrendel alle stemmen uit Afrika"},
+  "com.mander.wildear.continent.asia": {"name": "Azië-pakket", "description": "Ontgrendel alle stemmen uit Azië"},
+  "com.mander.wildear.continent.europe": {"name": "Europa-pakket", "description": "Ontgrendel alle stemmen uit Europa"},
+  "com.mander.wildear.continent.northamerica": {"name": "Noord-Amerika-pakket", "description": "Ontgrendel alle stemmen uit Noord-Amerika"},
+  "com.mander.wildear.continent.oceania": {"name": "Oceanië-pakket", "description": "Ontgrendel alle stemmen uit Oceanië"},
+  "com.mander.wildear.continent.southamerica": {"name": "Zuid-Amerika-pakket", "description": "Ontgrendel alle stemmen uit Zuid-Amerika"},
+  "com.mander.wildear.lantern5": {"name": "5 mistlantaarns", "description": "Elke lantaarn maakt één land mistvrij"},
+  "com.mander.wildear.hint10": {"name": "10 quiztips", "description": "Elke tip haalt twee foute antwoorden weg"}
+}

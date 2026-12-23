@@ -1,0 +1,38 @@
+{
+  "com.mander.wildear.worldpass": {
+    "name": "Pase Mundial",
+    "description": "Desbloquea todas las voces de pago"
+  },
+  "com.mander.wildear.continent.africa": {
+    "name": "Paquete África",
+    "description": "Desbloquea las voces de pago de África"
+  },
+  "com.mander.wildear.continent.asia": {
+    "name": "Paquete Asia",
+    "description": "Desbloquea las voces de pago de Asia"
+  },
+  "com.mander.wildear.continent.europe": {
+    "name": "Paquete Europa",
+    "description": "Desbloquea las voces de pago de Europa"
+  },
+  "com.mander.wildear.continent.northamerica": {
+    "name": "Paquete América del Norte",
+    "description": "Las voces de pago de América del Norte"
+  },
+  "com.mander.wildear.continent.oceania": {
+    "name": "Paquete Oceanía",
+    "description": "Desbloquea las voces de pago de Oceanía"
+  },
+  "com.mander.wildear.continent.southamerica": {
+    "name": "Paquete América del Sur",
+    "description": "Las voces de pago de América del Sur"
+  },
+  "com.mander.wildear.lantern5": {
+    "name": "5 farolillos de niebla",
+    "description": "Cada uno despeja la niebla de un país"
+  },
+  "com.mander.wildear.hint10": {
+    "name": "10 pistas de Pip",
+    "description": "Cada pista quita dos respuestas erróneas"
+  }
+}

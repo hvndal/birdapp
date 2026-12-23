@@ -19,7 +19,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Mosdrage",
+    "de": "Moosdrache",
+    "es": "Dragón de musgo",
+    "fi": "Sammallohikäärme",
+    "fr": "Dragon des mousses",
+    "he": "דרקון טחב",
+    "it": "Drago del muschio",
+    "ja": "コケドラゴン",
+    "ko": "이끼 드래곤",
+    "nb": "Mosedrage",
+    "nl": "Mosdraak",
+    "pt-BR": "Dragão de musgo",
+    "sv": "Mossdrake",
+    "zh-Hans": "苔藓龙",
+    "zh-Hant": "苔蘚龍"
+   }
   },
   {
    "id": "dream-glimmerwisp",
@@ -39,7 +56,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Glimtelys",
+    "de": "Schimmerlicht",
+    "es": "Chispa titilante",
+    "fi": "Tuikevirva",
+    "fr": "Feu follet scintillant",
+    "he": "זיק מנצנץ",
+    "it": "Fiammella scintillante",
+    "ja": "きらめきウィスプ",
+    "ko": "반짝 도깨비불",
+    "nb": "Glimmerlys",
+    "nl": "Glinsterlichtje",
+    "pt-BR": "Faísca cintilante",
+    "sv": "Glimmerbloss",
+    "zh-Hans": "微光精灵",
+    "zh-Hant": "微光精靈"
+   }
   },
   {
    "id": "dream-cloudwhale",
@@ -59,7 +93,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Skyhval",
+    "de": "Wolkenwal",
+    "es": "Ballena nube",
+    "fi": "Pilvivalas",
+    "fr": "Baleine des nuages",
+    "he": "לווייתן ענן",
+    "it": "Balena delle nuvole",
+    "ja": "雲クジラ",
+    "ko": "구름 고래",
+    "nb": "Skyhval",
+    "nl": "Wolkenwalvis",
+    "pt-BR": "Baleia-nuvem",
+    "sv": "Molnval",
+    "zh-Hans": "云鲸",
+    "zh-Hant": "雲鯨"
+   }
   },
   {
    "id": "dream-lanternmoth",
@@ -79,7 +130,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Lanternemøl",
+    "de": "Laternenmotte",
+    "es": "Polilla farolillo",
+    "fi": "Lyhtyperho",
+    "fr": "Phalène lanterne",
+    "he": "עש פנס",
+    "it": "Falena lanterna",
+    "ja": "ちょうちん蛾",
+    "ko": "등불 나방",
+    "nb": "Lyktesvermer",
+    "nl": "Lantaarnmot",
+    "pt-BR": "Mariposa-lanterna",
+    "sv": "Lyktsvärmare",
+    "zh-Hans": "灯笼蛾",
+    "zh-Hant": "燈籠蛾"
+   }
   },
   {
    "id": "dream-bubblenewt",
@@ -99,7 +167,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Boblesalamander",
+    "de": "Blubbermolch",
+    "es": "Tritón burbuja",
+    "fi": "Kuplalisko",
+    "fr": "Triton à bulles",
+    "he": "טריטון בועות",
+    "it": "Tritone delle bolle",
+    "ja": "あわあわイモリ",
+    "ko": "거품 도롱뇽",
+    "nb": "Boblesalamander",
+    "nl": "Bubbelsalamander",
+    "pt-BR": "Tritão-bolha",
+    "sv": "Bubbelsalamander",
+    "zh-Hans": "泡泡蝾螈",
+    "zh-Hant": "泡泡蠑螈"
+   }
   },
   {
    "id": "dream-pebblepup",
@@ -119,7 +204,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Stenhvalp",
+    "de": "Kieselwelpe",
+    "es": "Cachorrito guijarro",
+    "fi": "Kivipentu",
+    "fr": "Chiot galet",
+    "he": "כלבלב אבנים",
+    "it": "Cucciolo di ciottoli",
+    "ja": "小石わんこ",
+    "ko": "조약돌 강아지",
+    "nb": "Steinvalp",
+    "nl": "Kiezelpup",
+    "pt-BR": "Cachorrinho de pedrinhas",
+    "sv": "Kiselvalp",
+    "zh-Hans": "卵石小狗",
+    "zh-Hant": "卵石小狗"
+   }
   },
   {
    "id": "dream-thistleimp",
@@ -139,7 +241,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Tidseltrold",
+    "de": "Distelkobold",
+    "es": "Duendecillo del cardo",
+    "fi": "Ohdaketonttu",
+    "fr": "Lutin des chardons",
+    "he": "שדון קוצים",
+    "it": "Folletto dei cardi",
+    "ja": "アザミの小鬼",
+    "ko": "엉겅퀴 꼬마 도깨비",
+    "nb": "Tistelnisse",
+    "nl": "Distelkobold",
+    "pt-BR": "Duende do cardo",
+    "sv": "Tistelvätte",
+    "zh-Hans": "蓟草小妖",
+    "zh-Hant": "薊草小妖"
+   }
   },
   {
    "id": "dream-frostkit",
@@ -159,7 +278,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Frostræv",
+    "de": "Frostfüchschen",
+    "es": "Zorrito de escarcha",
+    "fi": "Huurrekettu",
+    "fr": "Renardeau de givre",
+    "he": "גור כפור",
+    "it": "Volpacchiotto di brina",
+    "ja": "霜の子ぎつね",
+    "ko": "서리 아기 여우",
+    "nb": "Frostunge",
+    "nl": "IJsvosje",
+    "pt-BR": "Raposinha da geada",
+    "sv": "Frostunge",
+    "zh-Hans": "霜雪小狐",
+    "zh-Hant": "霜雪小狐"
+   }
   },
   {
    "id": "dream-teapotsnail",
@@ -179,7 +315,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Tepottesnegl",
+    "de": "Teekannenschnecke",
+    "es": "Caracol tetera",
+    "fi": "Teepannuetana",
+    "fr": "Escargot théière",
+    "he": "חילזון קומקום",
+    "it": "Chiocciola teiera",
+    "ja": "ティーポットかたつむり",
+    "ko": "찻주전자 달팽이",
+    "nb": "Tekannesnegl",
+    "nl": "Theepotslak",
+    "pt-BR": "Caracol-chaleira",
+    "sv": "Tekannesnigel",
+    "zh-Hans": "茶壶蜗牛",
+    "zh-Hant": "茶壺蝸牛"
+   }
   },
   {
    "id": "dream-clockcricket",
@@ -199,7 +352,24 @@
    "sourceURL": "https://github.com/hvndal/birdapp/blob/main/tools/make_dreamland.py",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
    "originalTitle": null,
-   "photo": null
+   "photo": null,
+   "names": {
+    "da": "Urværksfårekylling",
+    "de": "Uhrwerkgrille",
+    "es": "Grillo de cuerda",
+    "fi": "Kellopelisirkka",
+    "fr": "Grillon mécanique",
+    "he": "צרצר מכני",
+    "it": "Grillo meccanico",
+    "ja": "ぜんまいコオロギ",
+    "ko": "태엽 귀뚜라미",
+    "nb": "Urverksiriss",
+    "nl": "Uurwerkkrekel",
+    "pt-BR": "Grilo de corda",
+    "sv": "Urverkssyrsa",
+    "zh-Hans": "发条蟋蟀",
+    "zh-Hant": "發條蟋蟀"
+   }
   }
  ]
 }

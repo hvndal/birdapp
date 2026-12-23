@@ -1,0 +1,419 @@
+/*
+  WildEar, Swedish (sv). The source language is en.lproj; keys and placeholders must match it.
+  Check all languages with: python3 tools/check_strings.py
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "Ängen";
+"habitat.mammals" = "Skogen";
+"habitat.animals" = "Bondgården";
+"habitat.insects" = "Trädgården";
+"habitat.arachnids" = "Spindelvrån";
+"habitat.frogs" = "Dammen";
+"habitat.ocean" = "Stranden";
+"habitat.fantasy" = "Drömlandet";
+
+"category.birds" = "Fåglar";
+"category.mammals" = "Däggdjur";
+"category.animals" = "Djur";
+"category.insects" = "Insekter";
+"category.arachnids" = "Spindeldjur";
+"category.frogs" = "Grodor";
+"category.ocean" = "Hav";
+"category.fantasy" = "Fantasi";
+
+"tagline.birds" = "Gryningskör och nattliga läten";
+"tagline.mammals" = "Ylanden, vrål och pip";
+"tagline.animals" = "Gård, husdjur och vänner";
+"tagline.insects" = "Surr, sirp och brum";
+"tagline.arachnids" = "Åtta ben, sällsynta ljud";
+"tagline.frogs" = "Kvack och grodpip";
+"tagline.ocean" = "Valar, sälar och plask";
+"tagline.fantasy" = "Drakar och påhittade väsen";
+
+"continent.africa" = "Afrika";
+"continent.asia" = "Asien";
+"continent.europe" = "Europa";
+"continent.north-america" = "Nordamerika";
+"continent.oceania" = "Oceanien";
+"continent.south-america" = "Sydamerika";
+"continent.ocean" = "Öppna havet";
+"continent.dreamland" = "Drömlandet";
+
+"level.unmet" = "Inte träffad än";
+"level.heard" = "Hörd";
+"level.learned" = "Inlärd";
+"level.friend" = "Vän";
+
+"mood.any" = "När som helst";
+"mood.dawn" = "Gryning";
+"mood.night" = "Natt";
+
+"time.dawn" = "Gryning";
+"time.day" = "Dag";
+"time.night" = "Natt";
+
+"flavor.0" = "Låter som en sömnig eftermiddag.";
+"flavor.1" = "Väldigt nöjd med sig själv i dag.";
+"flavor.2" = "Vill gärna att du lyssnar noga.";
+"flavor.3" = "Har något viktigt att säga.";
+"flavor.4" = "Gnolar på i sin egen takt.";
+"flavor.5" = "Blyg först, sedan högljudd.";
+"flavor.6" = "Borde nog ha gått och lagt sig.";
+"flavor.7" = "Hälsar från någonstans i närheten.";
+
+"store.unavailable" = "Butiken är inte tillgänglig just nu. Försök igen om en liten stund.";
+"store.pending" = "Ditt köp väntar på godkännande. Det kommer fram när det har godkänts.";
+"store.failed" = "Något gick fel med butiken. Försök igen.";
+"store.nothingToRestore" = "Det fanns inga tidigare köp att återställa.";
+"store.restored" = "Dina köp har återställts.";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "Utforska";
+"shell.tab.habitats" = "Miljöer";
+"shell.tab.radio" = "Radio";
+"shell.tab.play" = "Spela";
+"shell.tab.book" = "Album";
+
+"shell.alert.title" = "Butik";
+"shell.alert.ok" = "OK";
+"shell.close" = "Stäng";
+
+"shell.ring.label" = "Framsteg";
+"shell.ring.value" = "%lld procent";
+
+"shell.mystery" = "En mystisk röst";
+"shell.mystery.waiting" = "Någon från %@ väntar på att få träffa dig.";
+"shell.card.hint" = "Öppnar krabatens kort";
+
+"shell.celebrate.title" = "En ny vän!";
+"shell.celebrate.stamped" = "Instämplad i ditt ljudalbum.";
+"shell.celebrate.dismiss" = "Härligt";
+"shell.celebrate.announce" = "Ny vän i samlingen: %@";
+"shell.pip.happy" = "Pip ser glad ut";
+"shell.pip.listening" = "Pip lyssnar noga";
+"shell.pip.sleepy" = "Pip är sömnig";
+"shell.pip.excited" = "Pip är jätteivrig";
+
+"shell.greeting.morning" = "God morgon";
+"shell.greeting.afternoon" = "God eftermiddag";
+"shell.greeting.evening" = "God kväll";
+"shell.home.subtitle" = "Vem ska vi lyssna efter i dag?";
+"shell.visitor.title" = "Dagens gäst";
+"shell.visitor.a11y" = "Dagens gäst: %1$@. %2$@";
+"shell.habitat.a11y" = "%1$@, %2$@";
+"shell.progress.of" = "%1$lld av %2$lld";
+"shell.progress.collected" = "%1$lld av %2$lld samlade";
+
+"shell.pass.title" = "Världsbiljetten";
+"shell.pass.subtitle" = "Ett enda köp öppnar alla låsta röster, i alla världsdelar.";
+"shell.pass.owned" = "Världsbiljetten är din";
+
+"shell.habitat.subtitle" = "%1$@: %2$@";
+"shell.habitat.failed" = "Ljudet gick inte att ladda. Kontrollera anslutningen och tryck på spela för att försöka igen.";
+"shell.habitat.empty.title" = "%@ är alldeles tyst";
+"shell.habitat.empty.text" = "Ingen har flyttat in än. Pip tar en liten tupplur så länge.";
+"shell.row.a11y" = "%1$@, %2$@";
+"shell.locked.a11y" = "%@, låst";
+"shell.locked.hint" = "Visar hur du låser upp";
+"shell.play.a11y" = "Spela upp %@";
+"shell.pause.a11y" = "Pausa %@";
+
+"shell.onboard.skip" = "Hoppa över";
+"shell.onboard.skip.a11y" = "Hoppa över introduktionen";
+"shell.onboard.next" = "Nästa";
+"shell.onboard.start" = "Börja";
+"shell.onboard.meet.title" = "Möt Pip";
+"shell.onboard.meet.text" = "Pip älskar att lyssna. Tillsammans upptäcker ni vem som sjunger, surrar och plaskar där ute.";
+"shell.onboard.listen.title" = "Stanna och lyssna";
+"shell.onboard.listen.text" = "Lyssna på en röst en liten stund, så får krabaten en plats i ditt ljudalbum.";
+"shell.onboard.fog.title" = "Skingra dimman";
+"shell.onboard.fog.text" = "Världskartan är dimmig från början. Varje krabat du träffar hjälper till att skingra dimman.";
+"shell.onboard.home.title" = "Var är hemma?";
+"shell.onboard.home.text" = "Ditt hemland är fritt från dimma från start. Du behöver inte välja något, och valet stannar på din enhet.";
+"shell.onboard.home.choose" = "Välj ett land";
+"shell.onboard.home.hint" = "Öppnar listan över länder";
+
+"shell.country.title" = "Hemland";
+"shell.country.search" = "Sök land";
+"shell.country.none" = "Inte valt";
+
+"shell.settings.title" = "Inställningar";
+"shell.settings.home" = "Hemma";
+"shell.settings.country" = "Hemland";
+"shell.settings.home.footer" = "Ditt hemland är alltid fritt från dimma på kartan.";
+"shell.settings.purchases" = "Köp";
+"shell.settings.restore" = "Återställ köp";
+"shell.settings.purchases.footer" = "Bara engångsköp. Inga prenumerationer.";
+"shell.settings.about" = "Om appen";
+"shell.settings.credits" = "Tack och licenser";
+"shell.settings.privacy" = "Integritet";
+"shell.settings.privacy.text" = "Allt du gör stannar på den här enheten. Foton och ljud strömmas från iNaturalist.";
+
+"shell.wallet.title" = "Förråd";
+"shell.wallet.lanterns" = "Dimlyktor";
+"shell.wallet.lanterns.earn" = "Varje lykta skingrar dimman över ett land. Du får en för varje %lld nya krabater du träffar.";
+"shell.wallet.hints" = "Ledtrådar";
+"shell.wallet.hints.earn" = "Varje ledtråd tar bort två felaktiga svar. Du får en för varje %lld rätta svar.";
+"shell.wallet.footer" = "Båda går att få bara genom att spela.";
+"shell.wallet.more" = "Skaffa fler lyktor och ledtrådar";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "Utforska";
+"map.jump" = "Hoppa till en plats";
+"map.home" = "Hem";
+"map.list" = "Landlista";
+"map.list.title" = "Platser";
+"map.list.elsewhere" = "På andra håll";
+"map.search" = "Sök land";
+"map.done" = "Klar";
+"map.close" = "Stäng";
+"map.zoomIn" = "Zooma in";
+"map.zoomOut" = "Zooma ut";
+"map.surprise" = "Överraska mig";
+"map.surprise.found" = "Vad sägs om %@?";
+"map.surprise.look" = "Ta en titt";
+"map.a11y.map" = "Världskarta";
+"map.a11y.hint" = "Använd landlistan för att utforska utan kartan.";
+"map.progress" = "Träffade: %1$lld av %2$lld";
+"map.noCritters" = "Inga röster härifrån än.";
+"map.fog.home" = "Hemma. Här är himlen alltid klar.";
+"map.fog.clear" = "Här har dimman lättat.";
+"map.fog.thin" = "Dimman börjar lätta. Träffa fler röster härifrån så skingras den.";
+"map.fog.thick" = "Landet ligger i dimma. Träffa en röst härifrån eller tänd en dimlykta.";
+"map.state.clear" = "Klart";
+"map.state.thin" = "Dimman lättar";
+"map.state.fog" = "I dimma";
+"map.light" = "Tänd en dimlykta";
+"map.lit" = "Dimman över %@ har skingrats.";
+"map.lanterns" = "Dimlyktor: %lld";
+"map.lanterns.earn" = "Du får också en lykta för varje %lld nya krabater.";
+"map.lanterns.buy" = "Köp %1$lld dimlyktor för %2$@";
+"map.radio.here" = "Starta radio här";
+"map.radio.continent" = "Starta radio från %@";
+"map.radio.stop" = "Stäng av radion";
+"map.radio.pause" = "Pausa radion";
+"map.radio.resume" = "Återuppta radion";
+"map.radio.few" = "Det finns inte tillräckligt många röster här för en radiokanal än.";
+"map.mystery" = "En mystisk röst";
+"map.play" = "Spela upp %@";
+"map.pause" = "Pausa %@";
+"map.open.hint" = "Öppnar krabatens kort";
+"map.locked.hint" = "Visar hur du låser upp krabaten";
+"map.sea.title" = "Ute till havs";
+"map.dreamland.title" = "Drömlandet";
+"map.dreamland.mystery" = "Ett mystiskt moln";
+"map.dreamland.hint" = "Något ligger och sover inne i dimman. Träffa %1$lld krabater för att hitta det. Träffade hittills: %2$lld";
+"map.dreamland.found" = "En gömd ö med påhittade varelser.";
+"map.ok" = "OK";
+"map.fog.quiet" = "Landet ligger i dimma. Träffa fler röster från samma världsdel eller tänd en dimlykta.";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "Radio";
+"radio.station.everywhere" = "Överallt";
+"radio.station.choose" = "Välj kanal";
+"radio.section.continents" = "Världsdelar";
+"radio.section.habitats" = "Miljöer";
+"radio.section.countries" = "Länder";
+"radio.close" = "Stäng";
+"radio.done" = "Klar";
+"radio.cancel" = "Avbryt";
+"radio.dial" = "Kanalratt";
+"radio.dial.hint" = "Öppnar kanallistan";
+"radio.mood" = "Stämning";
+"radio.play" = "Spela";
+"radio.pause" = "Pausa";
+"radio.previous" = "Föregående röst";
+"radio.next" = "Nästa röst";
+"radio.onAir" = "Sänds nu: %@";
+"radio.mystery" = "En mystisk röst";
+"radio.collectHint" = "Fortsätt lyssna så hamnar rösten i ditt ljudalbum.";
+"radio.recordedIn" = "Inspelat i: %@";
+"radio.timeOfDay" = "Tid på dygnet: %@";
+"radio.recordingBy" = "Inspelning: %1$@ · %2$@";
+"radio.photoBy" = "Foto: %1$@ · %2$@";
+"radio.openCard" = "Öppna kort och källor";
+"radio.loadFailed" = "Ljudet gick inte att ladda. Kontrollera anslutningen och tryck på spela för att försöka igen.";
+"radio.few.title" = "Den här kanalen är väldigt tyst";
+"radio.few.body" = "En kanal behöver minst %lld röster. Prova en annan stämning eller kanal.";
+"radio.few.locked" = "Vissa röster här kan låsas upp med ett engångsköp.";
+"radio.unlock" = "Lås upp mer";
+"radio.sleep" = "Sovtimer";
+"radio.sleep.off" = "Av";
+"radio.sleep.minutes" = "%lld min";
+
+/* Mixer */
+"radio.mix.title" = "Min natt";
+"radio.mix.subtitle" = "Blanda dina egna röster";
+"radio.mix.intro" = "Blanda upp till %lld röster som du har träffat.";
+"radio.mix.add" = "Lägg till en röst";
+"radio.mix.count" = "I din mix: %1$lld av %2$lld";
+"radio.mix.card" = "Kort och källor för %@";
+"radio.mix.remove" = "Ta bort %@ ur mixen";
+"radio.mix.volume" = "Volym för %@";
+"radio.mix.name" = "Namnge mixen";
+"radio.mix.defaultName" = "Min natt %lld";
+"radio.mix.save" = "Spara mixen";
+"radio.mix.saved" = "Sparade mixar";
+"radio.mix.load.hint" = "Öppnar och spelar upp mixen";
+"radio.mix.delete" = "Radera";
+"radio.mix.delete.named" = "Radera mixen %@";
+"radio.mix.deleteTitle" = "Radera den här mixen?";
+"radio.mix.empty.title" = "Ingen att bjuda in än";
+"radio.mix.empty.body" = "Lyssna på en röst ända till slutet. Sedan kan den få vara med i din natt.";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "Spela";
+"play.hub.intro" = "Vad ska vi leka?";
+"play.hints.balance" = "Pips ledtrådar: %lld";
+"play.hints.earn" = "Rätta svar som ger en ny ledtråd: %lld";
+
+/* Guess who */
+"play.quiz.title" = "Gissa vem";
+"play.quiz.subtitle" = "Lyssna och välj sedan namnet.";
+"play.quiz.who" = "Vem kan det vara?";
+"play.quiz.right" = "Du känner igen rösten! Det är %@.";
+"play.quiz.wrong" = "Bra försök! Det var %@.";
+"play.quiz.score" = "Rätt gissade: %1$lld av %2$lld";
+"play.quiz.playMystery" = "Spela upp det mystiska ljudet";
+"play.quiz.playAgain" = "Spela upp %@ igen";
+"play.quiz.loadFailed" = "Ljudet kunde inte laddas. Kontrollera anslutningen eller försök igen om en stund.";
+"play.quiz.tryAnother" = "Prova ett annat ljud";
+"play.quiz.correct" = "Rätt svar";
+"play.quiz.yourGuess" = "Din gissning";
+"play.quiz.hint" = "Pips ledtråd (%lld kvar)";
+"play.quiz.getHints" = "Skaffa fler ledtrådar";
+"play.quiz.hintExplained" = "Tar bort två felaktiga svar";
+"play.quiz.hintUsed" = "Två felaktiga svar är borttagna.";
+"play.quiz.next" = "Nästa ljud";
+"play.quiz.empty.title" = "Träffa några vänner till";
+"play.quiz.empty.body" = "Krabater kvar att träffa innan spelet kan börja: %lld. Lyssna på ett ljud ända till slutet för att träffa en.";
+
+/* Flip cards */
+"play.cards.title" = "Vändkort";
+"play.cards.subtitle" = "Lyssna, vänd och se om du kunde.";
+"play.cards.progress" = "Kort %1$lld av %2$lld";
+"play.cards.mystery" = "En mystisk röst";
+"play.cards.play" = "Spela upp ljudet";
+"play.cards.pause" = "Pausa";
+"play.cards.tapToFlip" = "Tryck på kortet för att vända det";
+"play.cards.flip" = "Visa vem det är";
+"play.cards.knew" = "Kunde den";
+"play.cards.learning" = "Övar än";
+"play.cards.photoCredit" = "Foto: %1$@ · %2$@";
+"play.cards.loadFailed" = "Ljudet kunde inte laddas. Kontrollera anslutningen och tryck på spela för att försöka igen.";
+"play.cards.empty.title" = "Träffa en vän först";
+"play.cards.empty.body" = "Vändkorten visar krabater som du redan har träffat. Lyssna på ett ljud ända till slutet för att lägga till en.";
+"play.cards.caughtUp.title" = "Du är ikapp!";
+"play.cards.caughtUp.body" = "Inga kort står på tur just nu. De kommer tillbaka av sig själva, så det är ingen brådska.";
+"play.cards.done.title" = "Omgången är klar";
+"play.cards.done.knew" = "Kunde: %lld";
+"play.cards.done.learning" = "Övar än: %lld";
+"play.cards.done.again" = "En omgång till";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "Mystisk röst";
+"collect.locked" = "Låst";
+"collect.done" = "Klar";
+"collect.close" = "Stäng";
+"collect.ok" = "OK";
+"collect.licenceTerms" = "Licensvillkor";
+"collect.licenceTerms.spoken" = "Villkor för licensen %@";
+"collect.source" = "Källa";
+"collect.source.recording" = "Källa till den här inspelningen";
+"collect.originalTitle" = "Originaltitel: %@";
+"collect.recording.by" = "Inspelning: %1$@ · %2$@";
+"collect.photo.by" = "Foto: %1$@ · %2$@";
+"collect.photo.source" = "Fotokälla";
+"collect.photo.licenceTerms" = "Licensvillkor för fotot";
+
+/* Critter card */
+"collect.card.waiting" = "Någon från %@ väntar på att få träffa dig.";
+"collect.card.level" = "Vänskapsnivå: %@";
+"collect.card.metOn" = "Träffades %@";
+"collect.card.listens" = "Lyssningar: %lld";
+"collect.card.where" = "Var: %@";
+"collect.card.when" = "När: %@";
+"collect.card.play" = "Spela upp %@";
+"collect.card.playMystery" = "Spela upp den mystiska rösten";
+"collect.card.pause" = "Pausa";
+"collect.card.playHint" = "Lyssna för att samla den här rösten";
+"collect.card.unlock" = "Lås upp";
+"collect.card.hint.lockedPack" = "Rösten ingår i Världsbiljetten eller i paketet för dess världsdel.";
+"collect.card.hint.lockedWorld" = "Rösten ingår i Världsbiljetten.";
+"collect.card.hint.failed" = "Ljudet gick inte att ladda. Kontrollera anslutningen och tryck på spela för att försöka igen.";
+"collect.card.hint.enjoy" = "Njut av sällskapet.";
+"collect.card.hint.again" = "Tryck för att lyssna igen.";
+"collect.card.hint.collect" = "Lyssna till slutet för att samla rösten. Långa inspelningar räknas efter %lld sekunder.";
+"collect.card.hint.keepListening" = "Fortsätt lyssna. Långa inspelningar räknas efter %lld sekunder.";
+
+/* Sound Book and passport */
+"collect.book.title" = "Ljudalbum";
+"collect.book.settings" = "Inställningar";
+"collect.book.empty.title" = "Albumet väntar";
+"collect.book.empty.message" = "Det finns inga ljud att samla på än.";
+"collect.book.first.title" = "Din första vän finns där ute";
+"collect.book.first.message" = "Lyssna på en röst så stämplas den in här.";
+"collect.book.voicesCollected" = "samlade röster";
+"collect.book.overall" = "%1$lld av %2$lld röster samlade";
+"collect.book.progress" = "%1$@, %2$lld av %3$lld samlade";
+"collect.book.expanded" = "Utfälld";
+"collect.book.collapsed" = "Hopfälld";
+"collect.book.tile" = "%1$@, %2$@";
+"collect.book.openHint" = "Öppnar kortet";
+"collect.book.unlockHint" = "Visar hur du låser upp";
+"collect.passport.title" = "Stämpelpasset";
+"collect.passport.countries" = "Besökta länder";
+"collect.passport.noCountries" = "Inga landsstämplar än. Träffa en krabat för att besöka dess land.";
+
+/* Paywall */
+"collect.paywall.title" = "Lås upp fler röster";
+"collect.paywall.headline" = "Hör mer av det vilda";
+"collect.paywall.promise" = "Engångsköp. Ingen prenumeration. Ingen reklam.";
+"collect.paywall.free" = "Gratis för alla: %1$lld av %2$lld röster, plus kartan, radion, gissningsleken, vändkorten, ljudmixern och ljudalbumet. Inspelningar med CC BY är alltid gratis.";
+"collect.paywall.worldPass" = "Världsbiljetten";
+"collect.paywall.worldPass.detail" = "Låser upp alla låsta röster, i alla världsdelar och ännu längre bort. Extra röster: %lld";
+"collect.paywall.pack" = "%@paketet";
+"collect.paywall.pack.detail" = "Låser upp de låsta rösterna i den här världsdelen. Extra röster: %lld";
+"collect.paywall.worldOnly" = "Röster härifrån ingår i Världsbiljetten.";
+"collect.paywall.lanterns" = "Dimlyktor ×%lld";
+"collect.paywall.lanterns.detail" = "Varje lykta skingrar dimman över ett land. Du kan också få dem genom att spela. Nya krabater per gratis lykta: %1$lld. Du har: %2$lld.";
+"collect.paywall.hints" = "Pips ledtrådar ×%lld";
+"collect.paywall.hints.detail" = "Varje ledtråd tar bort två felaktiga svar i gissningsleken. Du kan också få dem genom att spela. Rätta svar per gratis ledtråd: %1$lld. Du har: %2$lld.";
+"collect.paywall.pricePlaceholder" = "Pris saknas";
+"collect.paywall.buy" = "Köp %1$@ för %2$@";
+"collect.paywall.buyNoPrice" = "Köp %@";
+"collect.paywall.owned" = "Köpt";
+"collect.paywall.included" = "Ingår i din Världsbiljett";
+"collect.paywall.restore" = "Återställ köp";
+"collect.paywall.footnote" = "Världsbiljetten och världsdelspaketen köper du en gång och kan återställa. Lyktor och ledtrådar går åt när du spelar. Inget är slumpmässigt.";
+
+/* Credits */
+"collect.credits.title" = "Tack till";
+"collect.credits.intro" = "Alla ljud och foton i WildEar är public domain, CC0 eller CC BY. Tack till alla som har delat med sig av dem. Foton kan vara beskurna för att passa.";
+"collect.credits.mystery" = "Krabater som du inte har träffat än är hemliga även här.";
+"collect.credits.showTitle" = "Visa originaltiteln (den kan avslöja namnet)";
+"collect.credits.search" = "Sök namn och upphovspersoner";
+"collect.credits.noMatches" = "Inga träffar.";
+"collect.credits.section" = "%1$@: %2$@";
+"collect.credits.licenceFor" = "Licensvillkor för %@";
+"collect.credits.sourceFor" = "Källa till inspelningen av %@";
+"collect.credits.photoSourceFor" = "Källa till fotot av %@";
+"collect.credits.photoLicenceFor" = "Licensvillkor för fotot av %@";
+"collect.credits.map" = "Karta";
+"collect.credits.map.text" = "Landsgränser från Natural Earth (public domain).";
+"collect.credits.fonts" = "Typsnitt";
+"collect.credits.fonts.text" = "Sniglet och Quicksand används enligt SIL Open Font License.";
+"collect.credits.fontLicence" = "Licens för %@";
+"collect.credits.fontMissing" = "Licenstexten kunde inte öppnas. SIL Open Font License finns också på openfontlicense.org.";

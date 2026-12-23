@@ -1,0 +1,38 @@
+{
+  "com.mander.wildear.worldpass": {
+    "name": "世界通行證",
+    "description": "一次購買，解鎖各大洲及更遠處的通行證聲音"
+  },
+  "com.mander.wildear.continent.africa": {
+    "name": "非洲聲音包",
+    "description": "一次購買，解鎖非洲的通行證聲音"
+  },
+  "com.mander.wildear.continent.asia": {
+    "name": "亞洲聲音包",
+    "description": "一次購買，解鎖亞洲的通行證聲音"
+  },
+  "com.mander.wildear.continent.europe": {
+    "name": "歐洲聲音包",
+    "description": "一次購買，解鎖歐洲的通行證聲音"
+  },
+  "com.mander.wildear.continent.northamerica": {
+    "name": "北美洲聲音包",
+    "description": "一次購買，解鎖北美洲的通行證聲音"
+  },
+  "com.mander.wildear.continent.oceania": {
+    "name": "大洋洲聲音包",
+    "description": "一次購買，解鎖大洋洲的通行證聲音"
+  },
+  "com.mander.wildear.continent.southamerica": {
+    "name": "南美洲聲音包",
+    "description": "一次購買，解鎖南美洲的通行證聲音"
+  },
+  "com.mander.wildear.lantern5": {
+    "name": "撥霧燈 5 盞",
+    "description": "消耗型道具：每盞照亮一個起霧的國家或地區"
+  },
+  "com.mander.wildear.hint10": {
+    "name": "答題提示 10 個",
+    "description": "消耗型道具：猜猜是誰中去掉兩個錯誤答案"
+  }
+}

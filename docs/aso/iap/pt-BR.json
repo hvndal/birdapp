@@ -1,0 +1,38 @@
+{
+  "com.mander.wildear.worldpass": {
+    "name": "Passe Mundial",
+    "description": "Libera todas as vozes pagas"
+  },
+  "com.mander.wildear.continent.africa": {
+    "name": "Pacote África",
+    "description": "Libera as vozes pagas da África"
+  },
+  "com.mander.wildear.continent.asia": {
+    "name": "Pacote Ásia",
+    "description": "Libera as vozes pagas da Ásia"
+  },
+  "com.mander.wildear.continent.europe": {
+    "name": "Pacote Europa",
+    "description": "Libera as vozes pagas da Europa"
+  },
+  "com.mander.wildear.continent.northamerica": {
+    "name": "Pacote América do Norte",
+    "description": "Vozes pagas da América do Norte"
+  },
+  "com.mander.wildear.continent.oceania": {
+    "name": "Pacote Oceania",
+    "description": "Libera as vozes pagas da Oceania"
+  },
+  "com.mander.wildear.continent.southamerica": {
+    "name": "Pacote América do Sul",
+    "description": "Vozes pagas da América do Sul"
+  },
+  "com.mander.wildear.lantern5": {
+    "name": "5 lanternas da névoa",
+    "description": "Cada lanterna limpa a névoa de um país"
+  },
+  "com.mander.wildear.hint10": {
+    "name": "10 dicas do Pip",
+    "description": "Cada dica tira duas respostas erradas"
+  }
+}

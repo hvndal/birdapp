@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "Weltpass", "description": "Alle gesperrten Stimmen, alle Kontinente"},
+  "com.mander.wildear.continent.africa": {"name": "Afrika-Paket", "description": "Alle Stimmen aus Afrika freischalten"},
+  "com.mander.wildear.continent.asia": {"name": "Asien-Paket", "description": "Alle Stimmen aus Asien freischalten"},
+  "com.mander.wildear.continent.europe": {"name": "Europa-Paket", "description": "Alle Stimmen aus Europa freischalten"},
+  "com.mander.wildear.continent.northamerica": {"name": "Nordamerika-Paket", "description": "Alle Stimmen aus Nordamerika freischalten"},
+  "com.mander.wildear.continent.oceania": {"name": "Ozeanien-Paket", "description": "Alle Stimmen aus Ozeanien freischalten"},
+  "com.mander.wildear.continent.southamerica": {"name": "Südamerika-Paket", "description": "Alle Stimmen aus Südamerika freischalten"},
+  "com.mander.wildear.lantern5": {"name": "5 Nebellaternen", "description": "Jede Laterne lichtet ein Land im Nebel"},
+  "com.mander.wildear.hint10": {"name": "10 Quiz-Tipps", "description": "Jeder Tipp streicht zwei falsche Antworten"}
+}

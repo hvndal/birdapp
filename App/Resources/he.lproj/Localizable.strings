@@ -1,0 +1,420 @@
+/*
+  WildEar, Hebrew. Keys and placeholders follow en.lproj.
+  The player is addressed in the plural; buttons use noun forms.
+  Check all languages with: python3 tools/check_strings.py
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "אחו";
+"habitat.mammals" = "יער";
+"habitat.animals" = "חצר המשק";
+"habitat.insects" = "גינה";
+"habitat.arachnids" = "פינת הקורים";
+"habitat.frogs" = "בריכה";
+"habitat.ocean" = "חוף";
+"habitat.fantasy" = "ארץ החלומות";
+
+"category.birds" = "ציפורים";
+"category.mammals" = "יונקים";
+"category.animals" = "בעלי חיים";
+"category.insects" = "חרקים";
+"category.arachnids" = "עכבישנים";
+"category.frogs" = "צפרדעים";
+"category.ocean" = "אוקיינוס";
+"category.fantasy" = "פנטזיה";
+
+"tagline.birds" = "מקהלת השחר וקריאות הלילה";
+"tagline.mammals" = "יללות, שאגות וציוצים";
+"tagline.animals" = "משק, חיות מחמד וחברים";
+"tagline.insects" = "זמזומים, צרצורים ורחשים";
+"tagline.arachnids" = "שמונה רגליים, צלילים נדירים";
+"tagline.frogs" = "קרקורים ושריקות";
+"tagline.ocean" = "לווייתנים, כלבי ים ושכשוכים";
+"tagline.fantasy" = "דרקונים ויצורים דמיוניים";
+
+"continent.africa" = "אפריקה";
+"continent.asia" = "אסיה";
+"continent.europe" = "אירופה";
+"continent.north-america" = "צפון אמריקה";
+"continent.oceania" = "אוקיאניה";
+"continent.south-america" = "דרום אמריקה";
+"continent.ocean" = "הים הפתוח";
+"continent.dreamland" = "ארץ החלומות";
+
+"level.unmet" = "עוד לא נפגשתם";
+"level.heard" = "שמעתם";
+"level.learned" = "מכירים";
+"level.friend" = "חברים";
+
+"mood.any" = "כל שעה";
+"mood.dawn" = "שחר";
+"mood.night" = "לילה";
+
+"time.dawn" = "שחר";
+"time.day" = "יום";
+"time.night" = "לילה";
+
+"flavor.0" = "נשמע כמו אחר צהריים מנומנם.";
+"flavor.1" = "היום הוא מרוצה מאוד מעצמו.";
+"flavor.2" = "מבקש שתקשיבו היטב.";
+"flavor.3" = "יש לו משהו חשוב להגיד.";
+"flavor.4" = "מזמזם לו בקצב משלו.";
+"flavor.5" = "ביישן בהתחלה, ואז קולני.";
+"flavor.6" = "כנראה עוד ער הרבה אחרי שעת השינה.";
+"flavor.7" = "אומר שלום ממקום קרוב.";
+
+"store.unavailable" = "החנות לא זמינה כרגע. נסו שוב בעוד זמן קצר.";
+"store.pending" = "הרכישה ממתינה לאישור. היא תגיע אחרי שתאושר.";
+"store.failed" = "משהו השתבש בחנות. נסו שוב.";
+"store.nothingToRestore" = "לא נמצאו רכישות קודמות לשחזור.";
+"store.restored" = "הרכישות שלכם שוחזרו.";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "גילוי";
+"shell.tab.habitats" = "בתי גידול";
+"shell.tab.radio" = "רדיו";
+"shell.tab.play" = "משחק";
+"shell.tab.book" = "ספר";
+
+"shell.alert.title" = "חנות";
+"shell.alert.ok" = "אישור";
+"shell.close" = "סגירה";
+
+"shell.ring.label" = "התקדמות";
+"shell.ring.value" = "%lld אחוז";
+
+"shell.mystery" = "קול מסתורי";
+"shell.mystery.waiting" = "מישהו ב%@ מחכה להכיר אתכם.";
+"shell.card.hint" = "פותח את הכרטיס של היצור הזה";
+
+"shell.celebrate.title" = "חבר חדש!";
+"shell.celebrate.stamped" = "נוספה חותמת לספר הצלילים שלכם.";
+"shell.celebrate.dismiss" = "איזה כיף";
+"shell.celebrate.announce" = "חבר חדש באוסף: %@";
+"shell.pip.happy" = "פיפ נראה שמח";
+"shell.pip.listening" = "פיפ מקשיב בתשומת לב";
+"shell.pip.sleepy" = "פיפ מנומנם";
+"shell.pip.excited" = "פיפ מתרגש מאוד";
+
+"shell.greeting.morning" = "בוקר טוב";
+"shell.greeting.afternoon" = "צהריים טובים";
+"shell.greeting.evening" = "ערב טוב";
+"shell.home.subtitle" = "למי נקשיב היום?";
+"shell.visitor.title" = "האורח של היום";
+"shell.visitor.a11y" = "האורח של היום: %1$@. %2$@";
+"shell.habitat.a11y" = "%1$@, %2$@";
+"shell.progress.of" = "%1$lld מתוך %2$lld";
+"shell.progress.collected" = "%1$lld מתוך %2$lld נאספו";
+
+"shell.pass.title" = "כרטיס עולמי";
+"shell.pass.subtitle" = "רכישה אחת פותחת את כל הקולות הנעולים, בכל היבשות.";
+"shell.pass.owned" = "הכרטיס העולמי כבר שלכם";
+
+"shell.habitat.subtitle" = "%1$@: %2$@";
+"shell.habitat.failed" = "הצליל לא נטען. בדקו את החיבור והקישו על ניגון כדי לנסות שוב.";
+"shell.habitat.empty.title" = "שקט ב%@";
+"shell.habitat.empty.text" = "עוד אף אחד לא עבר לגור כאן. פיפ תופס תנומה קטנה עד שמישהו יגיע.";
+"shell.row.a11y" = "%1$@, %2$@";
+"shell.locked.a11y" = "%@, נעול";
+"shell.locked.hint" = "מציג איך לפתוח";
+"shell.play.a11y" = "ניגון %@";
+"shell.pause.a11y" = "השהיית %@";
+
+"shell.onboard.skip" = "דילוג";
+"shell.onboard.skip.a11y" = "דילוג על ההקדמה";
+"shell.onboard.next" = "הבא";
+"shell.onboard.start" = "מתחילים";
+"shell.onboard.meet.title" = "הכירו את פיפ";
+"shell.onboard.meet.text" = "פיפ אוהב להקשיב. יחד תגלו מי שר, מזמזם ומשכשך שם בחוץ.";
+"shell.onboard.listen.title" = "נשארים להקשיב";
+"shell.onboard.listen.text" = "הקשיבו לקול קצת, והיצור יצטרף לספר הצלילים שלכם.";
+"shell.onboard.fog.title" = "מפזרים את הערפל";
+"shell.onboard.fog.text" = "בהתחלה מפת העולם עטופה בערפל. כל יצור שתפגשו עוזר לפזר אותו.";
+"shell.onboard.home.title" = "איפה הבית?";
+"shell.onboard.home.text" = "מדינת הבית שלכם מתחילה בלי ערפל. זה לא חובה, והמידע נשאר במכשיר שלכם.";
+"shell.onboard.home.choose" = "בחירת מדינה";
+"shell.onboard.home.hint" = "פותח את רשימת המדינות";
+
+"shell.country.title" = "מדינת הבית";
+"shell.country.search" = "חיפוש מדינות";
+"shell.country.none" = "לא נבחרה";
+
+"shell.settings.title" = "הגדרות";
+"shell.settings.home" = "בית";
+"shell.settings.country" = "מדינת הבית";
+"shell.settings.home.footer" = "מדינת הבית שלכם תמיד נקייה מערפל במפה.";
+"shell.settings.purchases" = "רכישות";
+"shell.settings.restore" = "שחזור רכישות";
+"shell.settings.purchases.footer" = "רכישות חד־פעמיות בלבד. בלי מנויים.";
+"shell.settings.about" = "אודות";
+"shell.settings.credits" = "קרדיטים ורישיונות";
+"shell.settings.privacy" = "פרטיות";
+"shell.settings.privacy.text" = "כל מה שאתם עושים נשאר במכשיר הזה. התמונות והצלילים מוזרמים מ־iNaturalist.";
+
+"shell.wallet.title" = "ארנק";
+"shell.wallet.lanterns" = "פנסי ערפל";
+"shell.wallet.lanterns.earn" = "כל פנס מפזר את הערפל ממדינה אחת. מקבלים פנס על כל %lld יצורים חדשים שפוגשים.";
+"shell.wallet.hints" = "רמזים לחידון";
+"shell.wallet.hints.earn" = "כל רמז מסיר שתי תשובות שגויות. מקבלים רמז על כל %lld תשובות נכונות.";
+"shell.wallet.footer" = "את שניהם אפשר להרוויח פשוט תוך כדי משחק.";
+"shell.wallet.more" = "עוד פנסים ורמזים";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "גילוי";
+"map.jump" = "קפיצה למקום";
+"map.home" = "בית";
+"map.list" = "רשימת מדינות";
+"map.list.title" = "מקומות";
+"map.list.elsewhere" = "מקומות אחרים";
+"map.search" = "חיפוש מדינות";
+"map.done" = "סיום";
+"map.close" = "סגירה";
+"map.zoomIn" = "התקרבות";
+"map.zoomOut" = "התרחקות";
+"map.surprise" = "הפתיעו אותי";
+"map.surprise.found" = "מה דעתכם על %@?";
+"map.surprise.look" = "בואו נציץ";
+"map.a11y.map" = "מפת העולם";
+"map.a11y.hint" = "אפשר להשתמש ברשימת המדינות כדי לגלות בלי המפה.";
+"map.progress" = "פגשתם: %1$lld מתוך %2$lld";
+"map.noCritters" = "עדיין אין קולות מכאן.";
+"map.fog.home" = "הבית. השמיים כאן תמיד בהירים.";
+"map.fog.clear" = "האזור הזה נקי מערפל.";
+"map.fog.thin" = "הערפל מתפוגג. פגשו עוד קולות מכאן כדי לפזר אותו.";
+"map.fog.thick" = "האזור הזה מכוסה בערפל. פגשו קול מכאן או הדליקו פנס ערפל.";
+"map.state.clear" = "בלי ערפל";
+"map.state.thin" = "הערפל מתפוגג";
+"map.state.fog" = "בערפל";
+"map.light" = "הדלקת פנס ערפל";
+"map.lit" = "הערפל מעל %@ התפזר.";
+"map.lanterns" = "פנסי ערפל: %lld";
+"map.lanterns.earn" = "בנוסף, מקבלים פנס על כל %lld יצורים חדשים.";
+"map.lanterns.buy" = "רכישת %1$lld פנסי ערפל תמורת %2$@";
+"map.radio.here" = "הפעלת רדיו כאן";
+"map.radio.continent" = "הפעלת רדיו %@";
+"map.radio.stop" = "עצירת הרדיו";
+"map.radio.pause" = "השהיית הרדיו";
+"map.radio.resume" = "המשך ההאזנה לרדיו";
+"map.radio.few" = "אין כאן עדיין מספיק קולות לתחנת רדיו.";
+"map.mystery" = "קול מסתורי";
+"map.play" = "ניגון %@";
+"map.pause" = "השהיית %@";
+"map.open.hint" = "פותח את הכרטיס של היצור הזה";
+"map.locked.hint" = "מציג איך לפתוח את היצור הזה";
+"map.sea.title" = "בלב ים";
+"map.dreamland.title" = "ארץ החלומות";
+"map.dreamland.mystery" = "ענן מסתורי";
+"map.dreamland.hint" = "משהו מנמנם בתוך הערפל. פגשו %1$lld יצורים כדי למצוא אותו. עד עכשיו פגשתם: %2$lld";
+"map.dreamland.found" = "אי נסתר של יצורים דמיוניים.";
+"map.ok" = "אישור";
+"map.fog.quiet" = "האזור הזה מכוסה בערפל. פגשו עוד קולות מהיבשת שלו או הדליקו פנס ערפל.";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "רדיו";
+"radio.station.everywhere" = "כל העולם";
+"radio.station.choose" = "בחירת תחנה";
+"radio.section.continents" = "יבשות";
+"radio.section.habitats" = "בתי גידול";
+"radio.section.countries" = "מדינות";
+"radio.close" = "סגירה";
+"radio.done" = "סיום";
+"radio.cancel" = "ביטול";
+"radio.dial" = "חוגת התחנות";
+"radio.dial.hint" = "פותח את רשימת התחנות";
+"radio.mood" = "אווירה";
+"radio.play" = "ניגון";
+"radio.pause" = "השהיה";
+"radio.previous" = "הקול הקודם";
+"radio.next" = "הקול הבא";
+"radio.onAir" = "בשידור: %@";
+"radio.mystery" = "קול מסתורי";
+"radio.collectHint" = "המשיכו להקשיב כדי להוסיף את הקול לספר הצלילים.";
+"radio.recordedIn" = "מקום ההקלטה: %@";
+"radio.timeOfDay" = "זמן ביממה: %@";
+"radio.recordingBy" = "הקלטה: %1$@ · %2$@";
+"radio.photoBy" = "צילום: %1$@ · %2$@";
+"radio.openCard" = "פתיחת הכרטיס והקרדיטים";
+"radio.loadFailed" = "הצליל לא נטען. בדקו את החיבור והקישו על ניגון כדי לנסות שוב.";
+"radio.few.title" = "התחנה הזאת שקטה מאוד";
+"radio.few.body" = "תחנה צריכה לפחות %lld קולות. נסו אווירה או תחנה אחרת.";
+"radio.few.locked" = "חלק מהקולות כאן נפתחים ברכישה חד־פעמית.";
+"radio.unlock" = "לאפשרויות הפתיחה";
+"radio.sleep" = "טיימר שינה";
+"radio.sleep.off" = "כבוי";
+"radio.sleep.minutes" = "%lld דק׳";
+
+/* Mixer */
+"radio.mix.title" = "הלילה שלי";
+"radio.mix.subtitle" = "הרכיבו מיקס קולות משלכם";
+"radio.mix.intro" = "שלבו עד %lld קולות שכבר פגשתם.";
+"radio.mix.add" = "הוספת קול";
+"radio.mix.count" = "במיקס שלכם: %1$lld מתוך %2$lld";
+"radio.mix.card" = "כרטיס וקרדיטים: %@";
+"radio.mix.remove" = "הסרת %@ מהמיקס";
+"radio.mix.volume" = "עוצמת הקול של %@";
+"radio.mix.name" = "שם למיקס";
+"radio.mix.defaultName" = "הלילה שלי %lld";
+"radio.mix.save" = "שמירת המיקס";
+"radio.mix.saved" = "מיקסים שמורים";
+"radio.mix.load.hint" = "טוען ומנגן את המיקס הזה";
+"radio.mix.delete" = "מחיקה";
+"radio.mix.delete.named" = "מחיקת המיקס %@";
+"radio.mix.deleteTitle" = "למחוק את המיקס?";
+"radio.mix.empty.title" = "עוד אין את מי להזמין";
+"radio.mix.empty.body" = "הקשיבו לקול עד הסוף. אחר כך הוא יוכל להצטרף ללילה שלכם.";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "משחק";
+"play.hub.intro" = "במה נשחק?";
+"play.hints.balance" = "רמזים של פיפ: %lld";
+"play.hints.earn" = "תשובות נכונות שדרושות לרמז נוסף: %lld";
+
+/* Guess who */
+"play.quiz.title" = "נחשו מי";
+"play.quiz.subtitle" = "מקשיבים, ואז בוחרים את השם.";
+"play.quiz.who" = "מי זה יכול להיות?";
+"play.quiz.right" = "אתם מכירים את הקול הזה! זה %@.";
+"play.quiz.wrong" = "ניסיון יפה! זה היה %@.";
+"play.quiz.score" = "ניחושים נכונים: %1$lld מתוך %2$lld";
+"play.quiz.playMystery" = "ניגון הצליל המסתורי";
+"play.quiz.playAgain" = "ניגון %@ שוב";
+"play.quiz.loadFailed" = "הצליל לא נטען. בדקו את החיבור או נסו שוב בעוד רגע.";
+"play.quiz.tryAnother" = "לנסות צליל אחר";
+"play.quiz.correct" = "התשובה הנכונה";
+"play.quiz.yourGuess" = "הניחוש שלכם";
+"play.quiz.hint" = "רמז של פיפ (נותרו: %lld)";
+"play.quiz.getHints" = "עוד רמזים";
+"play.quiz.hintExplained" = "מסיר שתי תשובות שגויות";
+"play.quiz.hintUsed" = "שתי תשובות שגויות הוסרו.";
+"play.quiz.next" = "הצליל הבא";
+"play.quiz.empty.title" = "פגשו עוד כמה חברים";
+"play.quiz.empty.body" = "מספר היצורים שעוד צריך לפגוש כדי להתחיל את המשחק: %lld. כדי לפגוש יצור, הקשיבו לצליל עד הסוף.";
+
+/* Flip cards */
+"play.cards.title" = "כרטיסיות";
+"play.cards.subtitle" = "מקשיבים, הופכים ובודקים אם ידעתם.";
+"play.cards.progress" = "כרטיסייה %1$lld מתוך %2$lld";
+"play.cards.mystery" = "קול מסתורי";
+"play.cards.play" = "ניגון הצליל";
+"play.cards.pause" = "השהיה";
+"play.cards.tapToFlip" = "הקישו על הכרטיסייה כדי להפוך אותה";
+"play.cards.flip" = "לגלות מי זה";
+"play.cards.knew" = "ידעתי";
+"play.cards.learning" = "עוד לומדים";
+"play.cards.photoCredit" = "צילום: %1$@ · %2$@";
+"play.cards.loadFailed" = "הצליל לא נטען. בדקו את החיבור והקישו על ניגון כדי לנסות שוב.";
+"play.cards.empty.title" = "קודם פוגשים חבר";
+"play.cards.empty.body" = "בכרטיסיות מופיעים יצורים שכבר פגשתם. הקשיבו לצליל עד הסוף כדי להוסיף יצור.";
+"play.cards.caughtUp.title" = "סיימתם הכול";
+"play.cards.caughtUp.body" = "אין כרגע כרטיסיות לחזרה. הן יחזרו מעצמן, אז אין מה למהר.";
+"play.cards.done.title" = "הסבב הסתיים";
+"play.cards.done.knew" = "ידעתם: %lld";
+"play.cards.done.learning" = "עוד לומדים: %lld";
+"play.cards.done.again" = "עוד סבב";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "קול מסתורי";
+"collect.locked" = "נעול";
+"collect.done" = "סיום";
+"collect.close" = "סגירה";
+"collect.ok" = "אישור";
+"collect.licenceTerms" = "תנאי הרישיון";
+"collect.licenceTerms.spoken" = "תנאי הרישיון %@";
+"collect.source" = "מקור";
+"collect.source.recording" = "מקור ההקלטה הזאת";
+"collect.originalTitle" = "כותרת מקורית: %@";
+"collect.recording.by" = "הקלטה: %1$@ · %2$@";
+"collect.photo.by" = "צילום: %1$@ · %2$@";
+"collect.photo.source" = "מקור התמונה";
+"collect.photo.licenceTerms" = "תנאי רישיון התמונה";
+
+/* Critter card */
+"collect.card.waiting" = "מישהו ב%@ מחכה להכיר אתכם.";
+"collect.card.level" = "רמת חברות: %@";
+"collect.card.metOn" = "נפגשתם ב־%@";
+"collect.card.listens" = "האזנות: %lld";
+"collect.card.where" = "איפה: %@";
+"collect.card.when" = "מתי: %@";
+"collect.card.play" = "ניגון %@";
+"collect.card.playMystery" = "ניגון הקול המסתורי";
+"collect.card.pause" = "השהיה";
+"collect.card.playHint" = "האזנה תוסיף את הקול הזה לאוסף";
+"collect.card.unlock" = "פתיחת נעילה";
+"collect.card.hint.lockedPack" = "הקול הזה כלול בכרטיס העולמי או בחבילת היבשת שלו.";
+"collect.card.hint.lockedWorld" = "הקול הזה כלול בכרטיס העולמי.";
+"collect.card.hint.failed" = "הצליל לא נטען. בדקו את החיבור והקישו על ניגון כדי לנסות שוב.";
+"collect.card.hint.enjoy" = "תיהנו מהזמן יחד.";
+"collect.card.hint.again" = "הקישו כדי להקשיב שוב.";
+"collect.card.hint.collect" = "הקשיבו עד הסוף כדי לאסוף את הקול. הקלטות ארוכות נספרות אחרי %lld שניות.";
+"collect.card.hint.keepListening" = "המשיכו להקשיב. הקלטות ארוכות נספרות אחרי %lld שניות.";
+
+/* Sound Book and passport */
+"collect.book.title" = "ספר הצלילים";
+"collect.book.settings" = "הגדרות";
+"collect.book.empty.title" = "הספר מחכה";
+"collect.book.empty.message" = "עדיין אין צלילים לאסוף.";
+"collect.book.first.title" = "החבר הראשון שלכם מחכה שם בחוץ";
+"collect.book.first.message" = "הקשיבו לקול והחותמת שלו תופיע כאן.";
+"collect.book.voicesCollected" = "קולות נאספו";
+"collect.book.overall" = "%1$lld מתוך %2$lld קולות נאספו";
+"collect.book.progress" = "%1$@, %2$lld מתוך %3$lld נאספו";
+"collect.book.expanded" = "מורחב";
+"collect.book.collapsed" = "מכווץ";
+"collect.book.tile" = "%1$@, %2$@";
+"collect.book.openHint" = "פותח את הכרטיס";
+"collect.book.unlockHint" = "מציג איך לפתוח";
+"collect.passport.title" = "דרכון";
+"collect.passport.countries" = "מדינות שביקרתם בהן";
+"collect.passport.noCountries" = "עוד אין חותמות של מדינות. פגשו יצור כדי לבקר במדינה שלו.";
+
+/* Paywall */
+"collect.paywall.title" = "פתיחת קולות נוספים";
+"collect.paywall.headline" = "לשמוע עוד מהטבע";
+"collect.paywall.promise" = "רכישה חד־פעמית. בלי מנוי. בלי פרסומות.";
+"collect.paywall.free" = "חינם לכולם: %1$lld מתוך %2$lld קולות, וגם המפה, הרדיו, החידון, הכרטיסיות, מיקסר הקולות וספר הצלילים. הקלטות CC BY תמיד חינם.";
+"collect.paywall.worldPass" = "כרטיס עולמי";
+"collect.paywall.worldPass.detail" = "פותח את כל הקולות הנעולים, בכל היבשות וגם מעבר להן. קולות נוספים: %lld";
+"collect.paywall.pack" = "חבילת %@";
+"collect.paywall.pack.detail" = "פותחת את הקולות הנעולים של היבשת הזאת. קולות נוספים: %lld";
+"collect.paywall.worldOnly" = "קולות מכאן כלולים בכרטיס העולמי.";
+"collect.paywall.lanterns" = "%lld פנסי ערפל";
+"collect.paywall.lanterns.detail" = "כל פנס מפזר את הערפל ממדינה אחת. אפשר גם להרוויח פנסים במשחק, פנס חינם על כל %1$lld יצורים חדשים. יש לכם: %2$lld.";
+"collect.paywall.hints" = "%lld רמזים של פיפ";
+"collect.paywall.hints.detail" = "כל רמז מסיר שתי תשובות שגויות בחידון. אפשר גם להרוויח רמזים במשחק, רמז חינם על כל %1$lld תשובות נכונות. יש לכם: %2$lld.";
+"collect.paywall.pricePlaceholder" = "המחיר לא זמין";
+"collect.paywall.buy" = "רכישת %1$@ תמורת %2$@";
+"collect.paywall.buyNoPrice" = "רכישת %@";
+"collect.paywall.owned" = "נרכש";
+"collect.paywall.included" = "כלול בכרטיס העולמי שלכם";
+"collect.paywall.restore" = "שחזור רכישות";
+"collect.paywall.footnote" = "את הכרטיס העולמי ואת חבילות היבשות קונים פעם אחת, ואפשר לשחזר אותם. פנסים ורמזים מתכלים תוך כדי משחק. שום דבר לא אקראי.";
+
+/* Credits */
+"collect.credits.title" = "קרדיטים";
+"collect.credits.intro" = "כל צליל ותמונה ב־WildEar שייכים לנחלת הכלל או מופצים ברישיון CC0 או CC BY. תודה לאנשים ששיתפו אותם. ייתכן שהתמונות נחתכו כדי להתאים למסך.";
+"collect.credits.mystery" = "יצורים שעוד לא פגשתם נשארים תעלומה גם כאן.";
+"collect.credits.showTitle" = "הצגת הכותרת המקורית (היא עלולה לגלות את השם)";
+"collect.credits.search" = "חיפוש שמות ויוצרים";
+"collect.credits.noMatches" = "אין תוצאות.";
+"collect.credits.section" = "%1$@: %2$@";
+"collect.credits.licenceFor" = "תנאי הרישיון של %@";
+"collect.credits.sourceFor" = "מקור ההקלטה של %@";
+"collect.credits.photoSourceFor" = "מקור התמונה של %@";
+"collect.credits.photoLicenceFor" = "תנאי רישיון התמונה של %@";
+"collect.credits.map" = "מפה";
+"collect.credits.map.text" = "צורות המדינות מתוך Natural Earth (נחלת הכלל).";
+"collect.credits.fonts" = "גופנים";
+"collect.credits.fonts.text" = "השימוש בגופנים Sniglet ו־Quicksand הוא לפי רישיון SIL Open Font License.";
+"collect.credits.fontLicence" = "רישיון %@";
+"collect.credits.fontMissing" = "לא הצלחנו לפתוח את נוסח הרישיון. רישיון SIL Open Font License זמין גם באתר openfontlicense.org.";

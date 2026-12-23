@@ -704,7 +704,14 @@ def main(argv):
               f"rms {rms:6.1f} dBFS  {path.stat().st_size / 1024:5.0f} KB")
     sounds = [catalog_entry(slug, name, tod, lat, lon)
               for slug, name, _s, _seed, _d, tod, lat, lon in CREATURES]
-    JSON_OUT.write_text(json.dumps({"version": 2, "sounds": sounds}, indent=1) + "\n", encoding="utf-8")
+    # Translated names are added by hand after generation, so carry them over.
+    if JSON_OUT.exists():
+        kept = {e["id"]: e["names"] for e in json.loads(JSON_OUT.read_text(encoding="utf-8"))["sounds"] if "names" in e}
+        for entry in sounds:
+            if entry["id"] in kept:
+                entry["names"] = kept[entry["id"]]
+    JSON_OUT.write_text(json.dumps({"version": 2, "sounds": sounds}, indent=1, ensure_ascii=False) + "\n",
+                        encoding="utf-8")
     print(f"{JSON_OUT.relative_to(ROOT)}: {len(sounds)} entries")
 
 

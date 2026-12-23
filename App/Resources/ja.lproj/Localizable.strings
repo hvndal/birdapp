@@ -1,0 +1,421 @@
+/*
+  WildEar, Japanese. Source language: en.lproj (same keys).
+  Glossary: Sound Book = こえ帳, Fog Lantern = 霧ランタン, World Pass = ワールドパス,
+  continent pack = 大陸パック, critter = いきもの, Dreamland = まどろみの島.
+  Check all languages with: python3 tools/check_strings.py
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "野原";
+"habitat.mammals" = "森";
+"habitat.animals" = "牧場";
+"habitat.insects" = "お庭";
+"habitat.arachnids" = "クモの巣の小部屋";
+"habitat.frogs" = "池";
+"habitat.ocean" = "海辺";
+"habitat.fantasy" = "まどろみの島";
+
+"category.birds" = "鳥";
+"category.mammals" = "哺乳類";
+"category.animals" = "動物";
+"category.insects" = "昆虫";
+"category.arachnids" = "クモのなかま";
+"category.frogs" = "カエル";
+"category.ocean" = "海のいきもの";
+"category.fantasy" = "ファンタジー";
+
+"tagline.birds" = "夜明けのさえずりと夜の声";
+"tagline.mammals" = "遠ぼえ、ほえ声、キーキー声";
+"tagline.animals" = "牧場の仲間やペットたち";
+"tagline.insects" = "ブンブン、リンリン、ジージー";
+"tagline.arachnids" = "8本脚の、めずらしい音";
+"tagline.frogs" = "ケロケロ、ピーピー";
+"tagline.ocean" = "クジラにアザラシ、水しぶき";
+"tagline.fantasy" = "ドラゴンや空想のいきもの";
+
+"continent.africa" = "アフリカ";
+"continent.asia" = "アジア";
+"continent.europe" = "ヨーロッパ";
+"continent.north-america" = "北アメリカ";
+"continent.oceania" = "オセアニア";
+"continent.south-america" = "南アメリカ";
+"continent.ocean" = "大海原";
+"continent.dreamland" = "まどろみの島";
+
+"level.unmet" = "まだ出会っていない";
+"level.heard" = "聞いたことあり";
+"level.learned" = "おぼえた";
+"level.friend" = "友だち";
+
+"mood.any" = "いつでも";
+"mood.dawn" = "夜明け";
+"mood.night" = "夜";
+
+"time.dawn" = "夜明け";
+"time.day" = "昼";
+"time.night" = "夜";
+
+"flavor.0" = "まどろむ午後のような声。";
+"flavor.1" = "今日はなんだか得意げ。";
+"flavor.2" = "よーく聞いてほしいみたい。";
+"flavor.3" = "だいじなお話があるようです。";
+"flavor.4" = "マイペースに口ずさんでいます。";
+"flavor.5" = "はじめは照れ屋、だんだん大きな声に。";
+"flavor.6" = "たぶん夜ふかし中。";
+"flavor.7" = "どこか近くから、こんにちは。";
+
+"store.unavailable" = "ただいまストアを利用できません。しばらくしてからもう一度お試しください。";
+"store.pending" = "購入は承認待ちです。承認されると反映されます。";
+"store.failed" = "ストアで問題が発生しました。もう一度お試しください。";
+"store.nothingToRestore" = "復元できる購入はありませんでした。";
+"store.restored" = "購入を復元しました。";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "探検";
+"shell.tab.habitats" = "すみか";
+"shell.tab.radio" = "ラジオ";
+"shell.tab.play" = "あそぶ";
+"shell.tab.book" = "こえ帳";
+
+"shell.alert.title" = "ストア";
+"shell.alert.ok" = "OK";
+"shell.close" = "閉じる";
+
+"shell.ring.label" = "進み具合";
+"shell.ring.value" = "%lldパーセント";
+
+"shell.mystery" = "なぞの声";
+"shell.mystery.waiting" = "%@で、だれかがあなたを待っています。";
+"shell.card.hint" = "このいきもののカードを開きます";
+
+"shell.celebrate.title" = "新しい友だち！";
+"shell.celebrate.stamped" = "こえ帳にスタンプを押しました。";
+"shell.celebrate.dismiss" = "すてき！";
+"shell.celebrate.announce" = "新しい友だちが仲間入り：%@";
+"shell.pip.happy" = "うれしそうなピップ";
+"shell.pip.listening" = "じっと耳をすますピップ";
+"shell.pip.sleepy" = "ねむそうなピップ";
+"shell.pip.excited" = "大はしゃぎのピップ";
+
+"shell.greeting.morning" = "おはようございます";
+"shell.greeting.afternoon" = "こんにちは";
+"shell.greeting.evening" = "こんばんは";
+"shell.home.subtitle" = "今日はだれの声を聞きましょうか？";
+"shell.visitor.title" = "今日のお客さま";
+"shell.visitor.a11y" = "今日のお客さま：%1$@。%2$@";
+"shell.habitat.a11y" = "%1$@、%2$@";
+"shell.progress.of" = "%1$lld / %2$lld";
+"shell.progress.collected" = "%2$lld匹中%1$lld匹を集めました";
+
+"shell.pass.title" = "ワールドパス";
+"shell.pass.subtitle" = "一度の購入で、すべての大陸のロックされた声が聞けるようになります。";
+"shell.pass.owned" = "ワールドパスは購入済みです";
+
+"shell.habitat.subtitle" = "%1$@：%2$@";
+"shell.habitat.failed" = "音を読み込めませんでした。接続を確認して、もう一度再生をタップしてください。";
+"shell.habitat.empty.title" = "%@はしーんとしています";
+"shell.habitat.empty.text" = "まだだれも引っ越してきていません。だれかが来るまで、ピップはひと眠り。";
+"shell.row.a11y" = "%1$@、%2$@";
+"shell.locked.a11y" = "%@、ロック中";
+"shell.locked.hint" = "解放する方法を表示します";
+"shell.play.a11y" = "%@を再生";
+"shell.pause.a11y" = "%@を一時停止";
+
+"shell.onboard.skip" = "スキップ";
+"shell.onboard.skip.a11y" = "はじめの説明をスキップ";
+"shell.onboard.next" = "次へ";
+"shell.onboard.start" = "はじめる";
+"shell.onboard.meet.title" = "はじめまして、ピップです";
+"shell.onboard.meet.text" = "ピップは耳をすますのが大好き。だれが歌ったり、ハミングしたり、水をはねたりしているのか、いっしょに見つけましょう。";
+"shell.onboard.listen.title" = "じっくり聞こう";
+"shell.onboard.listen.text" = "しばらく声に耳をかたむけると、そのいきものがこえ帳に仲間入りします。";
+"shell.onboard.fog.title" = "霧を晴らそう";
+"shell.onboard.fog.text" = "はじめの世界地図は霧の中。いきものに出会うたび、少しずつ晴れていきます。";
+"shell.onboard.home.title" = "おうちはどこ？";
+"shell.onboard.home.text" = "お住まいの国は、最初から霧が晴れています。設定は任意で、情報はこの端末の中だけに保存されます。";
+"shell.onboard.home.choose" = "国を選ぶ";
+"shell.onboard.home.hint" = "国の一覧を開きます";
+
+"shell.country.title" = "お住まいの国";
+"shell.country.search" = "国を検索";
+"shell.country.none" = "未設定";
+
+"shell.settings.title" = "設定";
+"shell.settings.home" = "おうち";
+"shell.settings.country" = "お住まいの国";
+"shell.settings.home.footer" = "お住まいの国は、地図でいつも霧が晴れています。";
+"shell.settings.purchases" = "購入";
+"shell.settings.restore" = "購入を復元";
+"shell.settings.purchases.footer" = "買い切りのみ。サブスクリプションはありません。";
+"shell.settings.about" = "このアプリについて";
+"shell.settings.credits" = "クレジットとライセンス";
+"shell.settings.privacy" = "プライバシー";
+"shell.settings.privacy.text" = "アプリで行ったことはすべて、この端末の中だけに残ります。写真と音はiNaturalistからストリーミングされます。";
+
+"shell.wallet.title" = "もちもの";
+"shell.wallet.lanterns" = "霧ランタン";
+"shell.wallet.lanterns.earn" = "1つで、1か国の霧を晴らせます。新しいいきもの%lld匹に出会うごとに1つもらえます。";
+"shell.wallet.hints" = "クイズのヒント";
+"shell.wallet.hints.earn" = "1つで、まちがいの選択肢が2つ消えます。%lld回正解するごとに1つもらえます。";
+"shell.wallet.footer" = "どちらも、遊んでいるだけで手に入ります。";
+"shell.wallet.more" = "ランタンとヒントを増やす";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "探検";
+"map.jump" = "場所へ移動";
+"map.home" = "おうち";
+"map.list" = "国の一覧";
+"map.list.title" = "場所";
+"map.list.elsewhere" = "そのほか";
+"map.search" = "国を検索";
+"map.done" = "完了";
+"map.close" = "閉じる";
+"map.zoomIn" = "拡大";
+"map.zoomOut" = "縮小";
+"map.surprise" = "おまかせ";
+"map.surprise.found" = "%@はいかがですか？";
+"map.surprise.look" = "のぞいてみる";
+"map.a11y.map" = "世界地図";
+"map.a11y.hint" = "地図を使わずに探検するには、国の一覧を使ってください。";
+"map.progress" = "出会った数：%1$lld / %2$lld";
+"map.noCritters" = "ここの声はまだありません。";
+"map.fog.home" = "おうちです。ここの空はいつも晴れています。";
+"map.fog.clear" = "この土地は晴れています。";
+"map.fog.thin" = "霧がうすくなってきました。ここの声にもっと出会うと晴れます。";
+"map.fog.thick" = "この土地は霧に包まれています。ここの声に出会うか、霧ランタンを灯しましょう。";
+"map.state.clear" = "晴れ";
+"map.state.thin" = "うすい霧";
+"map.state.fog" = "霧の中";
+"map.light" = "霧ランタンを灯す";
+"map.lit" = "%@の霧が晴れました。";
+"map.lanterns" = "霧ランタン：%lld";
+"map.lanterns.earn" = "新しいいきもの%lld匹に出会うごとに、ランタンも1つもらえます。";
+"map.lanterns.buy" = "霧ランタン%1$lld個を%2$@で購入";
+"map.radio.here" = "ここでラジオを聞く";
+"map.radio.continent" = "%@のラジオを聞く";
+"map.radio.stop" = "ラジオを停止";
+"map.radio.pause" = "ラジオを一時停止";
+"map.radio.resume" = "ラジオを再開";
+"map.radio.few" = "ラジオ局を開くには、ここの声がまだ足りません。";
+"map.mystery" = "なぞの声";
+"map.play" = "%@を再生";
+"map.pause" = "%@を一時停止";
+"map.open.hint" = "このいきもののカードを開きます";
+"map.locked.hint" = "このいきものを解放する方法を表示します";
+"map.sea.title" = "海の上";
+"map.dreamland.title" = "まどろみの島";
+"map.dreamland.mystery" = "ふしぎな雲";
+"map.dreamland.hint" = "霧の中で何かが眠っています。いきもの%1$lld匹に出会うと見つかります。いままでに出会った数：%2$lld";
+"map.dreamland.found" = "空想のいきものたちが暮らす、かくれた島です。";
+"map.ok" = "OK";
+"map.fog.quiet" = "この土地は霧に包まれています。同じ大陸の声にもっと出会うか、霧ランタンを灯しましょう。";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "ラジオ";
+"radio.station.everywhere" = "世界中";
+"radio.station.choose" = "局を選ぶ";
+"radio.section.continents" = "大陸";
+"radio.section.habitats" = "すみか";
+"radio.section.countries" = "国";
+"radio.close" = "閉じる";
+"radio.done" = "完了";
+"radio.cancel" = "キャンセル";
+"radio.dial" = "選局ダイヤル";
+"radio.dial.hint" = "局の一覧を開きます";
+"radio.mood" = "ムード";
+"radio.play" = "再生";
+"radio.pause" = "一時停止";
+"radio.previous" = "前の声";
+"radio.next" = "次の声";
+"radio.onAir" = "放送中：%@";
+"radio.mystery" = "なぞの声";
+"radio.collectHint" = "そのまま聞き続けると、この声がこえ帳に加わります。";
+"radio.recordedIn" = "録音場所：%@";
+"radio.timeOfDay" = "時間帯：%@";
+"radio.recordingBy" = "録音：%1$@ · %2$@";
+"radio.photoBy" = "写真：%1$@ · %2$@";
+"radio.openCard" = "カードとクレジットを開く";
+"radio.loadFailed" = "音を読み込めませんでした。接続を確認して、もう一度再生をタップしてください。";
+"radio.few.title" = "この局はとても静かです";
+"radio.few.body" = "局を開くには、%lld匹以上の声が必要です。別のムードや局を試してみてください。";
+"radio.few.locked" = "ここの声の一部は、買い切りの追加コンテンツです。";
+"radio.unlock" = "追加コンテンツを見る";
+"radio.sleep" = "おやすみタイマー";
+"radio.sleep.off" = "オフ";
+"radio.sleep.minutes" = "%lld分";
+
+/* Mixer */
+"radio.mix.title" = "わたしの夜";
+"radio.mix.subtitle" = "声を重ねて、自分だけのミックスを";
+"radio.mix.intro" = "出会ったいきものの声を、最大%lld匹ぶん重ねられます。";
+"radio.mix.add" = "声を追加";
+"radio.mix.count" = "ミックスの声：%1$lld / %2$lld";
+"radio.mix.card" = "%@のカードとクレジット";
+"radio.mix.remove" = "%@をミックスから外す";
+"radio.mix.volume" = "%@の音量";
+"radio.mix.name" = "ミックスの名前";
+"radio.mix.defaultName" = "わたしの夜 %lld";
+"radio.mix.save" = "ミックスを保存";
+"radio.mix.saved" = "保存したミックス";
+"radio.mix.load.hint" = "このミックスを読み込んで再生します";
+"radio.mix.delete" = "削除";
+"radio.mix.delete.named" = "ミックス「%@」を削除";
+"radio.mix.deleteTitle" = "このミックスを削除しますか？";
+"radio.mix.empty.title" = "招待できる子がまだいません";
+"radio.mix.empty.body" = "声を最後まで聞いてみましょう。その子があなたの夜に参加できるようになります。";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "あそぶ";
+"play.hub.intro" = "どのゲームであそびますか？";
+"play.hints.balance" = "ピップのヒント：%lld";
+"play.hints.earn" = "ヒントを1つもらうのに必要な正解数：%lld";
+
+/* Guess who */
+"play.quiz.title" = "だれの声？";
+"play.quiz.subtitle" = "聞いて、名前を当てよう。";
+"play.quiz.who" = "これはだれかな？";
+"play.quiz.right" = "その声、知ってますね！%@です。";
+"play.quiz.wrong" = "おしい！正解は%@でした。";
+"play.quiz.score" = "正解：%2$lld問中%1$lld問";
+"play.quiz.playMystery" = "なぞの音を再生";
+"play.quiz.playAgain" = "%@をもう一度再生";
+"play.quiz.loadFailed" = "音を読み込めませんでした。接続を確認するか、少し待ってからもう一度お試しください。";
+"play.quiz.tryAnother" = "別の音にする";
+"play.quiz.correct" = "正解";
+"play.quiz.yourGuess" = "あなたの答え";
+"play.quiz.hint" = "ピップのヒント（残り%lld）";
+"play.quiz.getHints" = "ヒントを追加する";
+"play.quiz.hintExplained" = "まちがいの選択肢が2つ消えます";
+"play.quiz.hintUsed" = "まちがいの選択肢を2つ消しました。";
+"play.quiz.next" = "次の音";
+"play.quiz.empty.title" = "もう少し友だちを増やそう";
+"play.quiz.empty.body" = "このゲームを始めるには、あと%lld匹との出会いが必要です。音を最後まで聞くと出会えます。";
+
+/* Flip cards */
+"play.cards.title" = "めくりカード";
+"play.cards.subtitle" = "聞いて、めくって、答え合わせ。";
+"play.cards.progress" = "カード %1$lld / %2$lld";
+"play.cards.mystery" = "なぞの声";
+"play.cards.play" = "音を再生";
+"play.cards.pause" = "一時停止";
+"play.cards.tapToFlip" = "カードをタップしてめくる";
+"play.cards.flip" = "正体を見る";
+"play.cards.knew" = "わかった";
+"play.cards.learning" = "まだ練習中";
+"play.cards.photoCredit" = "写真：%1$@ · %2$@";
+"play.cards.loadFailed" = "音を読み込めませんでした。接続を確認して、もう一度再生をタップしてください。";
+"play.cards.empty.title" = "まずは友だちに出会おう";
+"play.cards.empty.body" = "めくりカードには、出会ったことのあるいきものが登場します。音を最後まで聞いて増やしましょう。";
+"play.cards.caughtUp.title" = "ぜんぶ復習できました";
+"play.cards.caughtUp.body" = "いま復習するカードはありません。時間がたてばまた出てくるので、あせらなくて大丈夫。";
+"play.cards.done.title" = "ラウンド終了";
+"play.cards.done.knew" = "わかった：%lld";
+"play.cards.done.learning" = "まだ練習中：%lld";
+"play.cards.done.again" = "もう1ラウンド";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "なぞの声";
+"collect.locked" = "ロック中";
+"collect.done" = "完了";
+"collect.close" = "閉じる";
+"collect.ok" = "OK";
+"collect.licenceTerms" = "ライセンス条項";
+"collect.licenceTerms.spoken" = "%@ライセンスの条項";
+"collect.source" = "出典";
+"collect.source.recording" = "この録音の出典";
+"collect.originalTitle" = "元のタイトル：%@";
+"collect.recording.by" = "録音：%1$@ · %2$@";
+"collect.photo.by" = "写真：%1$@ · %2$@";
+"collect.photo.source" = "写真の出典";
+"collect.photo.licenceTerms" = "写真のライセンス条項";
+
+/* Critter card */
+"collect.card.waiting" = "%@で、だれかがあなたを待っています。";
+"collect.card.level" = "なかよし度：%@";
+"collect.card.metOn" = "出会った日：%@";
+"collect.card.listens" = "聞いた回数：%lld";
+"collect.card.where" = "場所：%@";
+"collect.card.when" = "時間帯：%@";
+"collect.card.play" = "%@を再生";
+"collect.card.playMystery" = "なぞの声を再生";
+"collect.card.pause" = "一時停止";
+"collect.card.playHint" = "聞くと、この声を集められます";
+"collect.card.unlock" = "解放する";
+"collect.card.hint.lockedPack" = "この声は、ワールドパスか大陸パックで聞けます。";
+"collect.card.hint.lockedWorld" = "この声は、ワールドパスで聞けます。";
+"collect.card.hint.failed" = "音を読み込めませんでした。接続を確認して、もう一度再生をタップしてください。";
+"collect.card.hint.enjoy" = "いっしょの時間を楽しんで。";
+"collect.card.hint.again" = "タップするともう一度聞けます。";
+"collect.card.hint.collect" = "最後まで聞くと、この声を集められます。長い録音は%lld秒聞けばOKです。";
+"collect.card.hint.keepListening" = "そのまま聞き続けてください。長い録音は%lld秒聞けばOKです。";
+
+/* Sound Book and passport */
+"collect.book.title" = "こえ帳";
+"collect.book.settings" = "設定";
+"collect.book.empty.title" = "こえ帳は出番を待っています";
+"collect.book.empty.message" = "集められる音はまだありません。";
+"collect.book.first.title" = "最初の友だちが待っています";
+"collect.book.first.message" = "声を聞くと、ここにスタンプが押されます。";
+"collect.book.voicesCollected" = "集めた声";
+"collect.book.overall" = "%2$lld匹中%1$lld匹の声を集めました";
+"collect.book.progress" = "%1$@、%3$lld匹中%2$lld匹を集めました";
+"collect.book.expanded" = "開いています";
+"collect.book.collapsed" = "閉じています";
+"collect.book.tile" = "%1$@、%2$@";
+"collect.book.openHint" = "カードを開きます";
+"collect.book.unlockHint" = "解放する方法を表示します";
+"collect.passport.title" = "パスポート";
+"collect.passport.countries" = "訪れた国";
+"collect.passport.noCountries" = "国のスタンプはまだありません。いきものに出会うと、その国を訪れたことになります。";
+
+/* Paywall */
+"collect.paywall.title" = "もっと声を解放";
+"collect.paywall.headline" = "野生の声を、もっと";
+"collect.paywall.promise" = "買い切り。サブスクなし。広告なし。";
+"collect.paywall.free" = "だれでも無料：%2$lld匹中%1$lld匹の声と、地図、ラジオ、クイズ、めくりカード、サウンドミキサー、こえ帳。CC BYの録音はいつでも無料です。";
+"collect.paywall.worldPass" = "ワールドパス";
+"collect.paywall.worldPass.detail" = "すべての大陸とその先の、パス対象の声がぜんぶ解放されます。追加される声：%lld";
+"collect.paywall.pack" = "%@パック";
+"collect.paywall.pack.detail" = "この大陸のパス対象の声が解放されます。追加される声：%lld";
+"collect.paywall.worldOnly" = "ここの声は、ワールドパスで聞けます。";
+"collect.paywall.lanterns" = "霧ランタン ×%lld";
+"collect.paywall.lanterns.detail" = "ランタン1つで、1つの国の霧が晴れます。遊んでも手に入り、新しいいきもの%1$lld匹ごとに1つ無料でもらえます。所持数：%2$lld";
+"collect.paywall.hints" = "ピップのヒント ×%lld";
+"collect.paywall.hints.detail" = "1つで、クイズのまちがいの選択肢が2つ消えます。遊んでも手に入り、%1$lld回正解するごとに1つ無料でもらえます。所持数：%2$lld";
+"collect.paywall.pricePlaceholder" = "価格を表示できません";
+"collect.paywall.buy" = "%1$@を%2$@で購入";
+"collect.paywall.buyNoPrice" = "%@を購入";
+"collect.paywall.owned" = "購入済み";
+"collect.paywall.included" = "ワールドパスに含まれています";
+"collect.paywall.restore" = "購入を復元";
+"collect.paywall.footnote" = "ワールドパスと大陸パックは買い切りで、復元できます。ランタンとヒントは使うとなくなります。ランダム要素はありません。";
+
+/* Credits */
+"collect.credits.title" = "クレジット";
+"collect.credits.intro" = "WildEarの音と写真はすべて、パブリックドメイン、CC0、またはCC BYです。共有してくださったみなさんに感謝します。写真は枠に合わせてトリミングする場合があります。";
+"collect.credits.mystery" = "まだ出会っていないいきものは、ここでもなぞのままです。";
+"collect.credits.showTitle" = "元のタイトルを表示（名前がわかってしまうことがあります）";
+"collect.credits.search" = "名前や作者を検索";
+"collect.credits.noMatches" = "見つかりませんでした。";
+"collect.credits.section" = "%1$@：%2$@";
+"collect.credits.licenceFor" = "%@のライセンス条項";
+"collect.credits.sourceFor" = "%@の録音の出典";
+"collect.credits.photoSourceFor" = "%@の写真の出典";
+"collect.credits.photoLicenceFor" = "%@の写真のライセンス条項";
+"collect.credits.map" = "地図";
+"collect.credits.map.text" = "国の形状はNatural Earth（パブリックドメイン）のデータです。";
+"collect.credits.fonts" = "フォント";
+"collect.credits.fonts.text" = "SnigletとQuicksandは、SIL Open Font Licenseのもとで使用しています。";
+"collect.credits.fontLicence" = "%@のライセンス";
+"collect.credits.fontMissing" = "ライセンス本文を開けませんでした。SIL Open Font Licenseはopenfontlicense.orgでもご覧いただけます。";

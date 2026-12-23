@@ -1,0 +1,419 @@
+/*
+  WildEar, Danish. Same keys as en.lproj, which is the source.
+  Check all languages with: python3 tools/check_strings.py
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "Engen";
+"habitat.mammals" = "Skoven";
+"habitat.animals" = "Gården";
+"habitat.insects" = "Haven";
+"habitat.arachnids" = "Spindelkrogen";
+"habitat.frogs" = "Dammen";
+"habitat.ocean" = "Kysten";
+"habitat.fantasy" = "Drømmeland";
+
+"category.birds" = "Fugle";
+"category.mammals" = "Pattedyr";
+"category.animals" = "Dyr";
+"category.insects" = "Insekter";
+"category.arachnids" = "Spindlere";
+"category.frogs" = "Frøer";
+"category.ocean" = "Hav";
+"category.fantasy" = "Fantasi";
+
+"tagline.birds" = "Morgenkor og natlige kald";
+"tagline.mammals" = "Hyl, brøl og piv";
+"tagline.animals" = "Gård, kæledyr og venner";
+"tagline.insects" = "Summen, sirpen og brummen";
+"tagline.arachnids" = "Otte ben, sjældne lyde";
+"tagline.frogs" = "Kvæk og små pip";
+"tagline.ocean" = "Hvaler, sæler og plask";
+"tagline.fantasy" = "Drager og opdigtede væsner";
+
+"continent.africa" = "Afrika";
+"continent.asia" = "Asien";
+"continent.europe" = "Europa";
+"continent.north-america" = "Nordamerika";
+"continent.oceania" = "Oceanien";
+"continent.south-america" = "Sydamerika";
+"continent.ocean" = "Åbent hav";
+"continent.dreamland" = "Drømmeland";
+
+"level.unmet" = "Ikke mødt endnu";
+"level.heard" = "Hørt";
+"level.learned" = "Lært";
+"level.friend" = "Ven";
+
+"mood.any" = "Når som helst";
+"mood.dawn" = "Daggry";
+"mood.night" = "Nat";
+
+"time.dawn" = "Daggry";
+"time.day" = "Dag";
+"time.night" = "Nat";
+
+"flavor.0" = "Lyder som en døsig eftermiddag.";
+"flavor.1" = "Er meget tilfreds med sig selv i dag.";
+"flavor.2" = "Vil gerne have, at du lytter godt efter.";
+"flavor.3" = "Har noget vigtigt at fortælle.";
+"flavor.4" = "Nynner i sit eget tempo.";
+"flavor.5" = "Genert i starten, højlydt bagefter.";
+"flavor.6" = "Er vist oppe længe efter sengetid.";
+"flavor.7" = "Siger hej fra et sted i nærheden.";
+
+"store.unavailable" = "Butikken er ikke tilgængelig lige nu. Prøv igen om lidt.";
+"store.pending" = "Dit køb venter på godkendelse. Det dukker op, så snart det er godkendt.";
+"store.failed" = "Noget gik galt i butikken. Prøv igen.";
+"store.nothingToRestore" = "Der var ingen tidligere køb at gendanne.";
+"store.restored" = "Dine køb er gendannet.";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "Udforsk";
+"shell.tab.habitats" = "Levesteder";
+"shell.tab.radio" = "Radio";
+"shell.tab.play" = "Leg";
+"shell.tab.book" = "Album";
+
+"shell.alert.title" = "Butik";
+"shell.alert.ok" = "OK";
+"shell.close" = "Luk";
+
+"shell.ring.label" = "Fremskridt";
+"shell.ring.value" = "%lld procent";
+
+"shell.mystery" = "En mystisk stemme";
+"shell.mystery.waiting" = "%@: Der er nogen, der venter på at møde dig.";
+"shell.card.hint" = "Åbner dyrets kort";
+
+"shell.celebrate.title" = "En ny ven!";
+"shell.celebrate.stamped" = "Stemplet ind i dit lydalbum.";
+"shell.celebrate.dismiss" = "Hvor dejligt";
+"shell.celebrate.announce" = "Ny ven i samlingen: %@";
+"shell.pip.happy" = "Pip ser glad ud";
+"shell.pip.listening" = "Pip lytter opmærksomt";
+"shell.pip.sleepy" = "Pip er søvnig";
+"shell.pip.excited" = "Pip er helt oppe at køre";
+
+"shell.greeting.morning" = "Godmorgen";
+"shell.greeting.afternoon" = "God eftermiddag";
+"shell.greeting.evening" = "Godaften";
+"shell.home.subtitle" = "Hvem skal vi lytte efter i dag?";
+"shell.visitor.title" = "Dagens gæst";
+"shell.visitor.a11y" = "Dagens gæst: %1$@. %2$@";
+"shell.habitat.a11y" = "%1$@, %2$@";
+"shell.progress.of" = "%1$lld af %2$lld";
+"shell.progress.collected" = "%1$lld af %2$lld samlet";
+
+"shell.pass.title" = "Verdenspas";
+"shell.pass.subtitle" = "Ét køb åbner alle låste stemmer på alle kontinenter.";
+"shell.pass.owned" = "Verdenspasset er dit";
+
+"shell.habitat.subtitle" = "%1$@: %2$@";
+"shell.habitat.failed" = "Lyden kunne ikke indlæses. Tjek din forbindelse, og tryk på afspil for at prøve igen.";
+"shell.habitat.empty.title" = "%@: helt stille";
+"shell.habitat.empty.text" = "Der er ikke flyttet nogen ind endnu. Pip tager sig en lille lur, indtil der kommer nogen.";
+"shell.row.a11y" = "%1$@, %2$@";
+"shell.locked.a11y" = "%@, låst";
+"shell.locked.hint" = "Viser, hvordan du låser op";
+"shell.play.a11y" = "Afspil %@";
+"shell.pause.a11y" = "Sæt %@ på pause";
+
+"shell.onboard.skip" = "Spring over";
+"shell.onboard.skip.a11y" = "Spring introduktionen over";
+"shell.onboard.next" = "Næste";
+"shell.onboard.start" = "Start";
+"shell.onboard.meet.title" = "Mød Pip";
+"shell.onboard.meet.text" = "Pip elsker at lytte. Sammen finder I ud af, hvem der synger, summer og plasker derude.";
+"shell.onboard.listen.title" = "Bliv og lyt";
+"shell.onboard.listen.text" = "Lyt til en stemme et lille stykke tid, så flytter dyret ind i dit lydalbum.";
+"shell.onboard.fog.title" = "Jag tågen væk";
+"shell.onboard.fog.text" = "Verdenskortet starter indhyllet i tåge. Hvert dyr, du møder, hjælper med at få den til at lette.";
+"shell.onboard.home.title" = "Hvor hører du hjemme?";
+"shell.onboard.home.text" = "Dit hjemland er frit for tåge fra start. Det er valgfrit og bliver på din enhed.";
+"shell.onboard.home.choose" = "Vælg et land";
+"shell.onboard.home.hint" = "Åbner listen over lande";
+
+"shell.country.title" = "Hjemland";
+"shell.country.search" = "Søg efter lande";
+"shell.country.none" = "Ikke valgt";
+
+"shell.settings.title" = "Indstillinger";
+"shell.settings.home" = "Hjem";
+"shell.settings.country" = "Hjemland";
+"shell.settings.home.footer" = "Dit hjemland er altid frit for tåge på kortet.";
+"shell.settings.purchases" = "Køb";
+"shell.settings.restore" = "Gendan køb";
+"shell.settings.purchases.footer" = "Kun engangskøb. Ingen abonnementer.";
+"shell.settings.about" = "Om";
+"shell.settings.credits" = "Krediteringer og licenser";
+"shell.settings.privacy" = "Privatliv";
+"shell.settings.privacy.text" = "Alt, hvad du gør, bliver på denne enhed. Fotos og lyde streames fra iNaturalist.";
+
+"shell.wallet.title" = "Tegnebog";
+"shell.wallet.lanterns" = "Tågelanterner";
+"shell.wallet.lanterns.earn" = "Hver lanterne jager tågen væk fra ét land. Du får en ny, hver gang du har mødt %lld nye dyr.";
+"shell.wallet.hints" = "Quiztip";
+"shell.wallet.hints.earn" = "Hvert tip fjerner to forkerte svar. Du får et nyt, hver gang du har svaret rigtigt %lld gange.";
+"shell.wallet.footer" = "Begge dele kan optjenes bare ved at lege.";
+"shell.wallet.more" = "Få flere lanterner og tip";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "Udforsk";
+"map.jump" = "Hop til et sted";
+"map.home" = "Hjem";
+"map.list" = "Landeliste";
+"map.list.title" = "Steder";
+"map.list.elsewhere" = "Andre steder";
+"map.search" = "Søg efter lande";
+"map.done" = "Færdig";
+"map.close" = "Luk";
+"map.zoomIn" = "Zoom ind";
+"map.zoomOut" = "Zoom ud";
+"map.surprise" = "Overrask mig";
+"map.surprise.found" = "Hvad med %@?";
+"map.surprise.look" = "Se nærmere";
+"map.a11y.map" = "Verdenskort";
+"map.a11y.hint" = "Brug landelisten til at udforske uden kortet.";
+"map.progress" = "Mødt: %1$lld af %2$lld";
+"map.noCritters" = "Ingen stemmer herfra endnu.";
+"map.fog.home" = "Hjemme. Her er himlen altid klar.";
+"map.fog.clear" = "Her er der ingen tåge.";
+"map.fog.thin" = "Tågen er ved at lette. Mød flere stemmer herfra for at få den helt væk.";
+"map.fog.thick" = "Her ligger tågen tæt. Mød en stemme herfra, eller tænd en tågelanterne.";
+"map.state.clear" = "Klart";
+"map.state.thin" = "Tågen letter";
+"map.state.fog" = "I tåge";
+"map.light" = "Tænd en tågelanterne";
+"map.lit" = "Tågen er lettet over %@.";
+"map.lanterns" = "Tågelanterner: %lld";
+"map.lanterns.earn" = "Du får også en lanterne, hver gang du har mødt %lld nye dyr.";
+"map.lanterns.buy" = "Få %1$lld tågelanterner for %2$@";
+"map.radio.here" = "Start radioen her";
+"map.radio.continent" = "Start %@-radio";
+"map.radio.stop" = "Stop radioen";
+"map.radio.pause" = "Sæt radioen på pause";
+"map.radio.resume" = "Fortsæt radioen";
+"map.radio.few" = "Der er endnu ikke stemmer nok her til en radiostation.";
+"map.mystery" = "En mystisk stemme";
+"map.play" = "Afspil %@";
+"map.pause" = "Sæt %@ på pause";
+"map.open.hint" = "Åbner dyrets kort";
+"map.locked.hint" = "Viser, hvordan du låser dyret op";
+"map.sea.title" = "Ude på havet";
+"map.dreamland.title" = "Drømmeland";
+"map.dreamland.mystery" = "En mystisk sky";
+"map.dreamland.hint" = "Noget sover inde i tågen. Mød %1$lld dyr for at finde det. Mødt indtil nu: %2$lld";
+"map.dreamland.found" = "En skjult ø med opdigtede væsner.";
+"map.ok" = "OK";
+"map.fog.quiet" = "Her ligger tågen. Mød flere stemmer fra samme kontinent, eller tænd en tågelanterne.";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "Radio";
+"radio.station.everywhere" = "Overalt";
+"radio.station.choose" = "Vælg en station";
+"radio.section.continents" = "Kontinenter";
+"radio.section.habitats" = "Levesteder";
+"radio.section.countries" = "Lande";
+"radio.close" = "Luk";
+"radio.done" = "Færdig";
+"radio.cancel" = "Annuller";
+"radio.dial" = "Stationsvælger";
+"radio.dial.hint" = "Åbner listen over stationer";
+"radio.mood" = "Stemning";
+"radio.play" = "Afspil";
+"radio.pause" = "Pause";
+"radio.previous" = "Forrige stemme";
+"radio.next" = "Næste stemme";
+"radio.onAir" = "Sender nu: %@";
+"radio.mystery" = "En mystisk stemme";
+"radio.collectHint" = "Lyt videre for at få stemmen ind i dit lydalbum.";
+"radio.recordedIn" = "Optaget i: %@";
+"radio.timeOfDay" = "Tidspunkt: %@";
+"radio.recordingBy" = "Optagelse: %1$@ · %2$@";
+"radio.photoBy" = "Foto: %1$@ · %2$@";
+"radio.openCard" = "Åbn kort og krediteringer";
+"radio.loadFailed" = "Lyden kunne ikke indlæses. Tjek din forbindelse, og tryk på afspil for at prøve igen.";
+"radio.few.title" = "Der er meget stille på denne station";
+"radio.few.body" = "En station skal have mindst %lld stemmer. Prøv en anden stemning eller station.";
+"radio.few.locked" = "Nogle stemmer her kræver et engangskøb.";
+"radio.unlock" = "Se tilkøb";
+"radio.sleep" = "Sleeptimer";
+"radio.sleep.off" = "Fra";
+"radio.sleep.minutes" = "%lld min";
+
+/* Mixer */
+"radio.mix.title" = "Min nat";
+"radio.mix.subtitle" = "Sæt dit eget miks af stemmer sammen";
+"radio.mix.intro" = "Bland op til %lld stemmer, du har mødt.";
+"radio.mix.add" = "Tilføj en stemme";
+"radio.mix.count" = "I dit miks: %1$lld af %2$lld";
+"radio.mix.card" = "Kort og krediteringer: %@";
+"radio.mix.remove" = "Fjern %@ fra mikset";
+"radio.mix.volume" = "Lydstyrke for %@";
+"radio.mix.name" = "Giv mikset et navn";
+"radio.mix.defaultName" = "Min nat %lld";
+"radio.mix.save" = "Gem miks";
+"radio.mix.saved" = "Gemte miks";
+"radio.mix.load.hint" = "Indlæser og afspiller dette miks";
+"radio.mix.delete" = "Slet";
+"radio.mix.delete.named" = "Slet mikset %@";
+"radio.mix.deleteTitle" = "Slet dette miks?";
+"radio.mix.empty.title" = "Ingen at invitere endnu";
+"radio.mix.empty.body" = "Lyt til en stemme helt til ende. Så kan den være med i din nat.";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "Leg";
+"play.hub.intro" = "Hvad skal vi lege?";
+"play.hints.balance" = "Pips tip: %lld";
+"play.hints.earn" = "Rigtige svar pr. nyt tip: %lld";
+
+/* Guess who */
+"play.quiz.title" = "Gæt hvem";
+"play.quiz.subtitle" = "Lyt, og vælg navnet.";
+"play.quiz.who" = "Hvem mon det er?";
+"play.quiz.right" = "Du kender den stemme! Det er %@.";
+"play.quiz.wrong" = "Godt forsøg! Det var %@.";
+"play.quiz.score" = "Gættet rigtigt: %1$lld af %2$lld";
+"play.quiz.playMystery" = "Afspil den mystiske lyd";
+"play.quiz.playAgain" = "Afspil %@ igen";
+"play.quiz.loadFailed" = "Lyden kunne ikke indlæses. Tjek din forbindelse, eller prøv igen om lidt.";
+"play.quiz.tryAnother" = "Prøv en anden lyd";
+"play.quiz.correct" = "Rigtigt svar";
+"play.quiz.yourGuess" = "Dit gæt";
+"play.quiz.hint" = "Pips tip (tilbage: %lld)";
+"play.quiz.getHints" = "Få flere tip";
+"play.quiz.hintExplained" = "Fjerner to forkerte svar";
+"play.quiz.hintUsed" = "To forkerte svar er fjernet.";
+"play.quiz.next" = "Næste lyd";
+"play.quiz.empty.title" = "Mød et par venner mere";
+"play.quiz.empty.body" = "Dyr, du mangler at møde, før legen kan begynde: %lld. Lyt til en lyd helt til ende for at møde et.";
+
+/* Flip cards */
+"play.cards.title" = "Vendekort";
+"play.cards.subtitle" = "Lyt, vend kortet, og se, om du vidste det.";
+"play.cards.progress" = "Kort %1$lld af %2$lld";
+"play.cards.mystery" = "En mystisk stemme";
+"play.cards.play" = "Afspil lyden";
+"play.cards.pause" = "Pause";
+"play.cards.tapToFlip" = "Tryk på kortet for at vende det";
+"play.cards.flip" = "Vis, hvem det er";
+"play.cards.knew" = "Kendte den";
+"play.cards.learning" = "Øver mig stadig";
+"play.cards.photoCredit" = "Foto: %1$@ · %2$@";
+"play.cards.loadFailed" = "Lyden kunne ikke indlæses. Tjek din forbindelse, og tryk på afspil for at prøve igen.";
+"play.cards.empty.title" = "Mød en ven først";
+"play.cards.empty.body" = "Vendekortene bruger dyr, du allerede har mødt. Lyt til en lyd helt til ende for at tilføje et.";
+"play.cards.caughtUp.title" = "Du er helt ajour";
+"play.cards.caughtUp.body" = "Ingen kort venter lige nu. De kommer tilbage af sig selv, så der er ingen hast.";
+"play.cards.done.title" = "Runden er slut";
+"play.cards.done.knew" = "Kendte den: %lld";
+"play.cards.done.learning" = "Øver mig stadig: %lld";
+"play.cards.done.again" = "En runde til";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "Mystisk stemme";
+"collect.locked" = "Låst";
+"collect.done" = "Færdig";
+"collect.close" = "Luk";
+"collect.ok" = "OK";
+"collect.licenceTerms" = "Licensvilkår";
+"collect.licenceTerms.spoken" = "Vilkår for licensen %@";
+"collect.source" = "Kilde";
+"collect.source.recording" = "Kilde til denne optagelse";
+"collect.originalTitle" = "Originaltitel: %@";
+"collect.recording.by" = "Optagelse: %1$@ · %2$@";
+"collect.photo.by" = "Foto: %1$@ · %2$@";
+"collect.photo.source" = "Fotokilde";
+"collect.photo.licenceTerms" = "Licensvilkår for fotoet";
+
+/* Critter card */
+"collect.card.waiting" = "%@: Der er nogen, der venter på at møde dig.";
+"collect.card.level" = "Venskabsniveau: %@";
+"collect.card.metOn" = "Mødt den %@";
+"collect.card.listens" = "Antal lytninger: %lld";
+"collect.card.where" = "Hvor: %@";
+"collect.card.when" = "Hvornår: %@";
+"collect.card.play" = "Afspil %@";
+"collect.card.playMystery" = "Afspil den mystiske stemme";
+"collect.card.pause" = "Pause";
+"collect.card.playHint" = "Lyt for at samle denne stemme";
+"collect.card.unlock" = "Lås op";
+"collect.card.hint.lockedPack" = "Denne stemme følger med Verdenspasset eller pakken for dens kontinent.";
+"collect.card.hint.lockedWorld" = "Denne stemme følger med Verdenspasset.";
+"collect.card.hint.failed" = "Lyden kunne ikke indlæses. Tjek din forbindelse, og tryk på afspil for at prøve igen.";
+"collect.card.hint.enjoy" = "Nyd selskabet.";
+"collect.card.hint.again" = "Tryk for at lytte igen.";
+"collect.card.hint.collect" = "Lyt helt til ende for at samle denne stemme. Lange optagelser tæller efter %lld sekunder.";
+"collect.card.hint.keepListening" = "Lyt videre. Lange optagelser tæller efter %lld sekunder.";
+
+/* Sound Book and passport */
+"collect.book.title" = "Lydalbum";
+"collect.book.settings" = "Indstillinger";
+"collect.book.empty.title" = "Albummet venter";
+"collect.book.empty.message" = "Der er ingen lyde at samle endnu.";
+"collect.book.first.title" = "Din første ven venter derude";
+"collect.book.first.message" = "Lyt til en stemme, så bliver den stemplet ind her.";
+"collect.book.voicesCollected" = "samlede stemmer";
+"collect.book.overall" = "%1$lld af %2$lld stemmer samlet";
+"collect.book.progress" = "%1$@, %2$lld af %3$lld samlet";
+"collect.book.expanded" = "Foldet ud";
+"collect.book.collapsed" = "Foldet sammen";
+"collect.book.tile" = "%1$@, %2$@";
+"collect.book.openHint" = "Åbner kortet";
+"collect.book.unlockHint" = "Viser, hvordan du låser op";
+"collect.passport.title" = "Rejsepas";
+"collect.passport.countries" = "Besøgte lande";
+"collect.passport.noCountries" = "Ingen landestempler endnu. Mød et dyr for at besøge dets land.";
+
+/* Paywall */
+"collect.paywall.title" = "Lås flere stemmer op";
+"collect.paywall.headline" = "Hør mere fra den vilde natur";
+"collect.paywall.promise" = "Engangskøb. Intet abonnement. Ingen reklamer.";
+"collect.paywall.free" = "Gratis for alle: %1$lld af %2$lld stemmer samt verdenskortet, radioen, quizzen, vendekortene, lydmikseren og lydalbummet. CC BY-optagelser er altid gratis.";
+"collect.paywall.worldPass" = "Verdenspas";
+"collect.paywall.worldPass.detail" = "Åbner alle låste stemmer på alle kontinenter og mere til. Ekstra stemmer: %lld";
+"collect.paywall.pack" = "%@-pakke";
+"collect.paywall.pack.detail" = "Åbner de låste stemmer på dette kontinent. Ekstra stemmer: %lld";
+"collect.paywall.worldOnly" = "Stemmer herfra følger med Verdenspasset.";
+"collect.paywall.lanterns" = "Tågelanterner ×%lld";
+"collect.paywall.lanterns.detail" = "Hver lanterne jager tågen væk fra ét land. Lanterner kan også optjenes ved at lege – nye dyr pr. gratis lanterne: %1$lld. Du har: %2$lld.";
+"collect.paywall.hints" = "Pips tip ×%lld";
+"collect.paywall.hints.detail" = "Hvert tip fjerner to forkerte svar i quizzen. Tip kan også optjenes ved at lege – rigtige svar pr. gratis tip: %1$lld. Du har: %2$lld.";
+"collect.paywall.pricePlaceholder" = "Prisen er ikke tilgængelig";
+"collect.paywall.buy" = "Køb %1$@ for %2$@";
+"collect.paywall.buyNoPrice" = "Køb %@";
+"collect.paywall.owned" = "Købt";
+"collect.paywall.included" = "Indgår i dit Verdenspas";
+"collect.paywall.restore" = "Gendan køb";
+"collect.paywall.footnote" = "Verdenspasset og kontinentpakkerne købes én gang og kan gendannes. Lanterner og tip bliver brugt op, mens du leger. Intet afgøres af tilfældet.";
+
+/* Credits */
+"collect.credits.title" = "Krediteringer";
+"collect.credits.intro" = "Alle lyde og fotos i WildEar er public domain, CC0 eller CC BY. Tak til alle, der har delt dem. Fotos kan være beskåret for at passe ind.";
+"collect.credits.mystery" = "Dyr, du ikke har mødt endnu, er også hemmelige her.";
+"collect.credits.showTitle" = "Vis originaltitel (den kan afsløre navnet)";
+"collect.credits.search" = "Søg i navne og ophavspersoner";
+"collect.credits.noMatches" = "Ingen resultater.";
+"collect.credits.section" = "%1$@: %2$@";
+"collect.credits.licenceFor" = "Licensvilkår for %@";
+"collect.credits.sourceFor" = "Kilde til optagelsen af %@";
+"collect.credits.photoSourceFor" = "Kilde til fotoet af %@";
+"collect.credits.photoLicenceFor" = "Licensvilkår for fotoet af %@";
+"collect.credits.map" = "Kort";
+"collect.credits.map.text" = "Landenes omrids kommer fra Natural Earth (public domain).";
+"collect.credits.fonts" = "Skrifttyper";
+"collect.credits.fonts.text" = "Sniglet og Quicksand bruges under SIL Open Font License.";
+"collect.credits.fontLicence" = "Licens for %@";
+"collect.credits.fontMissing" = "Licensteksten kunne ikke åbnes. SIL Open Font License findes også på openfontlicense.org.";

@@ -1,0 +1,38 @@
+{
+  "com.mander.wildear.worldpass": {
+    "name": "Pase Mundial",
+    "description": "Abre todas las voces de pago del juego"
+  },
+  "com.mander.wildear.continent.africa": {
+    "name": "Paquete África",
+    "description": "Abre las voces con candado de África"
+  },
+  "com.mander.wildear.continent.asia": {
+    "name": "Paquete Asia",
+    "description": "Abre las voces con candado de Asia"
+  },
+  "com.mander.wildear.continent.europe": {
+    "name": "Paquete Europa",
+    "description": "Abre las voces con candado de Europa"
+  },
+  "com.mander.wildear.continent.northamerica": {
+    "name": "Paquete América del Norte",
+    "description": "Voces con candado de América del Norte"
+  },
+  "com.mander.wildear.continent.oceania": {
+    "name": "Paquete Oceanía",
+    "description": "Abre las voces con candado de Oceanía"
+  },
+  "com.mander.wildear.continent.southamerica": {
+    "name": "Paquete América del Sur",
+    "description": "Voces con candado de América del Sur"
+  },
+  "com.mander.wildear.lantern5": {
+    "name": "5 farolillos de niebla",
+    "description": "Cada farolillo despeja un país del mapa"
+  },
+  "com.mander.wildear.hint10": {
+    "name": "10 pistas de Pip",
+    "description": "Cada una quita dos opciones equivocadas"
+  }
+}

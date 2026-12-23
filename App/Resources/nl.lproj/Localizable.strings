@@ -1,0 +1,421 @@
+/*
+  WildEar, Dutch. Same keys as en.lproj, which is the source language. The player is addressed as "je".
+  Glossary: Sound Book = Geluidenboek, Fog Lantern = Mistlantaarn, World Pass = Wereldpas,
+  critter = beestje, voice = stem.
+  Check all languages with: python3 tools/check_strings.py
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "Weide";
+"habitat.mammals" = "Bos";
+"habitat.animals" = "Boerenerf";
+"habitat.insects" = "Tuin";
+"habitat.arachnids" = "Webbenhoekje";
+"habitat.frogs" = "Vijver";
+"habitat.ocean" = "Kust";
+"habitat.fantasy" = "Dromenland";
+
+"category.birds" = "Vogels";
+"category.mammals" = "Zoogdieren";
+"category.animals" = "Dieren";
+"category.insects" = "Insecten";
+"category.arachnids" = "Spinachtigen";
+"category.frogs" = "Kikkers";
+"category.ocean" = "Oceaan";
+"category.fantasy" = "Fantasie";
+
+"tagline.birds" = "Ochtendkoor en nachtroepen";
+"tagline.mammals" = "Huilen, brullen en piepen";
+"tagline.animals" = "Boerderij, huisdieren en vriendjes";
+"tagline.insects" = "Zoemen, tjirpen, gonzen";
+"tagline.arachnids" = "Acht poten, zeldzame geluiden";
+"tagline.frogs" = "Kwaken en piepen";
+"tagline.ocean" = "Walvissen, zeehonden, geplons";
+"tagline.fantasy" = "Draken en verzinsels";
+
+"continent.africa" = "Afrika";
+"continent.asia" = "Azië";
+"continent.europe" = "Europa";
+"continent.north-america" = "Noord-Amerika";
+"continent.oceania" = "Oceanië";
+"continent.south-america" = "Zuid-Amerika";
+"continent.ocean" = "Open zee";
+"continent.dreamland" = "Dromenland";
+
+"level.unmet" = "Nog niet ontmoet";
+"level.heard" = "Gehoord";
+"level.learned" = "Geleerd";
+"level.friend" = "Vriendje";
+
+"mood.any" = "Altijd";
+"mood.dawn" = "Dageraad";
+"mood.night" = "Nacht";
+
+"time.dawn" = "Dageraad";
+"time.day" = "Dag";
+"time.night" = "Nacht";
+
+"flavor.0" = "Klinkt als een slaperige middag.";
+"flavor.1" = "Vandaag erg tevreden met zichzelf.";
+"flavor.2" = "Wil graag dat je goed luistert.";
+"flavor.3" = "Heeft iets belangrijks te vertellen.";
+"flavor.4" = "Neuriet rustig in eigen tempo.";
+"flavor.5" = "Eerst verlegen, dan luid.";
+"flavor.6" = "Had vast allang in bed moeten liggen.";
+"flavor.7" = "Zegt gedag van ergens vlakbij.";
+
+"store.unavailable" = "De winkel is nu even niet beschikbaar. Probeer het straks nog eens.";
+"store.pending" = "Je aankoop wacht op goedkeuring. Zodra die binnen is, komt je aankoop vanzelf.";
+"store.failed" = "Er ging iets mis met de winkel. Probeer het nog eens.";
+"store.nothingToRestore" = "Er waren geen eerdere aankopen om te herstellen.";
+"store.restored" = "Je aankopen zijn hersteld.";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "Ontdek";
+"shell.tab.habitats" = "Leefgebieden";
+"shell.tab.radio" = "Radio";
+"shell.tab.play" = "Spelen";
+"shell.tab.book" = "Boek";
+
+"shell.alert.title" = "Winkel";
+"shell.alert.ok" = "OK";
+"shell.close" = "Sluiten";
+
+"shell.ring.label" = "Voortgang";
+"shell.ring.value" = "%lld procent";
+
+"shell.mystery" = "Een geheimzinnige stem";
+"shell.mystery.waiting" = "%@: hier wil iemand je leren kennen.";
+"shell.card.hint" = "Opent de kaart van dit beestje";
+
+"shell.celebrate.title" = "Een nieuw vriendje!";
+"shell.celebrate.stamped" = "Gestempeld in je Geluidenboek.";
+"shell.celebrate.dismiss" = "Wat leuk";
+"shell.celebrate.announce" = "Nieuw vriendje verzameld: %@";
+"shell.pip.happy" = "Pip kijkt blij";
+"shell.pip.listening" = "Pip luistert aandachtig";
+"shell.pip.sleepy" = "Pip is slaperig";
+"shell.pip.excited" = "Pip is superenthousiast";
+
+"shell.greeting.morning" = "Goedemorgen";
+"shell.greeting.afternoon" = "Goedemiddag";
+"shell.greeting.evening" = "Goedenavond";
+"shell.home.subtitle" = "Naar wie gaan we vandaag luisteren?";
+"shell.visitor.title" = "Bezoek van vandaag";
+"shell.visitor.a11y" = "Bezoek van vandaag: %1$@. %2$@";
+"shell.habitat.a11y" = "%1$@, %2$@";
+"shell.progress.of" = "%1$lld van %2$lld";
+"shell.progress.collected" = "%1$lld van %2$lld verzameld";
+
+"shell.pass.title" = "Wereldpas";
+"shell.pass.subtitle" = "Eén aankoop opent alle vergrendelde stemmen, op elk continent.";
+"shell.pass.owned" = "De Wereldpas is van jou";
+
+"shell.habitat.subtitle" = "%1$@: %2$@";
+"shell.habitat.failed" = "Dat geluid wilde niet laden. Controleer je verbinding en tik op afspelen om het nog eens te proberen.";
+"shell.habitat.empty.title" = "%@: alles is stil";
+"shell.habitat.empty.text" = "Er is nog niemand komen wonen. Tot die tijd doet Pip een klein dutje.";
+"shell.row.a11y" = "%1$@, %2$@";
+"shell.locked.a11y" = "%@, vergrendeld";
+"shell.locked.hint" = "Laat zien hoe je dit ontgrendelt";
+"shell.play.a11y" = "%@ afspelen";
+"shell.pause.a11y" = "%@ pauzeren";
+
+"shell.onboard.skip" = "Overslaan";
+"shell.onboard.skip.a11y" = "Introductie overslaan";
+"shell.onboard.next" = "Volgende";
+"shell.onboard.start" = "Beginnen";
+"shell.onboard.meet.title" = "Dit is Pip";
+"shell.onboard.meet.text" = "Pip is dol op luisteren. Samen ontdekken jullie wie er daarbuiten zingt, zoemt en plonst.";
+"shell.onboard.listen.title" = "Blijf even luisteren";
+"shell.onboard.listen.text" = "Luister een poosje naar een stem en dat beestje komt in je Geluidenboek.";
+"shell.onboard.fog.title" = "Verdrijf de mist";
+"shell.onboard.fog.text" = "De wereldkaart begint in de mist. Elk beestje dat je leert kennen, helpt de mist op te lossen.";
+"shell.onboard.home.title" = "Waar is jouw thuis?";
+"shell.onboard.home.text" = "Je thuisland is vanaf het begin mistvrij. Kiezen hoeft niet en je keuze blijft op je apparaat.";
+"shell.onboard.home.choose" = "Kies een land";
+"shell.onboard.home.hint" = "Opent de lijst met landen";
+
+"shell.country.title" = "Thuisland";
+"shell.country.search" = "Zoek een land";
+"shell.country.none" = "Niet ingesteld";
+
+"shell.settings.title" = "Instellingen";
+"shell.settings.home" = "Thuis";
+"shell.settings.country" = "Thuisland";
+"shell.settings.home.footer" = "Je thuisland is op de kaart altijd mistvrij.";
+"shell.settings.purchases" = "Aankopen";
+"shell.settings.restore" = "Aankopen herstellen";
+"shell.settings.purchases.footer" = "Alleen eenmalige aankopen. Geen abonnementen.";
+"shell.settings.about" = "Over";
+"shell.settings.credits" = "Bronnen en licenties";
+"shell.settings.privacy" = "Privacy";
+"shell.settings.privacy.text" = "Alles wat je doet, blijft op dit apparaat. Foto’s en geluiden worden gestreamd vanaf iNaturalist.";
+
+"shell.wallet.title" = "Voorraad";
+"shell.wallet.lanterns" = "Mistlantaarns";
+"shell.wallet.lanterns.earn" = "Elke lantaarn verdrijft de mist boven een mistig land. Voor elke %lld nieuwe beestjes die je ontmoet, krijg je er een.";
+"shell.wallet.hints" = "Quiztips";
+"shell.wallet.hints.earn" = "Elke tip haalt twee foute antwoorden weg. Voor elke %lld goede antwoorden krijg je er een.";
+"shell.wallet.footer" = "Allebei kun je gewoon verdienen door te spelen.";
+"shell.wallet.more" = "Meer lantaarns en tips halen";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "Ontdek";
+"map.jump" = "Spring naar een plek";
+"map.home" = "Thuis";
+"map.list" = "Landenlijst";
+"map.list.title" = "Plekken";
+"map.list.elsewhere" = "Elders";
+"map.search" = "Zoek een land";
+"map.done" = "Gereed";
+"map.close" = "Sluiten";
+"map.zoomIn" = "Inzoomen";
+"map.zoomOut" = "Uitzoomen";
+"map.surprise" = "Verras me";
+"map.surprise.found" = "Wat dacht je hiervan: %@?";
+"map.surprise.look" = "Neem een kijkje";
+"map.a11y.map" = "Wereldkaart";
+"map.a11y.hint" = "Gebruik de landenlijst om zonder de kaart op ontdekking te gaan.";
+"map.progress" = "Ontmoet: %1$lld van %2$lld";
+"map.noCritters" = "Nog geen stemmen van hier.";
+"map.fog.home" = "Thuis. Hier is de lucht altijd helder.";
+"map.fog.clear" = "Dit land is mistvrij.";
+"map.fog.thin" = "De mist trekt op. Leer meer stemmen van hier kennen om de mist te verdrijven.";
+"map.fog.thick" = "Dit land ligt in de mist. Ontmoet een stem van hier of steek een Mistlantaarn aan.";
+"map.state.clear" = "Mistvrij";
+"map.state.thin" = "Mist trekt op";
+"map.state.fog" = "In de mist";
+"map.light" = "Mistlantaarn aansteken";
+"map.lit" = "Nu mistvrij: %@.";
+"map.lanterns" = "Mistlantaarns: %lld";
+"map.lanterns.earn" = "Je verdient ook een lantaarn voor elke %lld nieuwe beestjes.";
+"map.lanterns.buy" = "%1$lld Mistlantaarns voor %2$@";
+"map.radio.here" = "Start hier de radio";
+"map.radio.continent" = "Radio %@ starten";
+"map.radio.stop" = "Radio stoppen";
+"map.radio.pause" = "Radio pauzeren";
+"map.radio.resume" = "Radio hervatten";
+"map.radio.few" = "Hier zijn nog niet genoeg stemmen voor een zender.";
+"map.mystery" = "Een geheimzinnige stem";
+"map.play" = "%@ afspelen";
+"map.pause" = "%@ pauzeren";
+"map.open.hint" = "Opent de kaart van dit beestje";
+"map.locked.hint" = "Laat zien hoe je dit beestje ontgrendelt";
+"map.sea.title" = "Op volle zee";
+"map.dreamland.title" = "Dromenland";
+"map.dreamland.mystery" = "Een mysterieuze wolk";
+"map.dreamland.hint" = "Er slaapt iets in de mist. Ontmoet %1$lld beestjes om het te vinden. Tot nu toe ontmoet: %2$lld";
+"map.dreamland.found" = "Een verborgen eiland vol verzonnen wezens.";
+"map.ok" = "OK";
+"map.fog.quiet" = "Dit land ligt in de mist. Ontmoet meer stemmen van dit continent of steek een Mistlantaarn aan.";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "Radio";
+"radio.station.everywhere" = "Overal";
+"radio.station.choose" = "Kies een zender";
+"radio.section.continents" = "Continenten";
+"radio.section.habitats" = "Leefgebieden";
+"radio.section.countries" = "Landen";
+"radio.close" = "Sluiten";
+"radio.done" = "Gereed";
+"radio.cancel" = "Annuleer";
+"radio.dial" = "Afstemknop";
+"radio.dial.hint" = "Opent de zenderlijst";
+"radio.mood" = "Sfeer";
+"radio.play" = "Afspelen";
+"radio.pause" = "Pauzeren";
+"radio.previous" = "Vorige stem";
+"radio.next" = "Volgende stem";
+"radio.onAir" = "In de lucht: %@";
+"radio.mystery" = "Een geheimzinnige stem";
+"radio.collectHint" = "Blijf luisteren om deze stem in je Geluidenboek te krijgen.";
+"radio.recordedIn" = "Opgenomen in: %@";
+"radio.timeOfDay" = "Tijdstip: %@";
+"radio.recordingBy" = "Opname: %1$@ · %2$@";
+"radio.photoBy" = "Foto: %1$@ · %2$@";
+"radio.openCard" = "Kaart en bronnen openen";
+"radio.loadFailed" = "Dat geluid wilde niet laden. Controleer je verbinding en tik op afspelen om het nog eens te proberen.";
+"radio.few.title" = "Op deze zender is het erg stil";
+"radio.few.body" = "Een zender heeft minstens %lld stemmen nodig. Probeer een andere sfeer of zender.";
+"radio.few.locked" = "Sommige stemmen hier horen bij een eenmalige ontgrendeling.";
+"radio.unlock" = "Bekijk ontgrendelingen";
+"radio.sleep" = "Slaaptimer";
+"radio.sleep.off" = "Uit";
+"radio.sleep.minutes" = "%lld min";
+
+/* Mixer */
+"radio.mix.title" = "Mijn nacht";
+"radio.mix.subtitle" = "Stel je eigen stemmenmix samen";
+"radio.mix.intro" = "Meng maximaal %lld stemmen die je al hebt ontmoet.";
+"radio.mix.add" = "Stem toevoegen";
+"radio.mix.count" = "In je mix: %1$lld van %2$lld";
+"radio.mix.card" = "Kaart en bronnen van %@";
+"radio.mix.remove" = "Haal %@ uit de mix";
+"radio.mix.volume" = "Volume van %@";
+"radio.mix.name" = "Geef deze mix een naam";
+"radio.mix.defaultName" = "Mijn nacht %lld";
+"radio.mix.save" = "Mix bewaren";
+"radio.mix.saved" = "Bewaarde mixen";
+"radio.mix.load.hint" = "Laadt deze mix en speelt hem af";
+"radio.mix.delete" = "Verwijder";
+"radio.mix.delete.named" = "Verwijder de mix %@";
+"radio.mix.deleteTitle" = "Deze mix verwijderen?";
+"radio.mix.empty.title" = "Nog niemand om uit te nodigen";
+"radio.mix.empty.body" = "Luister helemaal tot het eind naar een stem. Dan mag die meedoen in jouw nacht.";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "Spelen";
+"play.hub.intro" = "Welk spelletje gaan we doen?";
+"play.hints.balance" = "Pips tips: %lld";
+"play.hints.earn" = "Goede antwoorden tot de volgende tip: %lld";
+
+/* Guess who */
+"play.quiz.title" = "Raad eens wie";
+"play.quiz.subtitle" = "Luister en kies dan de naam.";
+"play.quiz.who" = "Wie zou dat zijn?";
+"play.quiz.right" = "Die stem ken je! Dit is: %@.";
+"play.quiz.wrong" = "Goed geprobeerd! Dit was: %@.";
+"play.quiz.score" = "Geraden: %1$lld van %2$lld";
+"play.quiz.playMystery" = "Speel het raadselgeluid af";
+"play.quiz.playAgain" = "%@ nog eens afspelen";
+"play.quiz.loadFailed" = "Dat geluid kon niet laden. Controleer je verbinding of probeer het zo nog eens.";
+"play.quiz.tryAnother" = "Probeer een ander geluid";
+"play.quiz.correct" = "Goed antwoord";
+"play.quiz.yourGuess" = "Jouw keuze";
+"play.quiz.hint" = "Pips tip (nog %lld)";
+"play.quiz.getHints" = "Meer tips halen";
+"play.quiz.hintExplained" = "Haalt twee foute antwoorden weg";
+"play.quiz.hintUsed" = "Twee foute antwoorden weggehaald.";
+"play.quiz.next" = "Volgend geluid";
+"play.quiz.empty.title" = "Maak eerst wat meer vriendjes";
+"play.quiz.empty.body" = "Zoveel beestjes moet je nog ontmoeten voor dit spel kan beginnen: %lld. Luister een geluid helemaal af om er een te ontmoeten.";
+
+/* Flip cards */
+"play.cards.title" = "Flitskaarten";
+"play.cards.subtitle" = "Luister, draai om en kijk of je het wist.";
+"play.cards.progress" = "Kaart %1$lld van %2$lld";
+"play.cards.mystery" = "Een geheimzinnige stem";
+"play.cards.play" = "Speel het geluid af";
+"play.cards.pause" = "Pauzeren";
+"play.cards.tapToFlip" = "Tik op de kaart om hem om te draaien";
+"play.cards.flip" = "Laat zien wie het is";
+"play.cards.knew" = "Wist ik";
+"play.cards.learning" = "Nog oefenen";
+"play.cards.photoCredit" = "Foto: %1$@ · %2$@";
+"play.cards.loadFailed" = "Dat geluid kon niet laden. Controleer je verbinding en tik op afspelen om het nog eens te proberen.";
+"play.cards.empty.title" = "Maak eerst een vriendje";
+"play.cards.empty.body" = "Op de flitskaarten staan beestjes die je al hebt ontmoet. Luister een geluid helemaal af om er een toe te voegen.";
+"play.cards.caughtUp.title" = "Je bent helemaal bij";
+"play.cards.caughtUp.body" = "Er zijn nu geen kaarten aan de beurt. Ze komen vanzelf terug, dus geen haast.";
+"play.cards.done.title" = "Ronde klaar";
+"play.cards.done.knew" = "Wist ik: %lld";
+"play.cards.done.learning" = "Nog oefenen: %lld";
+"play.cards.done.again" = "Nog een ronde";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "Raadselstem";
+"collect.locked" = "Vergrendeld";
+"collect.done" = "Gereed";
+"collect.close" = "Sluiten";
+"collect.ok" = "OK";
+"collect.licenceTerms" = "Licentievoorwaarden";
+"collect.licenceTerms.spoken" = "Voorwaarden van de licentie %@";
+"collect.source" = "Bron";
+"collect.source.recording" = "Bron van deze opname";
+"collect.originalTitle" = "Oorspronkelijke titel: %@";
+"collect.recording.by" = "Opname: %1$@ · %2$@";
+"collect.photo.by" = "Foto: %1$@ · %2$@";
+"collect.photo.source" = "Bron van de foto";
+"collect.photo.licenceTerms" = "Licentievoorwaarden van de foto";
+
+/* Critter card */
+"collect.card.waiting" = "%@: hier wil iemand je leren kennen.";
+"collect.card.level" = "Vriendschapsniveau: %@";
+"collect.card.metOn" = "Ontmoet op %@";
+"collect.card.listens" = "Keer beluisterd: %lld";
+"collect.card.where" = "Waar: %@";
+"collect.card.when" = "Wanneer: %@";
+"collect.card.play" = "%@ afspelen";
+"collect.card.playMystery" = "Speel de raadselstem af";
+"collect.card.pause" = "Pauzeren";
+"collect.card.playHint" = "Luister om deze stem te verzamelen";
+"collect.card.unlock" = "Ontgrendel";
+"collect.card.hint.lockedPack" = "Deze stem krijg je met de Wereldpas of met het pakket van het continent.";
+"collect.card.hint.lockedWorld" = "Deze stem krijg je met de Wereldpas.";
+"collect.card.hint.failed" = "Dat geluid wilde niet laden. Controleer je verbinding en tik op afspelen om het nog eens te proberen.";
+"collect.card.hint.enjoy" = "Geniet van het gezelschap.";
+"collect.card.hint.again" = "Tik om nog eens te luisteren.";
+"collect.card.hint.collect" = "Luister tot het eind om deze stem te verzamelen. Lange opnames tellen na %lld seconden.";
+"collect.card.hint.keepListening" = "Blijf luisteren. Lange opnames tellen na %lld seconden.";
+
+/* Sound Book and passport */
+"collect.book.title" = "Geluidenboek";
+"collect.book.settings" = "Instellingen";
+"collect.book.empty.title" = "Het boek wacht al";
+"collect.book.empty.message" = "Er zijn nog geen geluiden om te verzamelen.";
+"collect.book.first.title" = "Je eerste vriendje wacht daarbuiten";
+"collect.book.first.message" = "Luister naar een stem en die krijgt hier een stempel.";
+"collect.book.voicesCollected" = "stemmen verzameld";
+"collect.book.overall" = "%1$lld van %2$lld stemmen verzameld";
+"collect.book.progress" = "%1$@, %2$lld van %3$lld verzameld";
+"collect.book.expanded" = "Uitgeklapt";
+"collect.book.collapsed" = "Ingeklapt";
+"collect.book.tile" = "%1$@, %2$@";
+"collect.book.openHint" = "Opent de kaart";
+"collect.book.unlockHint" = "Laat zien hoe je dit ontgrendelt";
+"collect.passport.title" = "Paspoort";
+"collect.passport.countries" = "Bezochte landen";
+"collect.passport.noCountries" = "Nog geen landenstempels. Ontmoet een beestje om zijn land te bezoeken.";
+
+/* Paywall */
+"collect.paywall.title" = "Meer stemmen ontgrendelen";
+"collect.paywall.headline" = "Hoor meer van de wildernis";
+"collect.paywall.promise" = "Eenmalige aankoop. Geen abonnement. Geen reclame.";
+"collect.paywall.free" = "Gratis voor iedereen: %1$lld van %2$lld stemmen, plus de kaart, radio, quiz, flitskaarten, geluidsmixer en het Geluidenboek. Opnames met CC BY zijn altijd gratis.";
+"collect.paywall.worldPass" = "Wereldpas";
+"collect.paywall.worldPass.detail" = "Ontgrendelt alle vergrendelde stemmen, op elk continent en daarbuiten. Extra stemmen: %lld";
+"collect.paywall.pack" = "%@-pakket";
+"collect.paywall.pack.detail" = "Ontgrendelt de vergrendelde stemmen van dit continent. Extra stemmen: %lld";
+"collect.paywall.worldOnly" = "Stemmen van hier krijg je met de Wereldpas.";
+"collect.paywall.lanterns" = "Mistlantaarns ×%lld";
+"collect.paywall.lanterns.detail" = "Elke lantaarn verdrijft de mist boven één land. Ook te verdienen door te spelen: nieuwe beestjes per gratis lantaarn: %1$lld. Je hebt er: %2$lld.";
+"collect.paywall.hints" = "Pips tips ×%lld";
+"collect.paywall.hints.detail" = "Elke tip haalt in de quiz twee foute antwoorden weg. Ook te verdienen door te spelen: goede antwoorden per gratis tip: %1$lld. Je hebt er: %2$lld.";
+"collect.paywall.pricePlaceholder" = "Prijs niet beschikbaar";
+"collect.paywall.buy" = "%1$@ kopen voor %2$@";
+"collect.paywall.buyNoPrice" = "%@ kopen";
+"collect.paywall.owned" = "Van jou";
+"collect.paywall.included" = "Inbegrepen in je Wereldpas";
+"collect.paywall.restore" = "Aankopen herstellen";
+"collect.paywall.footnote" = "De Wereldpas en continentpakketten koop je één keer en kun je herstellen. Lantaarns en tips raken op tijdens het spelen. Niets is willekeurig.";
+
+/* Credits */
+"collect.credits.title" = "Bronnen";
+"collect.credits.intro" = "Elk geluid en elke foto in WildEar is publiek domein, CC0 of CC BY. Dank aan iedereen die ze heeft gedeeld. Foto’s zijn soms bijgesneden.";
+"collect.credits.mystery" = "Beestjes die je nog niet hebt ontmoet, blijven ook hier een raadsel.";
+"collect.credits.showTitle" = "Toon oorspronkelijke titel (kan de naam verklappen)";
+"collect.credits.search" = "Zoek op naam of maker";
+"collect.credits.noMatches" = "Niets gevonden.";
+"collect.credits.section" = "%1$@: %2$@";
+"collect.credits.licenceFor" = "Licentievoorwaarden voor %@";
+"collect.credits.sourceFor" = "Bron van de opname van %@";
+"collect.credits.photoSourceFor" = "Bron van de foto van %@";
+"collect.credits.photoLicenceFor" = "Licentievoorwaarden voor de foto van %@";
+"collect.credits.map" = "Kaart";
+"collect.credits.map.text" = "Landvormen van Natural Earth (publiek domein).";
+"collect.credits.fonts" = "Lettertypen";
+"collect.credits.fonts.text" = "Sniglet en Quicksand worden gebruikt onder de SIL Open Font License.";
+"collect.credits.fontLicence" = "Licentie van %@";
+"collect.credits.fontMissing" = "De licentietekst kon niet worden geopend. De SIL Open Font License staat ook op openfontlicense.org.";

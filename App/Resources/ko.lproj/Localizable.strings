@@ -1,0 +1,422 @@
+/*
+  WildEar, Korean. Source language: en.lproj (same keys).
+  Glossary: Sound Book = 소리 수첩, Fog Lantern = 안개 랜턴, World Pass = 월드 패스,
+  continent pack = 대륙 팩, critter = 친구, Dreamland = 꿈나라.
+  Avoid a particle straight after a name placeholder, so it reads right after any word.
+  Check all languages with: python3 tools/check_strings.py
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "들판";
+"habitat.mammals" = "숲";
+"habitat.animals" = "농장";
+"habitat.insects" = "정원";
+"habitat.arachnids" = "거미줄 쉼터";
+"habitat.frogs" = "연못";
+"habitat.ocean" = "바닷가";
+"habitat.fantasy" = "꿈나라";
+
+"category.birds" = "새";
+"category.mammals" = "포유류";
+"category.animals" = "동물";
+"category.insects" = "곤충";
+"category.arachnids" = "거미류";
+"category.frogs" = "개구리";
+"category.ocean" = "바다 생물";
+"category.fantasy" = "판타지";
+
+"tagline.birds" = "새벽의 합창, 밤의 울음소리";
+"tagline.mammals" = "울부짖고, 포효하고, 찍찍";
+"tagline.animals" = "농장 동물과 반려동물 친구들";
+"tagline.insects" = "윙윙, 찌르르, 붕붕";
+"tagline.arachnids" = "다리 여덟 개, 희귀한 소리";
+"tagline.frogs" = "개굴개굴, 뾱뾱";
+"tagline.ocean" = "고래, 물범, 첨벙첨벙";
+"tagline.fantasy" = "용과 상상 속 친구들";
+
+"continent.africa" = "아프리카";
+"continent.asia" = "아시아";
+"continent.europe" = "유럽";
+"continent.north-america" = "북아메리카";
+"continent.oceania" = "오세아니아";
+"continent.south-america" = "남아메리카";
+"continent.ocean" = "먼바다";
+"continent.dreamland" = "꿈나라";
+
+"level.unmet" = "아직 못 만남";
+"level.heard" = "들어 봄";
+"level.learned" = "익힘";
+"level.friend" = "친구";
+
+"mood.any" = "아무 때나";
+"mood.dawn" = "새벽";
+"mood.night" = "밤";
+
+"time.dawn" = "새벽";
+"time.day" = "낮";
+"time.night" = "밤";
+
+"flavor.0" = "나른한 오후 같은 소리예요.";
+"flavor.1" = "오늘은 스스로가 무척 대견한가 봐요.";
+"flavor.2" = "귀 기울여 들어 주길 바라고 있어요.";
+"flavor.3" = "중요한 할 말이 있대요.";
+"flavor.4" = "자기만의 속도로 흥얼거려요.";
+"flavor.5" = "처음엔 수줍다가, 이내 우렁차져요.";
+"flavor.6" = "잘 시간이 지났는데 아직 안 자나 봐요.";
+"flavor.7" = "근처 어딘가에서 인사를 건네요.";
+
+"store.unavailable" = "지금은 스토어를 이용할 수 없어요. 잠시 후 다시 시도해 주세요.";
+"store.pending" = "구매 승인을 기다리고 있어요. 승인되면 반영돼요.";
+"store.failed" = "스토어에 문제가 생겼어요. 다시 시도해 주세요.";
+"store.nothingToRestore" = "복원할 이전 구매 내역이 없어요.";
+"store.restored" = "구매 내역을 복원했어요.";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "탐험";
+"shell.tab.habitats" = "서식지";
+"shell.tab.radio" = "라디오";
+"shell.tab.play" = "놀이";
+"shell.tab.book" = "수첩";
+
+"shell.alert.title" = "스토어";
+"shell.alert.ok" = "확인";
+"shell.close" = "닫기";
+
+"shell.ring.label" = "진행률";
+"shell.ring.value" = "%lld퍼센트";
+
+"shell.mystery" = "수수께끼의 목소리";
+"shell.mystery.waiting" = "%@에서 누군가 기다리고 있어요.";
+"shell.card.hint" = "이 친구의 카드가 열려요";
+
+"shell.celebrate.title" = "새 친구예요!";
+"shell.celebrate.stamped" = "소리 수첩에 도장을 찍었어요.";
+"shell.celebrate.dismiss" = "좋아요";
+"shell.celebrate.announce" = "새 친구가 생겼어요: %@";
+"shell.pip.happy" = "기분 좋은 핍";
+"shell.pip.listening" = "귀를 쫑긋 세운 핍";
+"shell.pip.sleepy" = "졸린 핍";
+"shell.pip.excited" = "신이 난 핍";
+
+"shell.greeting.morning" = "좋은 아침이에요";
+"shell.greeting.afternoon" = "안녕하세요";
+"shell.greeting.evening" = "좋은 저녁이에요";
+"shell.home.subtitle" = "오늘은 누구의 목소리를 들어 볼까요?";
+"shell.visitor.title" = "오늘의 손님";
+"shell.visitor.a11y" = "오늘의 손님: %1$@. %2$@";
+"shell.habitat.a11y" = "%1$@, %2$@";
+"shell.progress.of" = "%1$lld / %2$lld";
+"shell.progress.collected" = "%2$lld마리 중 %1$lld마리 모음";
+
+"shell.pass.title" = "월드 패스";
+"shell.pass.subtitle" = "한 번만 구매하면 모든 대륙의 잠긴 목소리가 열려요.";
+"shell.pass.owned" = "월드 패스를 보유하고 있어요";
+
+"shell.habitat.subtitle" = "%1$@: %2$@";
+"shell.habitat.failed" = "소리를 불러오지 못했어요. 연결을 확인하고 재생을 다시 눌러 주세요.";
+"shell.habitat.empty.title" = "%@, 지금은 조용해요";
+"shell.habitat.empty.text" = "아직 아무도 이사 오지 않았어요. 누군가 올 때까지 핍은 낮잠을 자요.";
+"shell.row.a11y" = "%1$@, %2$@";
+"shell.locked.a11y" = "%@, 잠김";
+"shell.locked.hint" = "잠금 해제 방법이 표시돼요";
+"shell.play.a11y" = "%@ 재생";
+"shell.pause.a11y" = "%@ 일시정지";
+
+"shell.onboard.skip" = "건너뛰기";
+"shell.onboard.skip.a11y" = "소개 건너뛰기";
+"shell.onboard.next" = "다음";
+"shell.onboard.start" = "시작하기";
+"shell.onboard.meet.title" = "핍을 만나 보세요";
+"shell.onboard.meet.text" = "핍은 귀 기울여 듣는 걸 좋아해요. 누가 노래하고, 흥얼거리고, 첨벙거리는지 함께 찾아봐요.";
+"shell.onboard.listen.title" = "가만히 들어 보세요";
+"shell.onboard.listen.text" = "잠시 목소리를 듣고 있으면 그 친구가 소리 수첩에 들어와요.";
+"shell.onboard.fog.title" = "안개를 걷어 내요";
+"shell.onboard.fog.text" = "처음엔 세계 지도가 안개에 싸여 있어요. 친구를 만날 때마다 안개가 걷혀요.";
+"shell.onboard.home.title" = "우리 집은 어디일까요?";
+"shell.onboard.home.text" = "거주 국가는 처음부터 안개 없이 시작해요. 선택하지 않아도 되며, 정보는 이 기기에만 저장돼요.";
+"shell.onboard.home.choose" = "국가 선택";
+"shell.onboard.home.hint" = "국가 목록이 열려요";
+
+"shell.country.title" = "거주 국가";
+"shell.country.search" = "국가 검색";
+"shell.country.none" = "설정 안 함";
+
+"shell.settings.title" = "설정";
+"shell.settings.home" = "우리 집";
+"shell.settings.country" = "거주 국가";
+"shell.settings.home.footer" = "거주 국가는 지도에서 항상 안개 없이 맑아요.";
+"shell.settings.purchases" = "구매";
+"shell.settings.restore" = "구매 복원";
+"shell.settings.purchases.footer" = "모두 일회성 구매예요. 구독은 없어요.";
+"shell.settings.about" = "정보";
+"shell.settings.credits" = "크레딧 및 라이선스";
+"shell.settings.privacy" = "개인정보 보호";
+"shell.settings.privacy.text" = "모든 활동 기록은 이 기기에만 남아요. 사진과 소리는 iNaturalist에서 스트리밍돼요.";
+
+"shell.wallet.title" = "보관함";
+"shell.wallet.lanterns" = "안개 랜턴";
+"shell.wallet.lanterns.earn" = "랜턴 하나로 안개 낀 나라 한 곳이 맑아져요. 새 친구를 %lld마리 만날 때마다 하나씩 받아요.";
+"shell.wallet.hints" = "퀴즈 힌트";
+"shell.wallet.hints.earn" = "힌트 하나로 오답 두 개가 지워져요. %lld번 맞힐 때마다 하나씩 받아요.";
+"shell.wallet.footer" = "둘 다 즐기기만 해도 얻을 수 있어요.";
+"shell.wallet.more" = "랜턴과 힌트 더 받기";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "탐험";
+"map.jump" = "장소로 이동";
+"map.home" = "우리 집";
+"map.list" = "국가 목록";
+"map.list.title" = "장소";
+"map.list.elsewhere" = "그 밖의 곳";
+"map.search" = "국가 검색";
+"map.done" = "완료";
+"map.close" = "닫기";
+"map.zoomIn" = "확대";
+"map.zoomOut" = "축소";
+"map.surprise" = "깜짝 추천";
+"map.surprise.found" = "%@, 어때요?";
+"map.surprise.look" = "구경하기";
+"map.a11y.map" = "세계 지도";
+"map.a11y.hint" = "지도 없이 둘러보려면 국가 목록을 이용하세요.";
+"map.progress" = "만난 친구: %1$lld / %2$lld";
+"map.noCritters" = "아직 이곳의 목소리가 없어요.";
+"map.fog.home" = "우리 집이에요. 이곳 하늘은 언제나 맑아요.";
+"map.fog.clear" = "이 땅은 맑게 개었어요.";
+"map.fog.thin" = "안개가 옅어지고 있어요. 이곳의 목소리를 더 만나면 걷혀요.";
+"map.fog.thick" = "이 땅은 안개에 덮여 있어요. 이곳의 목소리를 만나거나 안개 랜턴을 켜 보세요.";
+"map.state.clear" = "맑음";
+"map.state.thin" = "옅은 안개";
+"map.state.fog" = "안개 속";
+"map.light" = "안개 랜턴 켜기";
+"map.lit" = "이제 %@의 안개가 걷혔어요.";
+"map.lanterns" = "안개 랜턴: %lld";
+"map.lanterns.earn" = "새 친구를 %lld마리 만날 때마다 랜턴도 하나 받아요.";
+"map.lanterns.buy" = "안개 랜턴 %1$lld개 구매 (%2$@)";
+"map.radio.here" = "여기서 라디오 듣기";
+"map.radio.continent" = "%@ 라디오 듣기";
+"map.radio.stop" = "라디오 끄기";
+"map.radio.pause" = "라디오 일시정지";
+"map.radio.resume" = "라디오 이어 듣기";
+"map.radio.few" = "라디오 채널을 만들기에는 아직 이곳의 목소리가 부족해요.";
+"map.mystery" = "수수께끼의 목소리";
+"map.play" = "%@ 재생";
+"map.pause" = "%@ 일시정지";
+"map.open.hint" = "이 친구의 카드가 열려요";
+"map.locked.hint" = "이 친구의 잠금 해제 방법이 표시돼요";
+"map.sea.title" = "바다 한가운데";
+"map.dreamland.title" = "꿈나라";
+"map.dreamland.mystery" = "신비한 구름";
+"map.dreamland.hint" = "안개 속에 무언가 잠들어 있어요. 친구 %1$lld마리를 만나면 찾을 수 있어요. 지금까지 만난 친구: %2$lld";
+"map.dreamland.found" = "상상 속 생물들이 사는 숨겨진 섬이에요.";
+"map.ok" = "확인";
+"map.fog.quiet" = "이 땅은 안개에 덮여 있어요. 같은 대륙의 목소리를 더 만나거나 안개 랜턴을 켜 보세요.";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "라디오";
+"radio.station.everywhere" = "전 세계";
+"radio.station.choose" = "채널 선택";
+"radio.section.continents" = "대륙";
+"radio.section.habitats" = "서식지";
+"radio.section.countries" = "국가";
+"radio.close" = "닫기";
+"radio.done" = "완료";
+"radio.cancel" = "취소";
+"radio.dial" = "주파수 다이얼";
+"radio.dial.hint" = "채널 목록이 열려요";
+"radio.mood" = "분위기";
+"radio.play" = "재생";
+"radio.pause" = "일시정지";
+"radio.previous" = "이전 목소리";
+"radio.next" = "다음 목소리";
+"radio.onAir" = "방송 중: %@";
+"radio.mystery" = "수수께끼의 목소리";
+"radio.collectHint" = "계속 들으면 이 목소리가 소리 수첩에 추가돼요.";
+"radio.recordedIn" = "녹음 장소: %@";
+"radio.timeOfDay" = "시간대: %@";
+"radio.recordingBy" = "녹음: %1$@ · %2$@";
+"radio.photoBy" = "사진: %1$@ · %2$@";
+"radio.openCard" = "카드와 크레딧 열기";
+"radio.loadFailed" = "소리를 불러오지 못했어요. 연결을 확인하고 재생을 다시 눌러 주세요.";
+"radio.few.title" = "이 채널은 아주 조용해요";
+"radio.few.body" = "채널에는 목소리가 %lld개 이상 필요해요. 다른 분위기나 채널을 골라 보세요.";
+"radio.few.locked" = "이곳의 일부 목소리는 일회성 구매로 열 수 있어요.";
+"radio.unlock" = "잠금 해제 상품 보기";
+"radio.sleep" = "취침 타이머";
+"radio.sleep.off" = "끔";
+"radio.sleep.minutes" = "%lld분";
+
+/* Mixer */
+"radio.mix.title" = "나의 밤";
+"radio.mix.subtitle" = "목소리를 겹쳐 나만의 믹스를 만들어요";
+"radio.mix.intro" = "만난 목소리를 최대 %lld개까지 섞을 수 있어요.";
+"radio.mix.add" = "목소리 추가";
+"radio.mix.count" = "믹스에 담은 목소리: %1$lld / %2$lld";
+"radio.mix.card" = "%@의 카드와 크레딧";
+"radio.mix.remove" = "믹스에서 %@ 빼기";
+"radio.mix.volume" = "%@ 음량";
+"radio.mix.name" = "믹스 이름";
+"radio.mix.defaultName" = "나의 밤 %lld";
+"radio.mix.save" = "믹스 저장";
+"radio.mix.saved" = "저장한 믹스";
+"radio.mix.load.hint" = "이 믹스가 재생돼요";
+"radio.mix.delete" = "삭제";
+"radio.mix.delete.named" = "'%@' 믹스 삭제";
+"radio.mix.deleteTitle" = "이 믹스를 삭제할까요?";
+"radio.mix.empty.title" = "아직 초대할 친구가 없어요";
+"radio.mix.empty.body" = "목소리를 끝까지 들어 보세요. 그러면 그 친구도 나의 밤에 함께할 수 있어요.";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "놀이";
+"play.hub.intro" = "어떤 게임을 할까요?";
+"play.hints.balance" = "핍의 힌트: %lld";
+"play.hints.earn" = "힌트를 하나 더 받는 데 필요한 정답 수: %lld";
+
+/* Guess who */
+"play.quiz.title" = "누구일까?";
+"play.quiz.subtitle" = "듣고 이름을 골라 보세요.";
+"play.quiz.who" = "누구의 소리일까요?";
+"play.quiz.right" = "아는 목소리네요! 정답: %@";
+"play.quiz.wrong" = "아쉬워요! 이번 정답: %@";
+"play.quiz.score" = "정답: %2$lld문제 중 %1$lld개";
+"play.quiz.playMystery" = "수수께끼 소리 재생";
+"play.quiz.playAgain" = "%@ 다시 듣기";
+"play.quiz.loadFailed" = "소리를 불러오지 못했어요. 연결을 확인하거나 잠시 후 다시 시도해 주세요.";
+"play.quiz.tryAnother" = "다른 소리 듣기";
+"play.quiz.correct" = "정답";
+"play.quiz.yourGuess" = "내 선택";
+"play.quiz.hint" = "핍의 힌트 (%lld개 남음)";
+"play.quiz.getHints" = "힌트 더 받기";
+"play.quiz.hintExplained" = "오답 두 개가 지워져요";
+"play.quiz.hintUsed" = "오답 두 개를 지웠어요.";
+"play.quiz.next" = "다음 소리";
+"play.quiz.empty.title" = "친구를 조금 더 만나요";
+"play.quiz.empty.body" = "이 게임을 시작하려면 %lld마리를 더 만나야 해요. 소리를 끝까지 들으면 만날 수 있어요.";
+
+/* Flip cards */
+"play.cards.title" = "카드 뒤집기";
+"play.cards.subtitle" = "듣고, 뒤집고, 맞혔는지 확인해요.";
+"play.cards.progress" = "카드 %1$lld / %2$lld";
+"play.cards.mystery" = "수수께끼의 목소리";
+"play.cards.play" = "소리 재생";
+"play.cards.pause" = "일시정지";
+"play.cards.tapToFlip" = "카드를 눌러 뒤집어요";
+"play.cards.flip" = "누구인지 보기";
+"play.cards.knew" = "알았어요";
+"play.cards.learning" = "아직 익히는 중";
+"play.cards.photoCredit" = "사진: %1$@ · %2$@";
+"play.cards.loadFailed" = "소리를 불러오지 못했어요. 연결을 확인하고 재생을 다시 눌러 주세요.";
+"play.cards.empty.title" = "먼저 친구를 만나요";
+"play.cards.empty.body" = "카드 뒤집기에는 이미 만난 친구가 나와요. 소리를 끝까지 듣고 친구를 늘려 보세요.";
+"play.cards.caughtUp.title" = "모두 복습했어요";
+"play.cards.caughtUp.body" = "지금 볼 카드는 없어요. 때가 되면 알아서 돌아오니 서두르지 않아도 돼요.";
+"play.cards.done.title" = "한 판 끝!";
+"play.cards.done.knew" = "알았어요: %lld";
+"play.cards.done.learning" = "아직 익히는 중: %lld";
+"play.cards.done.again" = "한 판 더";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "수수께끼의 목소리";
+"collect.locked" = "잠김";
+"collect.done" = "완료";
+"collect.close" = "닫기";
+"collect.ok" = "확인";
+"collect.licenceTerms" = "라이선스 조건";
+"collect.licenceTerms.spoken" = "%@ 라이선스 조건";
+"collect.source" = "출처";
+"collect.source.recording" = "이 녹음의 출처";
+"collect.originalTitle" = "원제: %@";
+"collect.recording.by" = "녹음: %1$@ · %2$@";
+"collect.photo.by" = "사진: %1$@ · %2$@";
+"collect.photo.source" = "사진 출처";
+"collect.photo.licenceTerms" = "사진 라이선스 조건";
+
+/* Critter card */
+"collect.card.waiting" = "%@에서 누군가 기다리고 있어요.";
+"collect.card.level" = "친밀도: %@";
+"collect.card.metOn" = "만난 날: %@";
+"collect.card.listens" = "들은 횟수: %lld";
+"collect.card.where" = "장소: %@";
+"collect.card.when" = "시간대: %@";
+"collect.card.play" = "%@ 재생";
+"collect.card.playMystery" = "수수께끼의 목소리 재생";
+"collect.card.pause" = "일시정지";
+"collect.card.playHint" = "들으면 이 목소리를 모을 수 있어요";
+"collect.card.unlock" = "잠금 해제";
+"collect.card.hint.lockedPack" = "이 목소리는 월드 패스나 해당 대륙 팩으로 들을 수 있어요.";
+"collect.card.hint.lockedWorld" = "이 목소리는 월드 패스로 들을 수 있어요.";
+"collect.card.hint.failed" = "소리를 불러오지 못했어요. 연결을 확인하고 재생을 다시 눌러 주세요.";
+"collect.card.hint.enjoy" = "함께하는 시간을 즐겨 보세요.";
+"collect.card.hint.again" = "누르면 다시 들을 수 있어요.";
+"collect.card.hint.collect" = "끝까지 들으면 이 목소리를 모을 수 있어요. 긴 녹음은 %lld초만 들으면 돼요.";
+"collect.card.hint.keepListening" = "계속 들어 주세요. 긴 녹음은 %lld초만 들으면 돼요.";
+
+/* Sound Book and passport */
+"collect.book.title" = "소리 수첩";
+"collect.book.settings" = "설정";
+"collect.book.empty.title" = "수첩이 기다리고 있어요";
+"collect.book.empty.message" = "아직 모을 수 있는 소리가 없어요.";
+"collect.book.first.title" = "첫 친구가 기다리고 있어요";
+"collect.book.first.message" = "목소리를 들으면 여기에 도장이 찍혀요.";
+"collect.book.voicesCollected" = "모은 목소리";
+"collect.book.overall" = "목소리 %2$lld개 중 %1$lld개 모음";
+"collect.book.progress" = "%1$@, %3$lld개 중 %2$lld개 모음";
+"collect.book.expanded" = "펼쳐짐";
+"collect.book.collapsed" = "접힘";
+"collect.book.tile" = "%1$@, %2$@";
+"collect.book.openHint" = "카드가 열려요";
+"collect.book.unlockHint" = "잠금 해제 방법이 표시돼요";
+"collect.passport.title" = "여권";
+"collect.passport.countries" = "방문한 나라";
+"collect.passport.noCountries" = "아직 나라 도장이 없어요. 친구를 만나면 그 나라를 방문하게 돼요.";
+
+/* Paywall */
+"collect.paywall.title" = "더 많은 목소리 열기";
+"collect.paywall.headline" = "야생의 소리를 더 들어 보세요";
+"collect.paywall.promise" = "일회성 결제. 구독 없음. 광고 없음.";
+"collect.paywall.free" = "누구나 무료: 목소리 %2$lld개 중 %1$lld개와 지도, 라디오, 퀴즈, 카드 뒤집기, 사운드 믹서, 소리 수첩. CC BY 녹음은 언제나 무료예요.";
+"collect.paywall.worldPass" = "월드 패스";
+"collect.paywall.worldPass.detail" = "모든 대륙과 그 너머의 패스 전용 목소리가 전부 열려요. 추가되는 목소리: %lld";
+"collect.paywall.pack" = "%@ 팩";
+"collect.paywall.pack.detail" = "이 대륙의 패스 전용 목소리가 열려요. 추가되는 목소리: %lld";
+"collect.paywall.worldOnly" = "이곳의 목소리는 월드 패스로 들을 수 있어요.";
+"collect.paywall.lanterns" = "안개 랜턴 ×%lld";
+"collect.paywall.lanterns.detail" = "랜턴 하나로 나라 한 곳의 안개가 걷혀요. 놀면서도 얻을 수 있어요. 새 친구 %1$lld마리마다 무료 랜턴 1개. 보유: %2$lld개";
+"collect.paywall.hints" = "핍의 힌트 ×%lld";
+"collect.paywall.hints.detail" = "힌트 하나로 퀴즈의 오답 두 개가 지워져요. 놀면서도 얻을 수 있어요. %1$lld번 맞힐 때마다 무료 힌트 1개. 보유: %2$lld개";
+"collect.paywall.pricePlaceholder" = "가격 정보 없음";
+"collect.paywall.buy" = "%1$@ 구매 (%2$@)";
+"collect.paywall.buyNoPrice" = "%@ 구매";
+"collect.paywall.owned" = "보유 중";
+"collect.paywall.included" = "월드 패스에 포함돼 있어요";
+"collect.paywall.restore" = "구매 복원";
+"collect.paywall.footnote" = "월드 패스와 대륙 팩은 한 번만 구매하면 되고, 복원할 수 있어요. 랜턴과 힌트는 사용하면 없어져요. 무작위 요소는 없어요.";
+
+/* Credits */
+"collect.credits.title" = "크레딧";
+"collect.credits.intro" = "WildEar의 모든 소리와 사진은 퍼블릭 도메인, CC0 또는 CC BY예요. 나눠 주신 분들께 감사드려요. 사진은 화면에 맞게 잘릴 수 있어요.";
+"collect.credits.mystery" = "아직 만나지 못한 친구는 여기서도 비밀이에요.";
+"collect.credits.showTitle" = "원제 보기 (이름이 드러날 수 있어요)";
+"collect.credits.search" = "이름과 작가 검색";
+"collect.credits.noMatches" = "검색 결과가 없어요.";
+"collect.credits.section" = "%1$@: %2$@";
+"collect.credits.licenceFor" = "%@의 라이선스 조건";
+"collect.credits.sourceFor" = "%@ 녹음의 출처";
+"collect.credits.photoSourceFor" = "%@ 사진의 출처";
+"collect.credits.photoLicenceFor" = "%@ 사진의 라이선스 조건";
+"collect.credits.map" = "지도";
+"collect.credits.map.text" = "국가 모양 데이터: Natural Earth(퍼블릭 도메인).";
+"collect.credits.fonts" = "글꼴";
+"collect.credits.fonts.text" = "Sniglet과 Quicksand 글꼴은 SIL Open Font License에 따라 사용해요.";
+"collect.credits.fontLicence" = "%@ 라이선스";
+"collect.credits.fontMissing" = "라이선스 본문을 열 수 없었어요. SIL Open Font License는 openfontlicense.org에서도 볼 수 있어요.";

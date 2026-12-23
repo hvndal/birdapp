@@ -1,0 +1,419 @@
+/*
+  WildEar, Simplified Chinese. Keys match en.lproj; check with: python3 tools/check_strings.py
+  Glossary: Sound Book = 声音手账, Fog Lantern = 拨雾灯, World Pass = 世界通行证.
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "草地";
+"habitat.mammals" = "森林";
+"habitat.animals" = "农场小院";
+"habitat.insects" = "花园";
+"habitat.arachnids" = "蛛网角落";
+"habitat.frogs" = "池塘";
+"habitat.ocean" = "海边";
+"habitat.fantasy" = "梦乡";
+
+"category.birds" = "鸟类";
+"category.mammals" = "哺乳动物";
+"category.animals" = "动物";
+"category.insects" = "昆虫";
+"category.arachnids" = "蛛形动物";
+"category.frogs" = "蛙类";
+"category.ocean" = "海洋";
+"category.fantasy" = "幻想";
+
+"tagline.birds" = "清晨合唱与夜半啼鸣";
+"tagline.mammals" = "长嚎、怒吼和吱吱叫";
+"tagline.animals" = "农场、宠物和老朋友";
+"tagline.insects" = "嗡嗡、唧唧、鸣个不停";
+"tagline.arachnids" = "八条腿，稀罕的声音";
+"tagline.frogs" = "呱呱声和小雨蛙";
+"tagline.ocean" = "鲸鱼、海豹和浪花声";
+"tagline.fantasy" = "飞龙和想象出来的小家伙";
+
+"continent.africa" = "非洲";
+"continent.asia" = "亚洲";
+"continent.europe" = "欧洲";
+"continent.north-america" = "北美洲";
+"continent.oceania" = "大洋洲";
+"continent.south-america" = "南美洲";
+"continent.ocean" = "远海";
+"continent.dreamland" = "梦乡";
+
+"level.unmet" = "还不认识";
+"level.heard" = "听过";
+"level.learned" = "认得出";
+"level.friend" = "好朋友";
+
+"mood.any" = "不限时段";
+"mood.dawn" = "清晨";
+"mood.night" = "夜晚";
+
+"time.dawn" = "清晨";
+"time.day" = "白天";
+"time.night" = "夜晚";
+
+"flavor.0" = "听起来像个懒洋洋的午后。";
+"flavor.1" = "今天可得意了。";
+"flavor.2" = "想让你凑近仔细听听。";
+"flavor.3" = "有件要紧事想告诉你。";
+"flavor.4" = "不紧不慢地哼着自己的小调。";
+"flavor.5" = "起初有点害羞，后来嗓门可大了。";
+"flavor.6" = "大概早过了睡觉时间还没睡。";
+"flavor.7" = "正在附近某个地方跟你打招呼。";
+
+"store.unavailable" = "商店暂时无法使用，请稍后再试。";
+"store.pending" = "你的购买正在等待批准，批准后就会生效。";
+"store.failed" = "商店出了点问题，请再试一次。";
+"store.nothingToRestore" = "没有找到可以恢复的购买记录。";
+"store.restored" = "已恢复你的购买项目。";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "探索";
+"shell.tab.habitats" = "栖息地";
+"shell.tab.radio" = "电台";
+"shell.tab.play" = "游戏";
+"shell.tab.book" = "手账";
+
+"shell.alert.title" = "商店";
+"shell.alert.ok" = "好";
+"shell.close" = "关闭";
+
+"shell.ring.label" = "进度";
+"shell.ring.value" = "百分之%lld";
+
+"shell.mystery" = "神秘的声音";
+"shell.mystery.waiting" = "%@有位朋友正等着认识你。";
+"shell.card.hint" = "打开这位小伙伴的卡片";
+
+"shell.celebrate.title" = "新朋友！";
+"shell.celebrate.stamped" = "已盖章收进你的声音手账。";
+"shell.celebrate.dismiss" = "真好";
+"shell.celebrate.announce" = "收集到新朋友：%@";
+"shell.pip.happy" = "Pip，看起来很开心";
+"shell.pip.listening" = "Pip，正在认真倾听";
+"shell.pip.sleepy" = "Pip，有点犯困了";
+"shell.pip.excited" = "Pip，兴奋极了";
+
+"shell.greeting.morning" = "早上好";
+"shell.greeting.afternoon" = "下午好";
+"shell.greeting.evening" = "晚上好";
+"shell.home.subtitle" = "今天想听听谁的声音？";
+"shell.visitor.title" = "今日访客";
+"shell.visitor.a11y" = "今日访客：%1$@。%2$@";
+"shell.habitat.a11y" = "%1$@，%2$@";
+"shell.progress.of" = "%1$lld / %2$lld";
+"shell.progress.collected" = "共 %2$lld 个，已收集 %1$lld 个";
+
+"shell.pass.title" = "世界通行证";
+"shell.pass.subtitle" = "一次购买，解锁各大洲所有上锁的声音。";
+"shell.pass.owned" = "你已拥有世界通行证";
+
+"shell.habitat.subtitle" = "%1$@：%2$@";
+"shell.habitat.failed" = "声音没能加载出来。请检查网络连接，然后点按播放重试。";
+"shell.habitat.empty.title" = "%@静悄悄的";
+"shell.habitat.empty.text" = "还没有小伙伴搬进来。Pip 先打个盹，等有谁来了再醒。";
+"shell.row.a11y" = "%1$@，%2$@";
+"shell.locked.a11y" = "%@，未解锁";
+"shell.locked.hint" = "查看解锁方法";
+"shell.play.a11y" = "播放%@";
+"shell.pause.a11y" = "暂停%@";
+
+"shell.onboard.skip" = "跳过";
+"shell.onboard.skip.a11y" = "跳过介绍";
+"shell.onboard.next" = "下一步";
+"shell.onboard.start" = "开始";
+"shell.onboard.meet.title" = "来认识一下 Pip";
+"shell.onboard.meet.text" = "Pip 最爱听声音啦。一起去发现，是谁在外面唱歌、哼鸣、扑通戏水吧。";
+"shell.onboard.listen.title" = "停下来，听一听";
+"shell.onboard.listen.text" = "把一个声音听上一会儿，那位小伙伴就会住进你的声音手账。";
+"shell.onboard.fog.title" = "拨开迷雾";
+"shell.onboard.fog.text" = "世界地图起初雾蒙蒙的。每认识一位小伙伴，迷雾就会散开一些。";
+"shell.onboard.home.title" = "你的家在哪里？";
+"shell.onboard.home.text" = "家乡所在的国家/地区从一开始就没有雾。这一步可以跳过，选择只保存在你的设备上。";
+"shell.onboard.home.choose" = "选择国家/地区";
+"shell.onboard.home.hint" = "打开国家/地区列表";
+
+"shell.country.title" = "家乡所在地";
+"shell.country.search" = "搜索国家/地区";
+"shell.country.none" = "未设置";
+
+"shell.settings.title" = "设置";
+"shell.settings.home" = "家乡";
+"shell.settings.country" = "家乡所在地";
+"shell.settings.home.footer" = "地图上，你的家乡永远晴朗无雾。";
+"shell.settings.purchases" = "购买项目";
+"shell.settings.restore" = "恢复购买";
+"shell.settings.purchases.footer" = "仅提供一次性购买，没有订阅。";
+"shell.settings.about" = "关于";
+"shell.settings.credits" = "致谢与许可";
+"shell.settings.privacy" = "隐私";
+"shell.settings.privacy.text" = "你在这里做的一切都只保存在这台设备上。照片和声音从 iNaturalist 在线加载。";
+
+"shell.wallet.title" = "小背包";
+"shell.wallet.lanterns" = "拨雾灯";
+"shell.wallet.lanterns.earn" = "每盏灯能驱散一个国家/地区的雾。每认识 %lld 位新伙伴，就能得到一盏。";
+"shell.wallet.hints" = "答题提示";
+"shell.wallet.hints.earn" = "每个提示能去掉两个错误答案。每答对 %lld 题，就能得到一个。";
+"shell.wallet.footer" = "两样道具只要玩游戏就能获得。";
+"shell.wallet.more" = "获取更多拨雾灯和提示";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "探索";
+"map.jump" = "跳转到某地";
+"map.home" = "家乡";
+"map.list" = "国家/地区列表";
+"map.list.title" = "地点";
+"map.list.elsewhere" = "其他地方";
+"map.search" = "搜索国家/地区";
+"map.done" = "完成";
+"map.close" = "关闭";
+"map.zoomIn" = "放大";
+"map.zoomOut" = "缩小";
+"map.surprise" = "给我惊喜";
+"map.surprise.found" = "%@怎么样？";
+"map.surprise.look" = "去看看";
+"map.a11y.map" = "世界地图";
+"map.a11y.hint" = "不看地图也可以用国家/地区列表来探索。";
+"map.progress" = "已认识：%1$lld / %2$lld";
+"map.noCritters" = "这里还没有声音。";
+"map.fog.home" = "这里是家乡，天空永远晴朗。";
+"map.fog.clear" = "这片土地晴朗无雾。";
+"map.fog.thin" = "雾气正在变淡。再认识几个来自这里的声音，就能拨开迷雾。";
+"map.fog.thick" = "这片土地笼罩在雾中。认识一个来自这里的声音，或点亮一盏拨雾灯。";
+"map.state.clear" = "晴朗";
+"map.state.thin" = "雾渐散";
+"map.state.fog" = "雾中";
+"map.light" = "点亮拨雾灯";
+"map.lit" = "%@的雾散啦。";
+"map.lanterns" = "拨雾灯：%lld";
+"map.lanterns.earn" = "每认识 %lld 位新伙伴，还能再得一盏灯。";
+"map.lanterns.buy" = "购买 %1$lld 盏拨雾灯（%2$@）";
+"map.radio.here" = "开启这里的电台";
+"map.radio.continent" = "开启%@电台";
+"map.radio.stop" = "停止电台";
+"map.radio.pause" = "暂停电台";
+"map.radio.resume" = "继续播放电台";
+"map.radio.few" = "这里的声音还不够开一个电台。";
+"map.mystery" = "神秘的声音";
+"map.play" = "播放%@";
+"map.pause" = "暂停%@";
+"map.open.hint" = "打开这位小伙伴的卡片";
+"map.locked.hint" = "查看如何解锁这位小伙伴";
+"map.sea.title" = "茫茫大海";
+"map.dreamland.title" = "梦乡";
+"map.dreamland.mystery" = "一团神秘的云";
+"map.dreamland.hint" = "迷雾深处，有什么正在沉睡。认识 %1$lld 位小伙伴就能找到它。目前已认识：%2$lld";
+"map.dreamland.found" = "一座藏着幻想生物的秘密小岛。";
+"map.ok" = "好";
+"map.fog.quiet" = "这片土地笼罩在雾中。再认识几个来自这个大洲的声音，或点亮一盏拨雾灯。";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "电台";
+"radio.station.everywhere" = "全世界";
+"radio.station.choose" = "选择电台";
+"radio.section.continents" = "大洲";
+"radio.section.habitats" = "栖息地";
+"radio.section.countries" = "国家/地区";
+"radio.close" = "关闭";
+"radio.done" = "完成";
+"radio.cancel" = "取消";
+"radio.dial" = "调频旋钮";
+"radio.dial.hint" = "打开电台列表";
+"radio.mood" = "时段";
+"radio.play" = "播放";
+"radio.pause" = "暂停";
+"radio.previous" = "上一个声音";
+"radio.next" = "下一个声音";
+"radio.onAir" = "正在播出：%@";
+"radio.mystery" = "神秘的声音";
+"radio.collectHint" = "继续听下去，就能把这个声音收进声音手账。";
+"radio.recordedIn" = "录制地点：%@";
+"radio.timeOfDay" = "录制时段：%@";
+"radio.recordingBy" = "录音：%1$@ · %2$@";
+"radio.photoBy" = "照片：%1$@ · %2$@";
+"radio.openCard" = "查看卡片与署名信息";
+"radio.loadFailed" = "声音没能加载出来。请检查网络连接，然后点按播放重试。";
+"radio.few.title" = "这个电台好安静";
+"radio.few.body" = "一个电台至少需要 %lld 个声音。换个时段或电台试试吧。";
+"radio.few.locked" = "这里有些声音需要一次性购买才能解锁。";
+"radio.unlock" = "查看解锁内容";
+"radio.sleep" = "睡眠定时";
+"radio.sleep.off" = "关闭";
+"radio.sleep.minutes" = "%lld 分钟";
+
+/* Mixer */
+"radio.mix.title" = "我的夜晚";
+"radio.mix.subtitle" = "叠出专属于你的声音组合";
+"radio.mix.intro" = "最多可混合 %lld 个你认识的声音。";
+"radio.mix.add" = "添加声音";
+"radio.mix.count" = "组合中的声音：%1$lld / %2$lld";
+"radio.mix.card" = "%@的卡片与署名信息";
+"radio.mix.remove" = "从组合中移除%@";
+"radio.mix.volume" = "%@的音量";
+"radio.mix.name" = "给这个组合起个名字";
+"radio.mix.defaultName" = "我的夜晚 %lld";
+"radio.mix.save" = "保存组合";
+"radio.mix.saved" = "已保存的组合";
+"radio.mix.load.hint" = "载入并播放这个组合";
+"radio.mix.delete" = "删除";
+"radio.mix.delete.named" = "删除组合“%@”";
+"radio.mix.deleteTitle" = "删除这个组合？";
+"radio.mix.empty.title" = "还没有可以邀请的朋友";
+"radio.mix.empty.body" = "先把一个声音从头听到尾，它就能加入你的夜晚啦。";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "游戏";
+"play.hub.intro" = "今天玩哪个游戏？";
+"play.hints.balance" = "Pip 的提示：%lld";
+"play.hints.earn" = "每答对 %lld 题，可以再得一个提示。";
+
+/* Guess who */
+"play.quiz.title" = "猜猜是谁";
+"play.quiz.subtitle" = "先听声音，再选名字。";
+"play.quiz.who" = "会是谁呢？";
+"play.quiz.right" = "你认得这个声音！是%@。";
+"play.quiz.wrong" = "差一点！刚才那个是%@。";
+"play.quiz.score" = "猜对：%1$lld / %2$lld";
+"play.quiz.playMystery" = "播放神秘声音";
+"play.quiz.playAgain" = "再听一次%@";
+"play.quiz.loadFailed" = "声音没能加载出来。请检查网络连接，或稍后再试。";
+"play.quiz.tryAnother" = "换一个声音";
+"play.quiz.correct" = "正确答案";
+"play.quiz.yourGuess" = "你的答案";
+"play.quiz.hint" = "Pip 的提示（剩 %lld 个）";
+"play.quiz.getHints" = "获取更多提示";
+"play.quiz.hintExplained" = "去掉两个错误答案";
+"play.quiz.hintUsed" = "已去掉两个错误答案。";
+"play.quiz.next" = "下一个声音";
+"play.quiz.empty.title" = "再认识几位朋友吧";
+"play.quiz.empty.body" = "还需认识 %lld 位小伙伴，才能开始这个游戏。把一个声音完整听完，就能认识一位。";
+
+/* Flip cards */
+"play.cards.title" = "翻翻卡";
+"play.cards.subtitle" = "听一听，翻一翻，看看你认不认得。";
+"play.cards.progress" = "第 %1$lld 张，共 %2$lld 张";
+"play.cards.mystery" = "神秘的声音";
+"play.cards.play" = "播放声音";
+"play.cards.pause" = "暂停";
+"play.cards.tapToFlip" = "点按卡片翻面";
+"play.cards.flip" = "揭晓是谁";
+"play.cards.knew" = "认出来了";
+"play.cards.learning" = "还在熟悉";
+"play.cards.photoCredit" = "照片：%1$@ · %2$@";
+"play.cards.loadFailed" = "声音没能加载出来。请检查网络连接，然后点按播放重试。";
+"play.cards.empty.title" = "先认识一位朋友吧";
+"play.cards.empty.body" = "翻翻卡里都是你认识过的小伙伴。把一个声音从头听到尾，就能添加一位。";
+"play.cards.caughtUp.title" = "都复习完啦";
+"play.cards.caughtUp.body" = "现在没有需要复习的卡片。到时候它们会自己回来，不用着急。";
+"play.cards.done.title" = "这一轮结束啦";
+"play.cards.done.knew" = "认出来了：%lld";
+"play.cards.done.learning" = "还在熟悉：%lld";
+"play.cards.done.again" = "再来一轮";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "神秘声音";
+"collect.locked" = "未解锁";
+"collect.done" = "完成";
+"collect.close" = "关闭";
+"collect.ok" = "好";
+"collect.licenceTerms" = "许可条款";
+"collect.licenceTerms.spoken" = "%@ 许可条款";
+"collect.source" = "来源";
+"collect.source.recording" = "这段录音的来源";
+"collect.originalTitle" = "原始标题：%@";
+"collect.recording.by" = "录音：%1$@ · %2$@";
+"collect.photo.by" = "照片：%1$@ · %2$@";
+"collect.photo.source" = "照片来源";
+"collect.photo.licenceTerms" = "照片许可条款";
+
+/* Critter card */
+"collect.card.waiting" = "%@有位朋友正等着认识你。";
+"collect.card.level" = "友谊等级：%@";
+"collect.card.metOn" = "相识于 %@";
+"collect.card.listens" = "聆听次数：%lld";
+"collect.card.where" = "地点：%@";
+"collect.card.when" = "时段：%@";
+"collect.card.play" = "播放%@";
+"collect.card.playMystery" = "播放神秘声音";
+"collect.card.pause" = "暂停";
+"collect.card.playHint" = "听一听，收集这个声音";
+"collect.card.unlock" = "解锁";
+"collect.card.hint.lockedPack" = "世界通行证和所在大洲的声音包都收录了这个声音。";
+"collect.card.hint.lockedWorld" = "世界通行证收录了这个声音。";
+"collect.card.hint.failed" = "声音没能加载出来。请检查网络连接，然后点按播放重试。";
+"collect.card.hint.enjoy" = "好好享受这段陪伴吧。";
+"collect.card.hint.again" = "点按可以再听一次。";
+"collect.card.hint.collect" = "听到最后就能收集这个声音。较长的录音听满 %lld 秒即可。";
+"collect.card.hint.keepListening" = "继续听哦。较长的录音听满 %lld 秒即可。";
+
+/* Sound Book and passport */
+"collect.book.title" = "声音手账";
+"collect.book.settings" = "设置";
+"collect.book.empty.title" = "手账正等着你";
+"collect.book.empty.message" = "目前还没有可以收集的声音。";
+"collect.book.first.title" = "第一位朋友正在等你发现";
+"collect.book.first.message" = "听一听某个声音，它就会盖章收进这里。";
+"collect.book.voicesCollected" = "已收集的声音";
+"collect.book.overall" = "共 %2$lld 个声音，已收集 %1$lld 个";
+"collect.book.progress" = "%1$@，共 %3$lld 个，已收集 %2$lld 个";
+"collect.book.expanded" = "已展开";
+"collect.book.collapsed" = "已收起";
+"collect.book.tile" = "%1$@，%2$@";
+"collect.book.openHint" = "打开卡片";
+"collect.book.unlockHint" = "查看解锁方法";
+"collect.passport.title" = "护照";
+"collect.passport.countries" = "到访过的国家/地区";
+"collect.passport.noCountries" = "还没有任何国家/地区印章。认识一位小伙伴，就能去它的家乡看看。";
+
+/* Paywall */
+"collect.paywall.title" = "解锁更多声音";
+"collect.paywall.headline" = "听见更多野外之声";
+"collect.paywall.promise" = "一次性购买。无订阅，无广告。";
+"collect.paywall.free" = "人人免费：全部 %2$lld 个声音中的 %1$lld 个，还有地图、电台、猜猜是谁、翻翻卡、混音器和声音手账。CC BY 录音永远免费。";
+"collect.paywall.worldPass" = "世界通行证";
+"collect.paywall.worldPass.detail" = "解锁各大洲乃至更远地方所有上锁的声音。额外声音：%lld";
+"collect.paywall.pack" = "%@声音包";
+"collect.paywall.pack.detail" = "解锁本大洲所有上锁的声音。额外声音：%lld";
+"collect.paywall.worldOnly" = "世界通行证收录了这里的声音。";
+"collect.paywall.lanterns" = "拨雾灯 ×%lld";
+"collect.paywall.lanterns.detail" = "每盏灯能驱散一个国家/地区上空的雾。玩游戏也能获得：每认识 %1$lld 位新伙伴免费得一盏。你现有：%2$lld";
+"collect.paywall.hints" = "Pip 的提示 ×%lld";
+"collect.paywall.hints.detail" = "每个提示能在“猜猜是谁”中去掉两个错误答案。玩游戏也能获得：每答对 %1$lld 题免费得一个。你现有：%2$lld";
+"collect.paywall.pricePlaceholder" = "暂无价格";
+"collect.paywall.buy" = "购买%1$@，价格 %2$@";
+"collect.paywall.buyNoPrice" = "购买%@";
+"collect.paywall.owned" = "已拥有";
+"collect.paywall.included" = "已包含在你的世界通行证中";
+"collect.paywall.restore" = "恢复购买";
+"collect.paywall.footnote" = "世界通行证和大洲声音包一次购买即可，并且可以恢复。拨雾灯和提示会在游玩中用掉。没有任何随机内容。";
+
+/* Credits */
+"collect.credits.title" = "致谢";
+"collect.credits.intro" = "WildEar 里的每一段声音、每一张照片都属于公有领域，或采用 CC0、CC BY 许可。感谢愿意分享它们的人。照片可能会为适应版面而裁剪。";
+"collect.credits.mystery" = "你还没认识的小伙伴，在这里也同样保持神秘。";
+"collect.credits.showTitle" = "显示原始标题（可能会剧透名字）";
+"collect.credits.search" = "搜索名称和作者";
+"collect.credits.noMatches" = "没有匹配的结果。";
+"collect.credits.section" = "%1$@：%2$@";
+"collect.credits.licenceFor" = "%@的许可条款";
+"collect.credits.sourceFor" = "%@录音的来源";
+"collect.credits.photoSourceFor" = "%@照片的来源";
+"collect.credits.photoLicenceFor" = "%@照片的许可条款";
+"collect.credits.map" = "地图";
+"collect.credits.map.text" = "国家/地区轮廓来自 Natural Earth（公有领域）。";
+"collect.credits.fonts" = "字体";
+"collect.credits.fonts.text" = "Sniglet 和 Quicksand 字体依据 SIL 开放字体许可证使用。";
+"collect.credits.fontLicence" = "%@ 许可证";
+"collect.credits.fontMissing" = "无法打开许可证文本。你也可以在 openfontlicense.org 查看 SIL 开放字体许可证。";

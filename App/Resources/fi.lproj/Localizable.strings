@@ -1,0 +1,419 @@
+/*
+  WildEar, Finnish. Same keys as en.lproj, which is the source.
+  Check all languages with: python3 tools/check_strings.py
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "Niitty";
+"habitat.mammals" = "Metsä";
+"habitat.animals" = "Navettapiha";
+"habitat.insects" = "Puutarha";
+"habitat.arachnids" = "Seittisoppi";
+"habitat.frogs" = "Lampi";
+"habitat.ocean" = "Ranta";
+"habitat.fantasy" = "Unimaa";
+
+"category.birds" = "Linnut";
+"category.mammals" = "Nisäkkäät";
+"category.animals" = "Eläimet";
+"category.insects" = "Hyönteiset";
+"category.arachnids" = "Hämähäkkieläimet";
+"category.frogs" = "Sammakot";
+"category.ocean" = "Meri";
+"category.fantasy" = "Fantasia";
+
+"tagline.birds" = "Aamukuoroa ja yön huutoja";
+"tagline.mammals" = "Ulvontaa, karjuntaa ja vikinää";
+"tagline.animals" = "Maatila, lemmikit ja ystävät";
+"tagline.insects" = "Surinaa, siritystä ja pörinää";
+"tagline.arachnids" = "Kahdeksan jalkaa, harvinaisia ääniä";
+"tagline.frogs" = "Kurnutusta ja piipitystä";
+"tagline.ocean" = "Valaita, hylkeitä ja loisketta";
+"tagline.fantasy" = "Lohikäärmeitä ja keksittyjä otuksia";
+
+"continent.africa" = "Afrikka";
+"continent.asia" = "Aasia";
+"continent.europe" = "Eurooppa";
+"continent.north-america" = "Pohjois-Amerikka";
+"continent.oceania" = "Oseania";
+"continent.south-america" = "Etelä-Amerikka";
+"continent.ocean" = "Avomeri";
+"continent.dreamland" = "Unimaa";
+
+"level.unmet" = "Ei vielä tavattu";
+"level.heard" = "Kuultu";
+"level.learned" = "Opittu";
+"level.friend" = "Ystävä";
+
+"mood.any" = "Milloin vain";
+"mood.dawn" = "Aamunkoitto";
+"mood.night" = "Yö";
+
+"time.dawn" = "Aamunkoitto";
+"time.day" = "Päivä";
+"time.night" = "Yö";
+
+"flavor.0" = "Kuulostaa uneliaalta iltapäivältä.";
+"flavor.1" = "Tänään kovin tyytyväinen itseensä.";
+"flavor.2" = "Toivoo, että kuuntelet oikein tarkasti.";
+"flavor.3" = "Haluaa kertoa jotain tärkeää.";
+"flavor.4" = "Hyräilee omaan tahtiinsa.";
+"flavor.5" = "Ensin ujo, sitten äänekäs.";
+"flavor.6" = "Taitaa valvoa yli nukkumaanmenoajan.";
+"flavor.7" = "Huikkaa terveisiä jostain läheltä.";
+
+"store.unavailable" = "Kauppa ei ole juuri nyt käytettävissä. Yritä hetken päästä uudelleen.";
+"store.pending" = "Ostoksesi odottaa hyväksyntää. Saat sen käyttöösi, kun se on hyväksytty.";
+"store.failed" = "Kaupassa meni jotain vikaan. Yritä uudelleen.";
+"store.nothingToRestore" = "Aiempia ostoksia ei löytynyt palautettavaksi.";
+"store.restored" = "Ostoksesi on palautettu.";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "Tutki";
+"shell.tab.habitats" = "Maisemat";
+"shell.tab.radio" = "Radio";
+"shell.tab.play" = "Pelit";
+"shell.tab.book" = "Albumi";
+
+"shell.alert.title" = "Kauppa";
+"shell.alert.ok" = "OK";
+"shell.close" = "Sulje";
+
+"shell.ring.label" = "Edistyminen";
+"shell.ring.value" = "%lld %%";
+
+"shell.mystery" = "Salaperäinen ääni";
+"shell.mystery.waiting" = "%@: joku haluaisi tutustua sinuun.";
+"shell.card.hint" = "Avaa otuksen kortin";
+
+"shell.celebrate.title" = "Uusi ystävä!";
+"shell.celebrate.stamped" = "Leimattu äänialbumiisi.";
+"shell.celebrate.dismiss" = "Ihanaa";
+"shell.celebrate.announce" = "Uusi ystävä kokoelmassa: %@";
+"shell.pip.happy" = "Pip näyttää iloiselta";
+"shell.pip.listening" = "Pip kuuntelee tarkkaavaisesti";
+"shell.pip.sleepy" = "Pipiä nukuttaa";
+"shell.pip.excited" = "Pip on aivan innoissaan";
+
+"shell.greeting.morning" = "Hyvää huomenta";
+"shell.greeting.afternoon" = "Hyvää iltapäivää";
+"shell.greeting.evening" = "Hyvää iltaa";
+"shell.home.subtitle" = "Ketä kuulostelemme tänään?";
+"shell.visitor.title" = "Päivän vieras";
+"shell.visitor.a11y" = "Päivän vieras: %1$@. %2$@";
+"shell.habitat.a11y" = "%1$@, %2$@";
+"shell.progress.of" = "%1$lld/%2$lld";
+"shell.progress.collected" = "Kerätty %1$lld/%2$lld";
+
+"shell.pass.title" = "Maailmanpassi";
+"shell.pass.subtitle" = "Yksi ostos avaa kaikki lukitut äänet joka mantereelta.";
+"shell.pass.owned" = "Maailmanpassi on sinun";
+
+"shell.habitat.subtitle" = "%1$@: %2$@";
+"shell.habitat.failed" = "Ääntä ei voitu ladata. Tarkista yhteys ja yritä uudelleen napauttamalla toistopainiketta.";
+"shell.habitat.empty.title" = "%@: aivan hiljaista";
+"shell.habitat.empty.text" = "Kukaan ei ole vielä muuttanut tänne. Pip ottaa pikku torkut, kunnes joku saapuu.";
+"shell.row.a11y" = "%1$@, %2$@";
+"shell.locked.a11y" = "%@, lukittu";
+"shell.locked.hint" = "Näyttää, miten lukituksen saa auki";
+"shell.play.a11y" = "Toista %@";
+"shell.pause.a11y" = "Keskeytä %@";
+
+"shell.onboard.skip" = "Ohita";
+"shell.onboard.skip.a11y" = "Ohita esittely";
+"shell.onboard.next" = "Seuraava";
+"shell.onboard.start" = "Aloita";
+"shell.onboard.meet.title" = "Tässä on Pip";
+"shell.onboard.meet.text" = "Pip rakastaa kuuntelemista. Yhdessä selvitätte, kuka siellä laulaa, surisee ja loiskuttelee.";
+"shell.onboard.listen.title" = "Pysähdy kuuntelemaan";
+"shell.onboard.listen.text" = "Kuuntele ääntä hetken aikaa, niin otus pääsee äänialbumiisi.";
+"shell.onboard.fog.title" = "Hälvennä sumu";
+"shell.onboard.fog.text" = "Maailmankartta on aluksi sumun peitossa. Jokainen tapaamasi otus auttaa hälventämään sitä.";
+"shell.onboard.home.title" = "Missä on kotisi?";
+"shell.onboard.home.text" = "Kotimaasi näkyy heti ilman sumua. Valinta on vapaaehtoinen, ja se pysyy laitteellasi.";
+"shell.onboard.home.choose" = "Valitse maa";
+"shell.onboard.home.hint" = "Avaa maaluettelon";
+
+"shell.country.title" = "Kotimaa";
+"shell.country.search" = "Hae maita";
+"shell.country.none" = "Ei valittu";
+
+"shell.settings.title" = "Asetukset";
+"shell.settings.home" = "Koti";
+"shell.settings.country" = "Kotimaa";
+"shell.settings.home.footer" = "Kotimaasi näkyy kartalla aina ilman sumua.";
+"shell.settings.purchases" = "Ostokset";
+"shell.settings.restore" = "Palauta ostokset";
+"shell.settings.purchases.footer" = "Vain kertaostoksia. Ei tilauksia.";
+"shell.settings.about" = "Tietoja";
+"shell.settings.credits" = "Tekijät ja lisenssit";
+"shell.settings.privacy" = "Tietosuoja";
+"shell.settings.privacy.text" = "Kaikki, mitä teet, pysyy tällä laitteella. Kuvat ja äänet suoratoistetaan iNaturalistista.";
+
+"shell.wallet.title" = "Lompakko";
+"shell.wallet.lanterns" = "Sumulyhdyt";
+"shell.wallet.lanterns.earn" = "Jokainen hälventää sumun yhdestä maasta. Saat uuden aina, kun olet tavannut %lld uutta otusta.";
+"shell.wallet.hints" = "Visavihjeet";
+"shell.wallet.hints.earn" = "Jokainen poistaa kaksi väärää vastausta. Saat uuden aina, kun olet vastannut oikein %lld kertaa.";
+"shell.wallet.footer" = "Molempia voi ansaita ihan vain pelaamalla.";
+"shell.wallet.more" = "Hanki lisää lyhtyjä ja vihjeitä";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "Tutki";
+"map.jump" = "Siirry paikkaan";
+"map.home" = "Koti";
+"map.list" = "Maaluettelo";
+"map.list.title" = "Paikat";
+"map.list.elsewhere" = "Muualla";
+"map.search" = "Hae maita";
+"map.done" = "Valmis";
+"map.close" = "Sulje";
+"map.zoomIn" = "Lähennä";
+"map.zoomOut" = "Loitonna";
+"map.surprise" = "Yllätä minut";
+"map.surprise.found" = "Entä %@?";
+"map.surprise.look" = "Kurkista";
+"map.a11y.map" = "Maailmankartta";
+"map.a11y.hint" = "Maaluettelon avulla voit tutkia ilman karttaa.";
+"map.progress" = "Tavattu: %1$lld/%2$lld";
+"map.noCritters" = "Täältä ei ole vielä ääniä.";
+"map.fog.home" = "Koti. Täällä taivas on aina kirkas.";
+"map.fog.clear" = "Täällä ei ole enää sumua.";
+"map.fog.thin" = "Sumu ohenee. Tapaa lisää täkäläisiä ääniä, niin se häipyy.";
+"map.fog.thick" = "Täällä on sumuista. Tapaa täkäläinen ääni tai sytytä sumulyhty.";
+"map.state.clear" = "Kirkas";
+"map.state.thin" = "Sumu ohenee";
+"map.state.fog" = "Sumussa";
+"map.light" = "Sytytä sumulyhty";
+"map.lit" = "Sumu hälveni: %@ näkyy nyt.";
+"map.lanterns" = "Sumulyhdyt: %lld";
+"map.lanterns.earn" = "Saat lyhdyn myös aina, kun olet tavannut %lld uutta otusta.";
+"map.lanterns.buy" = "Hanki %1$lld sumulyhtyä hintaan %2$@";
+"map.radio.here" = "Aloita radio tästä";
+"map.radio.continent" = "Aloita %@-radio";
+"map.radio.stop" = "Pysäytä radio";
+"map.radio.pause" = "Keskeytä radio";
+"map.radio.resume" = "Jatka radiota";
+"map.radio.few" = "Täällä ei ole vielä tarpeeksi ääniä radioasemaa varten.";
+"map.mystery" = "Salaperäinen ääni";
+"map.play" = "Toista %@";
+"map.pause" = "Keskeytä %@";
+"map.open.hint" = "Avaa otuksen kortin";
+"map.locked.hint" = "Näyttää, miten otuksen lukituksen saa auki";
+"map.sea.title" = "Ulapalla";
+"map.dreamland.title" = "Unimaa";
+"map.dreamland.mystery" = "Salaperäinen pilvi";
+"map.dreamland.hint" = "Sumun sisällä nukkuu jotakin. Tapaa %1$lld otusta, niin löydät sen. Tavattu tähän mennessä: %2$lld";
+"map.dreamland.found" = "Keksittyjen otusten piilosaari.";
+"map.ok" = "OK";
+"map.fog.quiet" = "Täällä on sumuista. Tapaa lisää ääniä samalta mantereelta tai sytytä sumulyhty.";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "Radio";
+"radio.station.everywhere" = "Kaikkialta";
+"radio.station.choose" = "Valitse asema";
+"radio.section.continents" = "Mantereet";
+"radio.section.habitats" = "Maisemat";
+"radio.section.countries" = "Maat";
+"radio.close" = "Sulje";
+"radio.done" = "Valmis";
+"radio.cancel" = "Kumoa";
+"radio.dial" = "Viritysasteikko";
+"radio.dial.hint" = "Avaa asemaluettelon";
+"radio.mood" = "Tunnelma";
+"radio.play" = "Toista";
+"radio.pause" = "Keskeytä";
+"radio.previous" = "Edellinen ääni";
+"radio.next" = "Seuraava ääni";
+"radio.onAir" = "Lähetyksessä: %@";
+"radio.mystery" = "Salaperäinen ääni";
+"radio.collectHint" = "Jatka kuuntelemista, niin saat äänen äänialbumiisi.";
+"radio.recordedIn" = "Äänityspaikka: %@";
+"radio.timeOfDay" = "Vuorokaudenaika: %@";
+"radio.recordingBy" = "Äänitys: %1$@ · %2$@";
+"radio.photoBy" = "Kuva: %1$@ · %2$@";
+"radio.openCard" = "Avaa kortti ja tekijätiedot";
+"radio.loadFailed" = "Ääntä ei voitu ladata. Tarkista yhteys ja yritä uudelleen napauttamalla toistopainiketta.";
+"radio.few.title" = "Tällä asemalla on kovin hiljaista";
+"radio.few.body" = "Asemalla täytyy olla vähintään %lld ääntä. Kokeile toista tunnelmaa tai asemaa.";
+"radio.few.locked" = "Osa näistä äänistä avautuu kertaostoksella.";
+"radio.unlock" = "Katso lisäosat";
+"radio.sleep" = "Uniajastin";
+"radio.sleep.off" = "Pois";
+"radio.sleep.minutes" = "%lld min";
+
+/* Mixer */
+"radio.mix.title" = "Minun yöni";
+"radio.mix.subtitle" = "Sekoita äänistä aivan oma miksauksesi";
+"radio.mix.intro" = "Yhdistä enintään %lld tapaamaasi ääntä.";
+"radio.mix.add" = "Lisää ääni";
+"radio.mix.count" = "Miksauksessasi: %1$lld/%2$lld";
+"radio.mix.card" = "Kortti ja tekijätiedot: %@";
+"radio.mix.remove" = "Poista %@ miksauksesta";
+"radio.mix.volume" = "Äänenvoimakkuus: %@";
+"radio.mix.name" = "Nimeä miksaus";
+"radio.mix.defaultName" = "Minun yöni %lld";
+"radio.mix.save" = "Tallenna miksaus";
+"radio.mix.saved" = "Tallennetut miksaukset";
+"radio.mix.load.hint" = "Lataa miksauksen ja toistaa sen";
+"radio.mix.delete" = "Poista";
+"radio.mix.delete.named" = "Poista miksaus %@";
+"radio.mix.deleteTitle" = "Poistetaanko tämä miksaus?";
+"radio.mix.empty.title" = "Ei vielä ketään kutsuttavaa";
+"radio.mix.empty.body" = "Kuuntele jokin ääni aivan loppuun. Sitten se pääsee mukaan yöhösi.";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "Pelit";
+"play.hub.intro" = "Mitä pelataan?";
+"play.hints.balance" = "Pipin vihjeet: %lld";
+"play.hints.earn" = "Oikeita vastauksia uutta vihjettä kohden: %lld";
+
+/* Guess who */
+"play.quiz.title" = "Arvaa kuka";
+"play.quiz.subtitle" = "Kuuntele ja valitse nimi.";
+"play.quiz.who" = "Kukahan se on?";
+"play.quiz.right" = "Tunnistit äänen! Se on %@.";
+"play.quiz.wrong" = "Hyvä yritys! Se oli %@.";
+"play.quiz.score" = "Arvattu oikein: %1$lld/%2$lld";
+"play.quiz.playMystery" = "Toista salaperäinen ääni";
+"play.quiz.playAgain" = "Toista %@ uudelleen";
+"play.quiz.loadFailed" = "Ääntä ei voitu ladata. Tarkista yhteys tai yritä hetken päästä uudelleen.";
+"play.quiz.tryAnother" = "Kokeile toista ääntä";
+"play.quiz.correct" = "Oikea vastaus";
+"play.quiz.yourGuess" = "Arvauksesi";
+"play.quiz.hint" = "Pipin vihje (jäljellä: %lld)";
+"play.quiz.getHints" = "Hanki lisää vihjeitä";
+"play.quiz.hintExplained" = "Poistaa kaksi väärää vastausta";
+"play.quiz.hintUsed" = "Kaksi väärää vastausta poistettiin.";
+"play.quiz.next" = "Seuraava ääni";
+"play.quiz.empty.title" = "Tapaa ensin muutama ystävä lisää";
+"play.quiz.empty.body" = "Ennen kuin peli voi alkaa, tavattavia otuksia on vielä: %lld. Tapaat otuksen kuuntelemalla sen äänen loppuun.";
+
+/* Flip cards */
+"play.cards.title" = "Kääntökortit";
+"play.cards.subtitle" = "Kuuntele, käännä ja katso, tiesitkö.";
+"play.cards.progress" = "Kortti %1$lld/%2$lld";
+"play.cards.mystery" = "Salaperäinen ääni";
+"play.cards.play" = "Toista ääni";
+"play.cards.pause" = "Keskeytä";
+"play.cards.tapToFlip" = "Käännä kortti napauttamalla";
+"play.cards.flip" = "Näytä, kuka se on";
+"play.cards.knew" = "Tiesin!";
+"play.cards.learning" = "Opettelen vielä";
+"play.cards.photoCredit" = "Kuva: %1$@ · %2$@";
+"play.cards.loadFailed" = "Ääntä ei voitu ladata. Tarkista yhteys ja yritä uudelleen napauttamalla toistopainiketta.";
+"play.cards.empty.title" = "Tapaa ensin ystävä";
+"play.cards.empty.body" = "Kääntökorteissa on vain jo tapaamiasi otuksia. Lisää uusi kuuntelemalla ääni loppuun.";
+"play.cards.caughtUp.title" = "Kaikki kerrattu";
+"play.cards.caughtUp.body" = "Yhtään korttia ei ole juuri nyt vuorossa. Ne palaavat itsestään, joten kiirettä ei ole.";
+"play.cards.done.title" = "Kierros valmis";
+"play.cards.done.knew" = "Tiesit: %lld";
+"play.cards.done.learning" = "Vielä opettelussa: %lld";
+"play.cards.done.again" = "Uusi kierros";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "Salaperäinen ääni";
+"collect.locked" = "Lukittu";
+"collect.done" = "Valmis";
+"collect.close" = "Sulje";
+"collect.ok" = "OK";
+"collect.licenceTerms" = "Lisenssiehdot";
+"collect.licenceTerms.spoken" = "Lisenssiehdot: %@";
+"collect.source" = "Lähde";
+"collect.source.recording" = "Tämän äänityksen lähde";
+"collect.originalTitle" = "Alkuperäinen otsikko: %@";
+"collect.recording.by" = "Äänitys: %1$@ · %2$@";
+"collect.photo.by" = "Kuva: %1$@ · %2$@";
+"collect.photo.source" = "Kuvan lähde";
+"collect.photo.licenceTerms" = "Kuvan lisenssiehdot";
+
+/* Critter card */
+"collect.card.waiting" = "%@: joku haluaisi tutustua sinuun.";
+"collect.card.level" = "Ystävyyden taso: %@";
+"collect.card.metOn" = "Tavattu %@";
+"collect.card.listens" = "Kuuntelukerrat: %lld";
+"collect.card.where" = "Missä: %@";
+"collect.card.when" = "Milloin: %@";
+"collect.card.play" = "Toista %@";
+"collect.card.playMystery" = "Toista salaperäinen ääni";
+"collect.card.pause" = "Keskeytä";
+"collect.card.playHint" = "Kerää ääni kuuntelemalla";
+"collect.card.unlock" = "Avaa lukitus";
+"collect.card.hint.lockedPack" = "Tämän äänen saa Maailmanpassilla tai sen mantereen paketilla.";
+"collect.card.hint.lockedWorld" = "Tämä ääni sisältyy Maailmanpassiin.";
+"collect.card.hint.failed" = "Ääntä ei voitu ladata. Tarkista yhteys ja yritä uudelleen napauttamalla toistopainiketta.";
+"collect.card.hint.enjoy" = "Nauti seurasta.";
+"collect.card.hint.again" = "Kuuntele uudelleen napauttamalla.";
+"collect.card.hint.collect" = "Kerää ääni kuuntelemalla se loppuun. Pitkissä äänityksissä riittää %lld sekuntia.";
+"collect.card.hint.keepListening" = "Jatka kuuntelemista. Pitkissä äänityksissä riittää %lld sekuntia.";
+
+/* Sound Book and passport */
+"collect.book.title" = "Äänialbumi";
+"collect.book.settings" = "Asetukset";
+"collect.book.empty.title" = "Albumi odottaa";
+"collect.book.empty.message" = "Kerättäviä ääniä ei vielä ole.";
+"collect.book.first.title" = "Ensimmäinen ystäväsi odottaa jossain tuolla";
+"collect.book.first.message" = "Kuuntele jotakin ääntä, niin se saa leiman tänne.";
+"collect.book.voicesCollected" = "ääntä kerätty";
+"collect.book.overall" = "Ääniä kerätty: %1$lld/%2$lld";
+"collect.book.progress" = "%1$@, kerätty %2$lld/%3$lld";
+"collect.book.expanded" = "Laajennettu";
+"collect.book.collapsed" = "Tiivistetty";
+"collect.book.tile" = "%1$@, %2$@";
+"collect.book.openHint" = "Avaa kortin";
+"collect.book.unlockHint" = "Näyttää, miten lukituksen saa auki";
+"collect.passport.title" = "Leimapassi";
+"collect.passport.countries" = "Käydyt maat";
+"collect.passport.noCountries" = "Ei vielä maaleimoja. Tapaa otus, niin pääset käymään sen kotimaassa.";
+
+/* Paywall */
+"collect.paywall.title" = "Avaa lisää ääniä";
+"collect.paywall.headline" = "Kuule lisää villiä luontoa";
+"collect.paywall.promise" = "Kertaostos. Ei tilausta. Ei mainoksia.";
+"collect.paywall.free" = "Kaikille maksutta: %1$lld/%2$lld ääntä sekä kartta, radio, tietovisa, kääntökortit, äänimikseri ja äänialbumi. CC BY -äänitykset ovat aina maksuttomia.";
+"collect.paywall.worldPass" = "Maailmanpassi";
+"collect.paywall.worldPass.detail" = "Avaa kaikki lukitut äänet joka mantereelta ja vähän kauempaakin. Lisä-ääniä: %lld";
+"collect.paywall.pack" = "%@-paketti";
+"collect.paywall.pack.detail" = "Avaa tämän mantereen lukitut äänet. Lisä-ääniä: %lld";
+"collect.paywall.worldOnly" = "Täkäläiset äänet sisältyvät Maailmanpassiin.";
+"collect.paywall.lanterns" = "Sumulyhdyt ×%lld";
+"collect.paywall.lanterns.detail" = "Jokainen lyhty hälventää sumun yhden maan yltä. Lyhtyjä voi ansaita myös pelaamalla – uusia otuksia ilmaista lyhtyä kohden: %1$lld. Sinulla on: %2$lld.";
+"collect.paywall.hints" = "Pipin vihjeet ×%lld";
+"collect.paywall.hints.detail" = "Jokainen vihje poistaa tietovisassa kaksi väärää vastausta. Vihjeitä voi ansaita myös pelaamalla – oikeita vastauksia ilmaista vihjettä kohden: %1$lld. Sinulla on: %2$lld.";
+"collect.paywall.pricePlaceholder" = "Hinta ei ole saatavilla";
+"collect.paywall.buy" = "Osta %1$@ hintaan %2$@";
+"collect.paywall.buyNoPrice" = "Osta %@";
+"collect.paywall.owned" = "Ostettu";
+"collect.paywall.included" = "Sisältyy Maailmanpassiisi";
+"collect.paywall.restore" = "Palauta ostokset";
+"collect.paywall.footnote" = "Maailmanpassi ja mannerpaketit ostetaan kerran, ja ne voi palauttaa. Lyhdyt ja vihjeet kuluvat pelatessa. Mikään ei perustu sattumaan.";
+
+/* Credits */
+"collect.credits.title" = "Tekijätiedot";
+"collect.credits.intro" = "Jokainen WildEarin ääni ja kuva on tekijänoikeudeton (public domain) tai lisensoitu CC0- tai CC BY -ehdoin. Kiitos kaikille, jotka ovat jakaneet niitä. Kuvia on voitu rajata sopiviksi.";
+"collect.credits.mystery" = "Otukset, joita et ole vielä tavannut, pysyvät täälläkin salaisuutena.";
+"collect.credits.showTitle" = "Näytä alkuperäinen otsikko (voi paljastaa nimen)";
+"collect.credits.search" = "Hae nimiä ja tekijöitä";
+"collect.credits.noMatches" = "Ei tuloksia.";
+"collect.credits.section" = "%1$@: %2$@";
+"collect.credits.licenceFor" = "Lisenssiehdot: %@";
+"collect.credits.sourceFor" = "Äänityksen lähde: %@";
+"collect.credits.photoSourceFor" = "Kuvan lähde: %@";
+"collect.credits.photoLicenceFor" = "Kuvan lisenssiehdot: %@";
+"collect.credits.map" = "Kartta";
+"collect.credits.map.text" = "Maiden ääriviivat: Natural Earth (public domain).";
+"collect.credits.fonts" = "Fontit";
+"collect.credits.fonts.text" = "Sniglet- ja Quicksand-fontteja käytetään SIL Open Font License -lisenssillä.";
+"collect.credits.fontLicence" = "Lisenssi: %@";
+"collect.credits.fontMissing" = "Lisenssitekstiä ei voitu avata. SIL Open Font License on luettavissa myös osoitteessa openfontlicense.org.";

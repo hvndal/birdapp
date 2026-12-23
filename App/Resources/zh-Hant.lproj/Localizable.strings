@@ -1,0 +1,419 @@
+/*
+  WildEar, Traditional Chinese. Keys match en.lproj; check with: python3 tools/check_strings.py
+  Glossary: Sound Book = 聲音手帳, Fog Lantern = 撥霧燈, World Pass = 世界通行證.
+*/
+
+/* ===== Shared: habitats, categories, continents, friendship, radio moods, store messages ===== */
+
+"habitat.birds" = "草地";
+"habitat.mammals" = "森林";
+"habitat.animals" = "農場小院";
+"habitat.insects" = "花園";
+"habitat.arachnids" = "蛛網角落";
+"habitat.frogs" = "池塘";
+"habitat.ocean" = "海邊";
+"habitat.fantasy" = "夢鄉";
+
+"category.birds" = "鳥類";
+"category.mammals" = "哺乳動物";
+"category.animals" = "動物";
+"category.insects" = "昆蟲";
+"category.arachnids" = "蛛形動物";
+"category.frogs" = "蛙類";
+"category.ocean" = "海洋";
+"category.fantasy" = "奇幻";
+
+"tagline.birds" = "清晨合唱與夜半啼鳴";
+"tagline.mammals" = "長嚎、怒吼和吱吱叫";
+"tagline.animals" = "農場、寵物和老朋友";
+"tagline.insects" = "嗡嗡、唧唧、叫個不停";
+"tagline.arachnids" = "八條腿，稀有的聲音";
+"tagline.frogs" = "呱呱聲和小雨蛙";
+"tagline.ocean" = "鯨魚、海豹和水花聲";
+"tagline.fantasy" = "飛龍和想像出來的小傢伙";
+
+"continent.africa" = "非洲";
+"continent.asia" = "亞洲";
+"continent.europe" = "歐洲";
+"continent.north-america" = "北美洲";
+"continent.oceania" = "大洋洲";
+"continent.south-america" = "南美洲";
+"continent.ocean" = "遠洋";
+"continent.dreamland" = "夢鄉";
+
+"level.unmet" = "還不認識";
+"level.heard" = "聽過";
+"level.learned" = "認得出";
+"level.friend" = "好朋友";
+
+"mood.any" = "不限時段";
+"mood.dawn" = "清晨";
+"mood.night" = "夜晚";
+
+"time.dawn" = "清晨";
+"time.day" = "白天";
+"time.night" = "夜晚";
+
+"flavor.0" = "聽起來像個懶洋洋的午後。";
+"flavor.1" = "今天可得意了。";
+"flavor.2" = "想請你湊近一點仔細聽。";
+"flavor.3" = "有件重要的事想告訴你。";
+"flavor.4" = "不疾不徐地哼著自己的小調。";
+"flavor.5" = "一開始有點害羞，後來嗓門可大了。";
+"flavor.6" = "大概早就過了睡覺時間還沒睡。";
+"flavor.7" = "正在附近某個地方跟你打招呼。";
+
+"store.unavailable" = "商店目前無法使用，請稍後再試。";
+"store.pending" = "你的購買項目正在等待核准，核准後就會生效。";
+"store.failed" = "商店出了點問題，請再試一次。";
+"store.nothingToRestore" = "找不到可以回復的購買紀錄。";
+"store.restored" = "已回復你的購買項目。";
+
+/* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
+
+"shell.app.name" = "WildEar";
+
+"shell.tab.explore" = "探索";
+"shell.tab.habitats" = "棲息地";
+"shell.tab.radio" = "電台";
+"shell.tab.play" = "遊戲";
+"shell.tab.book" = "手帳";
+
+"shell.alert.title" = "商店";
+"shell.alert.ok" = "好";
+"shell.close" = "關閉";
+
+"shell.ring.label" = "進度";
+"shell.ring.value" = "百分之%lld";
+
+"shell.mystery" = "神祕的聲音";
+"shell.mystery.waiting" = "%@有位朋友正等著認識你。";
+"shell.card.hint" = "打開這位夥伴的卡片";
+
+"shell.celebrate.title" = "新朋友！";
+"shell.celebrate.stamped" = "已蓋章收進你的聲音手帳。";
+"shell.celebrate.dismiss" = "真好";
+"shell.celebrate.announce" = "收集到新朋友：%@";
+"shell.pip.happy" = "Pip，看起來很開心";
+"shell.pip.listening" = "Pip，正在專心聆聽";
+"shell.pip.sleepy" = "Pip，有點想睡了";
+"shell.pip.excited" = "Pip，興奮極了";
+
+"shell.greeting.morning" = "早安";
+"shell.greeting.afternoon" = "午安";
+"shell.greeting.evening" = "晚安";
+"shell.home.subtitle" = "今天想聽聽誰的聲音？";
+"shell.visitor.title" = "今日訪客";
+"shell.visitor.a11y" = "今日訪客：%1$@。%2$@";
+"shell.habitat.a11y" = "%1$@，%2$@";
+"shell.progress.of" = "%1$lld / %2$lld";
+"shell.progress.collected" = "共 %2$lld 個，已收集 %1$lld 個";
+
+"shell.pass.title" = "世界通行證";
+"shell.pass.subtitle" = "一次購買，解鎖各大洲所有上鎖的聲音。";
+"shell.pass.owned" = "你已擁有世界通行證";
+
+"shell.habitat.subtitle" = "%1$@：%2$@";
+"shell.habitat.failed" = "聲音無法載入。請檢查網路連線，再點一下播放重試。";
+"shell.habitat.empty.title" = "%@靜悄悄的";
+"shell.habitat.empty.text" = "還沒有夥伴搬進來。Pip 先打個盹，等有誰來了再醒。";
+"shell.row.a11y" = "%1$@，%2$@";
+"shell.locked.a11y" = "%@，尚未解鎖";
+"shell.locked.hint" = "查看解鎖方式";
+"shell.play.a11y" = "播放%@";
+"shell.pause.a11y" = "暫停%@";
+
+"shell.onboard.skip" = "略過";
+"shell.onboard.skip.a11y" = "略過介紹";
+"shell.onboard.next" = "下一步";
+"shell.onboard.start" = "開始";
+"shell.onboard.meet.title" = "來認識 Pip";
+"shell.onboard.meet.text" = "Pip 最愛聽聲音了。一起去發現是誰在外面唱歌、哼鳴、噗通玩水吧。";
+"shell.onboard.listen.title" = "停下來，聽一聽";
+"shell.onboard.listen.text" = "把一個聲音聽上一會兒，那位夥伴就會住進你的聲音手帳。";
+"shell.onboard.fog.title" = "撥開迷霧";
+"shell.onboard.fog.text" = "世界地圖一開始霧濛濛的。每認識一位夥伴，迷霧就會散開一些。";
+"shell.onboard.home.title" = "你的家在哪裡？";
+"shell.onboard.home.text" = "家鄉所在的國家/地區從一開始就沒有霧。這一步可以略過，選擇只會儲存在你的裝置上。";
+"shell.onboard.home.choose" = "選擇國家/地區";
+"shell.onboard.home.hint" = "打開國家/地區清單";
+
+"shell.country.title" = "家鄉所在地";
+"shell.country.search" = "搜尋國家/地區";
+"shell.country.none" = "未設定";
+
+"shell.settings.title" = "設定";
+"shell.settings.home" = "家鄉";
+"shell.settings.country" = "家鄉所在地";
+"shell.settings.home.footer" = "地圖上，你的家鄉永遠晴朗無霧。";
+"shell.settings.purchases" = "購買項目";
+"shell.settings.restore" = "回復購買項目";
+"shell.settings.purchases.footer" = "僅提供一次性購買，沒有訂閱。";
+"shell.settings.about" = "關於";
+"shell.settings.credits" = "致謝與授權";
+"shell.settings.privacy" = "隱私權";
+"shell.settings.privacy.text" = "你在這裡做的一切都只會留在這台裝置上。照片和聲音從 iNaturalist 線上載入。";
+
+"shell.wallet.title" = "小背包";
+"shell.wallet.lanterns" = "撥霧燈";
+"shell.wallet.lanterns.earn" = "每盞燈能驅散一個國家/地區的霧。每認識 %lld 位新夥伴，就能得到一盞。";
+"shell.wallet.hints" = "答題提示";
+"shell.wallet.hints.earn" = "每個提示能去掉兩個錯誤答案。每答對 %lld 題，就能得到一個。";
+"shell.wallet.footer" = "兩樣道具只要玩遊戲就能獲得。";
+"shell.wallet.more" = "取得更多撥霧燈和提示";
+
+/* ===== Map: the Explore tab ===== */
+
+"map.title" = "探索";
+"map.jump" = "跳到某個地方";
+"map.home" = "家鄉";
+"map.list" = "國家/地區清單";
+"map.list.title" = "地點";
+"map.list.elsewhere" = "其他地方";
+"map.search" = "搜尋國家/地區";
+"map.done" = "完成";
+"map.close" = "關閉";
+"map.zoomIn" = "放大";
+"map.zoomOut" = "縮小";
+"map.surprise" = "給我驚喜";
+"map.surprise.found" = "%@怎麼樣？";
+"map.surprise.look" = "去看看";
+"map.a11y.map" = "世界地圖";
+"map.a11y.hint" = "不看地圖也可以用國家/地區清單來探索。";
+"map.progress" = "已認識：%1$lld / %2$lld";
+"map.noCritters" = "這裡還沒有聲音。";
+"map.fog.home" = "這裡是家鄉，天空永遠晴朗。";
+"map.fog.clear" = "這片土地晴朗無霧。";
+"map.fog.thin" = "霧氣正在變淡。再認識幾個來自這裡的聲音，就能撥開迷霧。";
+"map.fog.thick" = "這片土地籠罩在霧中。認識一個來自這裡的聲音，或點亮一盞撥霧燈。";
+"map.state.clear" = "晴朗";
+"map.state.thin" = "霧漸散";
+"map.state.fog" = "霧中";
+"map.light" = "點亮撥霧燈";
+"map.lit" = "%@的霧散啦。";
+"map.lanterns" = "撥霧燈：%lld";
+"map.lanterns.earn" = "每認識 %lld 位新夥伴，還能再得一盞燈。";
+"map.lanterns.buy" = "購買 %1$lld 盞撥霧燈（%2$@）";
+"map.radio.here" = "開啟這裡的電台";
+"map.radio.continent" = "開啟%@電台";
+"map.radio.stop" = "停止電台";
+"map.radio.pause" = "暫停電台";
+"map.radio.resume" = "繼續播放電台";
+"map.radio.few" = "這裡的聲音還不夠開一個電台。";
+"map.mystery" = "神祕的聲音";
+"map.play" = "播放%@";
+"map.pause" = "暫停%@";
+"map.open.hint" = "打開這位夥伴的卡片";
+"map.locked.hint" = "查看如何解鎖這位夥伴";
+"map.sea.title" = "茫茫大海";
+"map.dreamland.title" = "夢鄉";
+"map.dreamland.mystery" = "一團神祕的雲";
+"map.dreamland.hint" = "迷霧深處，有什麼正在沉睡。認識 %1$lld 位夥伴就能找到它。目前已認識：%2$lld";
+"map.dreamland.found" = "一座藏著幻想生物的祕密小島。";
+"map.ok" = "好";
+"map.fog.quiet" = "這片土地籠罩在霧中。再認識幾個來自這個大洲的聲音，或點亮一盞撥霧燈。";
+
+/* ===== Radio and mixer ===== */
+
+/* Radio */
+"radio.title" = "電台";
+"radio.station.everywhere" = "全世界";
+"radio.station.choose" = "選擇電台";
+"radio.section.continents" = "大洲";
+"radio.section.habitats" = "棲息地";
+"radio.section.countries" = "國家/地區";
+"radio.close" = "關閉";
+"radio.done" = "完成";
+"radio.cancel" = "取消";
+"radio.dial" = "調頻旋鈕";
+"radio.dial.hint" = "打開電台清單";
+"radio.mood" = "時段";
+"radio.play" = "播放";
+"radio.pause" = "暫停";
+"radio.previous" = "上一個聲音";
+"radio.next" = "下一個聲音";
+"radio.onAir" = "正在播出：%@";
+"radio.mystery" = "神祕的聲音";
+"radio.collectHint" = "繼續聽下去，就能把這個聲音收進聲音手帳。";
+"radio.recordedIn" = "錄音地點：%@";
+"radio.timeOfDay" = "錄音時段：%@";
+"radio.recordingBy" = "錄音：%1$@ · %2$@";
+"radio.photoBy" = "照片：%1$@ · %2$@";
+"radio.openCard" = "查看卡片與出處標示";
+"radio.loadFailed" = "聲音無法載入。請檢查網路連線，再點一下播放重試。";
+"radio.few.title" = "這個電台好安靜";
+"radio.few.body" = "一個電台至少需要 %lld 個聲音。換個時段或電台試試吧。";
+"radio.few.locked" = "這裡有些聲音需要一次性購買才能解鎖。";
+"radio.unlock" = "查看解鎖內容";
+"radio.sleep" = "睡眠定時";
+"radio.sleep.off" = "關閉";
+"radio.sleep.minutes" = "%lld 分鐘";
+
+/* Mixer */
+"radio.mix.title" = "我的夜晚";
+"radio.mix.subtitle" = "疊出專屬於你的聲音組合";
+"radio.mix.intro" = "最多可混合 %lld 個你認識的聲音。";
+"radio.mix.add" = "加入聲音";
+"radio.mix.count" = "組合中的聲音：%1$lld / %2$lld";
+"radio.mix.card" = "%@的卡片與出處標示";
+"radio.mix.remove" = "從組合中移除%@";
+"radio.mix.volume" = "%@的音量";
+"radio.mix.name" = "替這個組合取個名字";
+"radio.mix.defaultName" = "我的夜晚 %lld";
+"radio.mix.save" = "儲存組合";
+"radio.mix.saved" = "已儲存的組合";
+"radio.mix.load.hint" = "載入並播放這個組合";
+"radio.mix.delete" = "刪除";
+"radio.mix.delete.named" = "刪除組合「%@」";
+"radio.mix.deleteTitle" = "要刪除這個組合嗎？";
+"radio.mix.empty.title" = "還沒有可以邀請的朋友";
+"radio.mix.empty.body" = "先把一個聲音從頭聽到尾，它就能加入你的夜晚了。";
+
+/* ===== Play: guess who and flip cards ===== */
+
+/* Play hub */
+"play.title" = "遊戲";
+"play.hub.intro" = "今天要玩哪個遊戲？";
+"play.hints.balance" = "Pip 的提示：%lld";
+"play.hints.earn" = "每答對 %lld 題，可以再得一個提示。";
+
+/* Guess who */
+"play.quiz.title" = "猜猜是誰";
+"play.quiz.subtitle" = "先聽聲音，再選名字。";
+"play.quiz.who" = "會是誰呢？";
+"play.quiz.right" = "你認得這個聲音！是%@。";
+"play.quiz.wrong" = "差一點！剛剛那個是%@。";
+"play.quiz.score" = "猜對：%1$lld / %2$lld";
+"play.quiz.playMystery" = "播放神祕聲音";
+"play.quiz.playAgain" = "再聽一次%@";
+"play.quiz.loadFailed" = "聲音無法載入。請檢查網路連線，或稍後再試。";
+"play.quiz.tryAnother" = "換一個聲音";
+"play.quiz.correct" = "正確答案";
+"play.quiz.yourGuess" = "你的答案";
+"play.quiz.hint" = "Pip 的提示（剩 %lld 個）";
+"play.quiz.getHints" = "取得更多提示";
+"play.quiz.hintExplained" = "去掉兩個錯誤答案";
+"play.quiz.hintUsed" = "已去掉兩個錯誤答案。";
+"play.quiz.next" = "下一個聲音";
+"play.quiz.empty.title" = "再認識幾位朋友吧";
+"play.quiz.empty.body" = "還要再認識 %lld 位夥伴，才能開始這個遊戲。把一個聲音完整聽完，就能認識一位。";
+
+/* Flip cards */
+"play.cards.title" = "翻翻卡";
+"play.cards.subtitle" = "聽一聽，翻一翻，看看你認不認得。";
+"play.cards.progress" = "第 %1$lld 張，共 %2$lld 張";
+"play.cards.mystery" = "神祕的聲音";
+"play.cards.play" = "播放聲音";
+"play.cards.pause" = "暫停";
+"play.cards.tapToFlip" = "點一下卡片翻面";
+"play.cards.flip" = "揭曉是誰";
+"play.cards.knew" = "認出來了";
+"play.cards.learning" = "還在熟悉";
+"play.cards.photoCredit" = "照片：%1$@ · %2$@";
+"play.cards.loadFailed" = "聲音無法載入。請檢查網路連線，再點一下播放重試。";
+"play.cards.empty.title" = "先認識一位朋友吧";
+"play.cards.empty.body" = "翻翻卡裡都是你認識過的夥伴。把一個聲音從頭聽到尾，就能加入一位。";
+"play.cards.caughtUp.title" = "都複習完了";
+"play.cards.caughtUp.body" = "現在沒有需要複習的卡片。時間到了它們會自己回來，不用急。";
+"play.cards.done.title" = "這一輪結束了";
+"play.cards.done.knew" = "認出來了：%lld";
+"play.cards.done.learning" = "還在熟悉：%lld";
+"play.cards.done.again" = "再來一輪";
+
+/* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
+
+/* Shared by the collect screens */
+"collect.mystery" = "神祕聲音";
+"collect.locked" = "尚未解鎖";
+"collect.done" = "完成";
+"collect.close" = "關閉";
+"collect.ok" = "好";
+"collect.licenceTerms" = "授權條款";
+"collect.licenceTerms.spoken" = "%@ 授權條款";
+"collect.source" = "來源";
+"collect.source.recording" = "這段錄音的來源";
+"collect.originalTitle" = "原始標題：%@";
+"collect.recording.by" = "錄音：%1$@ · %2$@";
+"collect.photo.by" = "照片：%1$@ · %2$@";
+"collect.photo.source" = "照片來源";
+"collect.photo.licenceTerms" = "照片授權條款";
+
+/* Critter card */
+"collect.card.waiting" = "%@有位朋友正等著認識你。";
+"collect.card.level" = "友情等級：%@";
+"collect.card.metOn" = "相識於 %@";
+"collect.card.listens" = "聆聽次數：%lld";
+"collect.card.where" = "地點：%@";
+"collect.card.when" = "時段：%@";
+"collect.card.play" = "播放%@";
+"collect.card.playMystery" = "播放神祕聲音";
+"collect.card.pause" = "暫停";
+"collect.card.playHint" = "聽一聽，收集這個聲音";
+"collect.card.unlock" = "解鎖";
+"collect.card.hint.lockedPack" = "世界通行證和所在大洲的聲音包都收錄了這個聲音。";
+"collect.card.hint.lockedWorld" = "世界通行證收錄了這個聲音。";
+"collect.card.hint.failed" = "聲音無法載入。請檢查網路連線，再點一下播放重試。";
+"collect.card.hint.enjoy" = "好好享受這段陪伴吧。";
+"collect.card.hint.again" = "點一下可以再聽一次。";
+"collect.card.hint.collect" = "聽到最後就能收集這個聲音。較長的錄音聽滿 %lld 秒即可。";
+"collect.card.hint.keepListening" = "繼續聽喔。較長的錄音聽滿 %lld 秒即可。";
+
+/* Sound Book and passport */
+"collect.book.title" = "聲音手帳";
+"collect.book.settings" = "設定";
+"collect.book.empty.title" = "手帳正在等你";
+"collect.book.empty.message" = "目前還沒有可以收集的聲音。";
+"collect.book.first.title" = "第一位朋友正等你去發現";
+"collect.book.first.message" = "聽一聽某個聲音，它就會蓋章收進這裡。";
+"collect.book.voicesCollected" = "已收集的聲音";
+"collect.book.overall" = "共 %2$lld 個聲音，已收集 %1$lld 個";
+"collect.book.progress" = "%1$@，共 %3$lld 個，已收集 %2$lld 個";
+"collect.book.expanded" = "已展開";
+"collect.book.collapsed" = "已收合";
+"collect.book.tile" = "%1$@，%2$@";
+"collect.book.openHint" = "打開卡片";
+"collect.book.unlockHint" = "查看解鎖方式";
+"collect.passport.title" = "護照";
+"collect.passport.countries" = "造訪過的國家/地區";
+"collect.passport.noCountries" = "還沒有任何國家/地區戳章。認識一位夥伴，就能去牠的家鄉看看。";
+
+/* Paywall */
+"collect.paywall.title" = "解鎖更多聲音";
+"collect.paywall.headline" = "聽見更多野外之聲";
+"collect.paywall.promise" = "一次性購買。免訂閱，無廣告。";
+"collect.paywall.free" = "人人免費：全部 %2$lld 個聲音中的 %1$lld 個，還有地圖、電台、猜猜是誰、翻翻卡、混音器和聲音手帳。CC BY 錄音永遠免費。";
+"collect.paywall.worldPass" = "世界通行證";
+"collect.paywall.worldPass.detail" = "解鎖各大洲乃至更遠地方所有上鎖的聲音。額外聲音：%lld";
+"collect.paywall.pack" = "%@聲音包";
+"collect.paywall.pack.detail" = "解鎖這個大洲所有上鎖的聲音。額外聲音：%lld";
+"collect.paywall.worldOnly" = "世界通行證收錄了這裡的聲音。";
+"collect.paywall.lanterns" = "撥霧燈 ×%lld";
+"collect.paywall.lanterns.detail" = "每盞燈能驅散一個國家/地區上空的霧。玩遊戲也能獲得：每認識 %1$lld 位新夥伴免費得一盞。你目前有：%2$lld";
+"collect.paywall.hints" = "Pip 的提示 ×%lld";
+"collect.paywall.hints.detail" = "每個提示能在「猜猜是誰」中去掉兩個錯誤答案。玩遊戲也能獲得：每答對 %1$lld 題免費得一個。你目前有：%2$lld";
+"collect.paywall.pricePlaceholder" = "無法取得價格";
+"collect.paywall.buy" = "購買%1$@，價格 %2$@";
+"collect.paywall.buyNoPrice" = "購買%@";
+"collect.paywall.owned" = "已擁有";
+"collect.paywall.included" = "已包含在你的世界通行證中";
+"collect.paywall.restore" = "回復購買項目";
+"collect.paywall.footnote" = "世界通行證和大洲聲音包一次購買即可，也能回復購買項目。撥霧燈和提示會在遊玩時用掉。沒有任何隨機內容。";
+
+/* Credits */
+"collect.credits.title" = "致謝";
+"collect.credits.intro" = "WildEar 裡的每一段聲音、每一張照片都屬於公眾領域，或採用 CC0、CC BY 授權。感謝願意分享它們的人。照片可能會為了符合版面而裁切。";
+"collect.credits.mystery" = "你還沒認識的夥伴，在這裡也一樣保持神祕。";
+"collect.credits.showTitle" = "顯示原始標題（可能會劇透名字）";
+"collect.credits.search" = "搜尋名稱和作者";
+"collect.credits.noMatches" = "找不到符合的結果。";
+"collect.credits.section" = "%1$@：%2$@";
+"collect.credits.licenceFor" = "%@的授權條款";
+"collect.credits.sourceFor" = "%@錄音的來源";
+"collect.credits.photoSourceFor" = "%@照片的來源";
+"collect.credits.photoLicenceFor" = "%@照片的授權條款";
+"collect.credits.map" = "地圖";
+"collect.credits.map.text" = "國家/地區輪廓來自 Natural Earth（公眾領域）。";
+"collect.credits.fonts" = "字型";
+"collect.credits.fonts.text" = "Sniglet 和 Quicksand 字型依 SIL 開放字型授權使用。";
+"collect.credits.fontLicence" = "%@ 授權條款";
+"collect.credits.fontMissing" = "無法打開授權條款內容。你也可以到 openfontlicense.org 查看 SIL 開放字型授權。";
