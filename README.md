@@ -29,8 +29,9 @@ creatures synthesised by `tools/make_dreamland.py`.
 
 ## Before release
 
-- [ ] **Settle the iNaturalist question.** The app streams sounds and photos from their servers, and it
-      is not confirmed that a paid app may. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+- [ ] **Host our own copies of the sounds.** iNaturalist's terms do not ban a paid app, but they do not
+      promise streaming either, and access can end without notice. See
+      [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 - [ ] Run every screen on a phone, including Hebrew (right to left) and long German and Finnish text.
 - [ ] Have native speakers read the translations and listings. None has.
 - [ ] Test the keywords. They were chosen without search-volume data.

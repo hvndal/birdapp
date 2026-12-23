@@ -4,27 +4,30 @@ Every animal recording and photo in `App/Resources/catalog.json` comes from
 [iNaturalist](https://www.inaturalist.org). Pages quoted here were read on 2026-12-23 (UTC).
 This is not legal advice.
 
-## Open question before release
+## Before release: streaming from their servers
 
-**It is not confirmed that a paid app may use iNaturalist's API and stream files from its
-servers.**
+The Terms of Use (revised July 11, 2023; a copy of <https://www.inaturalist.org/pages/terms> was
+saved from a browser and read on 2026-12-23):
 
-- The licences on the files we ship (CC0, CC BY, public domain) allow commercial use.
-- Use of iNaturalist's **service** is a separate matter, governed by its Terms of Service.
-  Those Terms **could not be read**.
-- A forum user quoted them in 2020 as forbidding commercial use of the website, the service
-  and iNaturalist content (see [Second-hand only](#second-hand-only)). We do not know whether
-  that sentence is still there.
+- **Do not ban commercial use** of the service or of openly licensed files. Section 4 bans
+  "illegal, unlawful, or unauthorized" use. Section 7 bans commercial AI training only.
+- **Do not grant or promise hotlinking.** Section 9 lets iNaturalist end anyone's access "at any
+  time, with or without cause, with or without notice". Section 10 provides the service "as is".
+- Include by reference any "operating rules, policies" and procedures they publish. The API
+  Recommended Practices page, which holds the media limits, **has not been read**.
+- Make the service available only to people of 13 or older unless a parent allows it (preamble).
+  Every user's device requests files from their servers, so do not list the app in a Kids category
+  while that is so without settling this.
+- Give no right to their name or logo as a brand (section 6). Keep it out of store listings.
+- Ask users to indemnify iNaturalist against claims arising from their use (section 13).
 
 Before release:
 
-1. Open <https://www.inaturalist.org/pages/terms> in a browser and read what it says about
-   commercial use, the API and linking to files.
-2. Ask iNaturalist in writing whether a paid app may stream sounds from
-   `static.inaturalist.org`, and whether the API may be used to build its catalogue (search results
-   give `help@inaturalist.org`; check the address on their help site).
-3. If streaming is refused, or there is no answer, host our own copies of the CC0 / CC BY files,
-   or bundle them.
+1. Host our own copies of the sounds (all CC0 or CC BY), so a block or a change on their side cannot
+   silence the app. Photos already come from their open-data bucket.
+2. Ask iNaturalist in writing whether a paid app may stream from `static.inaturalist.org` (search
+   results give `help@inaturalist.org`; check the address on their help site).
+3. Save the API Recommended Practices page from a browser and check the builder's limits against it.
 
 ## What we use and how
 
@@ -118,27 +121,23 @@ against the official pages.
 
 > Downloading over 5 GB of media per hour or 24 GB of media per day may result in a permanent block
 
-**Commercial use**, quoted from the Terms by the user `zabdiel`
-([2020](https://forum.inaturalist.org/t/is-this-use-of-inaturalist-content-a-breach-of-the-commercial-purpose-terms/9841)):
-
-> You agree not to use the Website, the iNaturalist Service, or any iNaturalist Content for commercial purpose
-
-That poster thought the use being discussed (crediting footage that is on sale) was fine. We found no
-staff answer about apps.
+**Commercial use:** a 2020
+[forum post](https://forum.inaturalist.org/t/is-this-use-of-inaturalist-content-a-breach-of-the-commercial-purpose-terms/9841)
+quoted the Terms as forbidding commercial use. That sentence is **not** in the July 2023 revision.
 
 ## Not read or not confirmed
 
 | Page or question | Status |
 |---|---|
-| [Terms of Service](https://www.inaturalist.org/pages/terms) (also `/terms`) | Not read: HTTP 403 to automated requests |
+| [Terms of Use](https://www.inaturalist.org/pages/terms) | Read from a browser copy (revision of July 11, 2023) |
 | [Privacy Policy](https://www.inaturalist.org/privacy) | Not read |
 | [API Recommended Practices](https://www.inaturalist.org/pages/api+recommended+practices) | Not read: HTTP 403 |
 | [Developers](https://www.inaturalist.org/pages/developers), [API reference](https://www.inaturalist.org/pages/api+reference) | Not read: HTTP 403 |
 | May a paid app stream or hotlink their files? | **No official statement found** |
-| May a commercial product use the API? | **Not confirmed** |
+| May a commercial product use the API? | Not banned by the Terms; no explicit permission |
 | Is the 5 GB / 24 GB media limit current? | Second-hand only |
 
-A person needs to open these in a browser. `www.inaturalist.org/robots.txt` disallows several AI
+A person needs to open the unread pages in a browser. `www.inaturalist.org/robots.txt` disallows several AI
 crawlers, and the web-archive copies could not be downloaded from the build environment.
 
 ## How to rebuild
@@ -185,7 +184,7 @@ made 1,387 API requests and downloaded 1,266 sound files (787 MB).
 
 ### Hand-picked photos
 
-On 2026-12-23, 64 photos were changed by hand (63 replaced, 1 removed) because the script's choice
+On 2026-12-23, 186 photos were changed by hand (143 replaced, 43 removed) because the script's choice
 showed a dead or injured animal, the wrong subject, no animal, or an animal too small or unclear to
 recognise. They live in `tools/photo_overrides.json`, keyed by iNaturalist taxon id, and the builder
 applies them on every run. Add an entry there to change a photo (`null` shows none). Look at the photos
@@ -193,34 +192,30 @@ of any new species too.
 
 ## Counts (2026-12-23)
 
-652 sounds, one per species.
+2,122 sounds, one per species.
 
 | Continent | Total | Free | Pass |
 |---|---:|---:|---:|
-| Africa | 97 | 68 | 29 |
-| Asia | 111 | 79 | 32 |
-| Europe | 113 | 80 | 33 |
-| North America | 118 | 83 | 35 |
-| Oceania | 103 | 73 | 30 |
-| South America | 97 | 68 | 29 |
+| Africa | 217 | 142 | 75 |
+| Asia | 373 | 273 | 100 |
+| Europe | 354 | 251 | 103 |
+| North America | 481 | 307 | 174 |
+| Oceania | 222 | 174 | 48 |
+| South America | 462 | 408 | 54 |
 | Ocean | 13 | 13 | 0 |
-| **All** | **652** | **464** | **188** |
+| **All** | **2,122** | **1,568** | **554** |
 
-- Categories: birds 330, frogs 120, insects 94, mammals 83, ocean 13, animals 11, arachnids 1.
-- Sound licences: CC BY 4.0 366, CC0 286.
-- Photos: 648 (CC BY 4.0 521, CC0 119, public domain 8). No photo: Cyclops roundleaf bat,
-  De Villiers's Moss Frog, Dabie Mountains Treefrog, Steppe Pika.
-- Time of day: day 356, night 178, dawn 77, unknown 41.
-- Countries: 75; the 13 ocean entries have none.
-- Localised names (of 652): zh-Hans 539, de 529, ja 528, fr 510, es 508, nl 475, pt-BR 456, fi 442,
-  nb 430, da 393, it 380, zh-Hant 352, sv 237, ko 228, he 199. The rest fall back to English.
-- No usable pig recording was found.
+- Categories: birds 1,673, frogs 178, insects 128, mammals 118, ocean 13, animals 11, arachnids 1.
+- Sound licences: CC BY 4.0 1,282, CC0 840.
+- Photos: 2,073 (CC BY 4.0 1,744, CC0 314, Public domain 15). 49 have none.
+- Time of day: day 1,183, night 437, dawn 364, unknown 138.
+- Countries: 89.
 
 ## What was checked (2026-12-23)
 
 - **Sounds:** 30 chosen at random. All returned HTTP 200 and decoded with `ffprobe` / `ffmpeg`
   (16 AAC, 7 MP3, 7 WAV; 51 KB to 4 MB; 3 to 52 s). One MP3 printed a decoder warning but decoded.
-  The other 622 were checked only by the build script.
-- **Photos:** all 649 original photos were looked at as thumbnails, and doubtful ones enlarged. This
-  checks that a suitable animal of the right general kind is visible. It does **not** confirm species
-  identification. The 63 replacements were fetched and looked at again.
+  This was done on the first 652; every other sound was checked only by the build script.
+- **Photos:** new photos were looked at as thumbnails and poor ones replaced or removed. Some
+  replacements were not looked at again. This checks that a suitable animal of the right
+  general kind is visible. It does **not** confirm species identification.
