@@ -427,6 +427,9 @@ struct MapScreen: View {
     private func follow(_ place: MapPlace) {
         switch place {
         case .country(let code): show(code)
+        case .region(let region):
+            show(region.country)
+            area = region
         case .dreamland: jump(to: .dreamland)
         case .sea: break
         }
