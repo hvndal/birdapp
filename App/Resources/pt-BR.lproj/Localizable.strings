@@ -93,7 +93,7 @@
 "shell.card.hint" = "Abre a ficha deste bichinho";
 
 "shell.celebrate.title" = "Amizade nova!";
-"shell.celebrate.stamped" = "Já está carimbado no seu Álbum de sons.";
+"shell.celebrate.stamped" = "Já ganhou um carimbo no seu Álbum de sons.";
 "shell.celebrate.dismiss" = "Que fofo!";
 "shell.celebrate.announce" = "Nova amizade na coleção: %@";
 "shell.pip.happy" = "Pip, todo feliz";
@@ -118,7 +118,7 @@
 "shell.habitat.subtitle" = "%1$@: %2$@";
 "shell.habitat.failed" = "Não deu para carregar esse som. Verifique a conexão e toque em reproduzir para tentar de novo.";
 "shell.habitat.empty.title" = "%@: tudo quietinho";
-"shell.habitat.empty.text" = "Ninguém se mudou para cá ainda. Pip vai tirar um cochilo até alguém chegar.";
+"shell.habitat.empty.text" = "Ninguém se mudou para cá ainda. O Pip está tirando um cochilo até alguém chegar.";
 "shell.row.a11y" = "%1$@, %2$@";
 "shell.locked.a11y" = "%@, com cadeado";
 "shell.locked.hint" = "Mostra como desbloquear";
@@ -196,8 +196,8 @@
 "map.lanterns" = "Lanternas da névoa: %lld";
 "map.lanterns.earn" = "Você também ganha uma lanterna a cada %lld bichinhos novos.";
 "map.lanterns.buy" = "Comprar %1$lld lanternas da névoa por %2$@";
-"map.radio.here" = "Ligar rádio daqui";
-"map.radio.continent" = "Ligar rádio: %@";
+"map.radio.here" = "Ouvir a rádio daqui";
+"map.radio.continent" = "Ouvir a rádio da %@";
 "map.radio.stop" = "Desligar rádio";
 "map.radio.pause" = "Pausar rádio";
 "map.radio.resume" = "Retomar rádio";
@@ -210,7 +210,7 @@
 "map.sea.title" = "Em alto-mar";
 "map.dreamland.title" = "Terra dos Sonhos";
 "map.dreamland.mystery" = "Uma nuvem misteriosa";
-"map.dreamland.hint" = "Tem algo dormindo no meio da neblina. Conheça %1$lld bichinhos para encontrar. Conhecidos até agora: %2$lld";
+"map.dreamland.hint" = "Tem algo dormindo no meio da neblina. Conheça %1$lld bichinhos para descobrir o que é. Conhecidos até agora: %2$lld";
 "map.dreamland.found" = "Uma ilha escondida de criaturas inventadas.";
 "map.ok" = "OK";
 "map.fog.quiet" = "Este lugar está coberto de névoa. Conheça mais vozes do continente dele ou acenda uma lanterna da névoa.";
@@ -229,7 +229,7 @@
 "radio.cancel" = "Cancelar";
 "radio.dial" = "Botão de sintonia";
 "radio.dial.hint" = "Abre a lista de estações";
-"radio.mood" = "Clima";
+"radio.mood" = "Ambiente";
 "radio.play" = "Reproduzir";
 "radio.pause" = "Pausar";
 "radio.previous" = "Voz anterior";
@@ -244,7 +244,7 @@
 "radio.openCard" = "Ver ficha e créditos";
 "radio.loadFailed" = "Não deu para carregar esse som. Verifique a conexão e toque em reproduzir para tentar de novo.";
 "radio.few.title" = "Esta estação está bem quietinha";
-"radio.few.body" = "Uma estação precisa de pelo menos %lld vozes. Experimente outro clima ou outra estação.";
+"radio.few.body" = "Uma estação precisa de pelo menos %lld vozes. Experimente outro ambiente ou outra estação.";
 "radio.few.locked" = "Algumas vozes daqui são desbloqueadas com uma compra única.";
 "radio.unlock" = "Ver desbloqueios";
 "radio.sleep" = "Timer para dormir";
@@ -310,7 +310,7 @@
 "play.cards.tapToFlip" = "Toque na carta para virar";
 "play.cards.flip" = "Ver quem é";
 "play.cards.knew" = "Eu sabia";
-"play.cards.learning" = "Aprendendo";
+"play.cards.learning" = "Ainda aprendendo";
 "play.cards.photoCredit" = "Foto: %1$@ · %2$@";
 "play.cards.loadFailed" = "Não deu para carregar esse som. Verifique a conexão e toque em reproduzir para tentar de novo.";
 "play.cards.empty.title" = "Primeiro, faça um amigo";
@@ -385,7 +385,7 @@
 "collect.paywall.promise" = "Compra única. Sem assinatura. Sem anúncios.";
 "collect.paywall.free" = "De graça para todo mundo: %1$lld de %2$lld vozes, além do mapa, da rádio, do quiz, do Vira-cartas, do mixer de sons e do Álbum de sons. Gravações CC BY são sempre gratuitas.";
 "collect.paywall.worldPass" = "Passe Mundial";
-"collect.paywall.worldPass.detail" = "Libera todas as vozes pagas, em todos os continentes e além. Vozes extras: %lld";
+"collect.paywall.worldPass.detail" = "Libera todas as vozes pagas, em todos os continentes. Vozes extras: %lld";
 "collect.paywall.pack" = "Pacote %@";
 "collect.paywall.pack.detail" = "Libera as vozes pagas deste continente. Vozes extras: %lld";
 "collect.paywall.worldOnly" = "As vozes daqui vêm com o Passe Mundial.";

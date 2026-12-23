@@ -385,7 +385,7 @@
 "collect.paywall.promise" = "買い切り。サブスクなし。広告なし。";
 "collect.paywall.free" = "だれでも無料：%2$lld匹中%1$lld匹の声と、地図、ラジオ、クイズ、めくりカード、サウンドミキサー、こえ帳。CC BYの録音はいつでも無料です。";
 "collect.paywall.worldPass" = "ワールドパス";
-"collect.paywall.worldPass.detail" = "すべての大陸とその先の、パス対象の声がぜんぶ解放されます。追加される声：%lld";
+"collect.paywall.worldPass.detail" = "すべての大陸の、パス対象の声がぜんぶ解放されます。追加される声：%lld";
 "collect.paywall.pack" = "%@パック";
 "collect.paywall.pack.detail" = "この大陸のパス対象の声が解放されます。追加される声：%lld";
 "collect.paywall.worldOnly" = "ここの声は、ワールドパスで聞けます。";

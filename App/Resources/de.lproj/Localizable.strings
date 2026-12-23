@@ -23,7 +23,7 @@
 "category.arachnids" = "Spinnentiere";
 "category.frogs" = "Frösche";
 "category.ocean" = "Meer";
-"category.fantasy" = "Fantasie";
+"category.fantasy" = "Fantasiewesen";
 
 "tagline.birds" = "Morgenkonzert und Nachtrufe";
 "tagline.mammals" = "Heulen, Brüllen, Quieken";
@@ -45,7 +45,7 @@
 
 "level.unmet" = "Noch unbekannt";
 "level.heard" = "Gehört";
-"level.learned" = "Gemerkt";
+"level.learned" = "Vertraut";
 "level.friend" = "Befreundet";
 
 "mood.any" = "Jederzeit";
@@ -95,7 +95,7 @@
 "shell.celebrate.title" = "Neue Freundschaft!";
 "shell.celebrate.stamped" = "In dein Klangbuch gestempelt.";
 "shell.celebrate.dismiss" = "Wie schön";
-"shell.celebrate.announce" = "Neuer Freund gesammelt: %@";
+"shell.celebrate.announce" = "Neuer Freund in deiner Sammlung: %@";
 "shell.pip.happy" = "Pip sieht fröhlich aus";
 "shell.pip.listening" = "Pip lauscht ganz genau";
 "shell.pip.sleepy" = "Pip ist schläfrig";
@@ -182,7 +182,7 @@
 "map.surprise.look" = "Mal ansehen";
 "map.a11y.map" = "Weltkarte";
 "map.a11y.hint" = "Mit der Länderliste kannst du auch ohne Karte auf Entdeckungsreise gehen.";
-"map.progress" = "Getroffen: %1$lld von %2$lld";
+"map.progress" = "Kennengelernt: %1$lld von %2$lld";
 "map.noCritters" = "Noch keine Stimmen von hier.";
 "map.fog.home" = "Dein Zuhause. Hier ist der Himmel immer klar.";
 "map.fog.clear" = "Dieses Land ist nebelfrei.";
@@ -210,7 +210,7 @@
 "map.sea.title" = "Auf hoher See";
 "map.dreamland.title" = "Traumland";
 "map.dreamland.mystery" = "Eine rätselhafte Wolke";
-"map.dreamland.hint" = "Im Nebel schläft etwas. Lerne %1$lld Tierchen kennen, um es zu finden. Bisher getroffen: %2$lld";
+"map.dreamland.hint" = "Im Nebel schläft etwas. Lerne %1$lld Tierchen kennen, um es zu finden. Bisher kennengelernt: %2$lld";
 "map.dreamland.found" = "Eine verborgene Insel voller erfundener Wesen.";
 "map.ok" = "OK";
 "map.fog.quiet" = "Dieses Land liegt im Nebel. Lerne mehr Stimmen von seinem Kontinent kennen oder zünde eine Nebellaterne an.";
@@ -254,7 +254,7 @@
 /* Mixer */
 "radio.mix.title" = "Meine Nacht";
 "radio.mix.subtitle" = "Misch dir deinen eigenen Stimmenchor";
-"radio.mix.intro" = "Mische bis zu %lld Stimmen, die du schon kennst.";
+"radio.mix.intro" = "Misch bis zu %lld Stimmen, die du schon kennst.";
 "radio.mix.add" = "Stimme hinzufügen";
 "radio.mix.count" = "In deinem Mix: %1$lld von %2$lld";
 "radio.mix.card" = "Karte und Nachweise zu %@";
@@ -277,7 +277,7 @@
 "play.title" = "Spielen";
 "play.hub.intro" = "Welches Spiel spielen wir?";
 "play.hints.balance" = "Pips Tipps: %lld";
-"play.hints.earn" = "Richtige Antworten bis zum nächsten Tipp: %lld";
+"play.hints.earn" = "Richtige Antworten pro neuem Tipp: %lld";
 
 /* Guess who */
 "play.quiz.title" = "Wer ruft da?";
@@ -310,16 +310,16 @@
 "play.cards.tapToFlip" = "Tippe auf die Karte, um sie umzudrehen";
 "play.cards.flip" = "Zeig, wer es ist";
 "play.cards.knew" = "Gewusst";
-"play.cards.learning" = "Übe noch";
+"play.cards.learning" = "Noch am Üben";
 "play.cards.photoCredit" = "Foto: %1$@ · %2$@";
 "play.cards.loadFailed" = "Dieser Klang ließ sich nicht laden. Prüfe deine Verbindung und tippe noch einmal auf Abspielen.";
 "play.cards.empty.title" = "Erst einen Freund finden";
 "play.cards.empty.body" = "Auf den Wendekarten sind nur Tierchen, die du schon kennst. Hör dir einen Klang ganz an, um eines hinzuzufügen.";
 "play.cards.caughtUp.title" = "Alles geschafft";
-"play.cards.caughtUp.body" = "Gerade ist keine Karte dran. Sie kommen von selbst wieder, es eilt also nicht.";
+"play.cards.caughtUp.body" = "Gerade sind keine Karten dran. Sie kommen von selbst wieder, es eilt also nicht.";
 "play.cards.done.title" = "Runde geschafft";
 "play.cards.done.knew" = "Gewusst: %lld";
-"play.cards.done.learning" = "Übe noch: %lld";
+"play.cards.done.learning" = "Noch am Üben: %lld";
 "play.cards.done.again" = "Noch eine Runde";
 
 /* ===== Collect: critter cards, Sound Book, paywall, credits ===== */
@@ -385,21 +385,21 @@
 "collect.paywall.promise" = "Einmalkauf. Kein Abo. Keine Werbung.";
 "collect.paywall.free" = "Für alle kostenlos: %1$lld von %2$lld Stimmen, dazu Karte, Radio, Quiz, Wendekarten, Klangmixer und Klangbuch. Aufnahmen unter CC BY sind immer kostenlos.";
 "collect.paywall.worldPass" = "Weltpass";
-"collect.paywall.worldPass.detail" = "Schaltet alle gesperrten Stimmen frei, auf allen Kontinenten und darüber hinaus. Zusätzliche Stimmen: %lld";
+"collect.paywall.worldPass.detail" = "Schaltet alle gesperrten Stimmen auf allen Kontinenten frei. Zusätzliche Stimmen: %lld";
 "collect.paywall.pack" = "%@-Paket";
 "collect.paywall.pack.detail" = "Schaltet die gesperrten Stimmen dieses Kontinents frei. Zusätzliche Stimmen: %lld";
 "collect.paywall.worldOnly" = "Stimmen von hier gibt es mit dem Weltpass.";
 "collect.paywall.lanterns" = "Nebellaternen ×%lld";
-"collect.paywall.lanterns.detail" = "Jede Laterne vertreibt den Nebel über einem Land. Auch beim Spielen zu verdienen: neue Tierchen pro Gratis-Laterne: %1$lld. Du hast: %2$lld.";
+"collect.paywall.lanterns.detail" = "Jede Laterne vertreibt den Nebel über einem Land. Du kannst sie auch beim Spielen verdienen (neue Tierchen pro Gratis-Laterne: %1$lld). Du hast: %2$lld.";
 "collect.paywall.hints" = "Pips Tipps ×%lld";
-"collect.paywall.hints.detail" = "Jeder Tipp streicht im Quiz zwei falsche Antworten. Auch beim Spielen zu verdienen: richtige Antworten pro Gratis-Tipp: %1$lld. Du hast: %2$lld.";
+"collect.paywall.hints.detail" = "Jeder Tipp streicht im Quiz zwei falsche Antworten. Du kannst Tipps auch beim Spielen verdienen (richtige Antworten pro Gratis-Tipp: %1$lld). Du hast: %2$lld.";
 "collect.paywall.pricePlaceholder" = "Preis nicht verfügbar";
 "collect.paywall.buy" = "%1$@ für %2$@ kaufen";
 "collect.paywall.buyNoPrice" = "%@ kaufen";
 "collect.paywall.owned" = "Gehört dir";
 "collect.paywall.included" = "In deinem Weltpass enthalten";
 "collect.paywall.restore" = "Käufe wiederherstellen";
-"collect.paywall.footnote" = "Weltpass und Kontinent-Pakete kaufst du nur einmal und kannst sie wiederherstellen. Laternen und Tipps werden beim Spielen verbraucht. Nichts ist dem Zufall überlassen.";
+"collect.paywall.footnote" = "Weltpass und Kontinent-Pakete kaufst du nur einmal und kannst sie wiederherstellen. Laternen und Tipps werden beim Spielen verbraucht. Es gibt keine Zufallsinhalte.";
 
 /* Credits */
 "collect.credits.title" = "Nachweise";

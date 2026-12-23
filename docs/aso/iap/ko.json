@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "월드 패스", "description": "모든 대륙의 잠긴 목소리가 전부 열려요"},
+  "com.mander.wildear.continent.africa": {"name": "아프리카 팩", "description": "아프리카의 잠긴 목소리가 모두 열려요"},
+  "com.mander.wildear.continent.asia": {"name": "아시아 팩", "description": "아시아의 잠긴 목소리가 모두 열려요"},
+  "com.mander.wildear.continent.europe": {"name": "유럽 팩", "description": "유럽의 잠긴 목소리가 모두 열려요"},
+  "com.mander.wildear.continent.northamerica": {"name": "북아메리카 팩", "description": "북아메리카의 잠긴 목소리가 모두 열려요"},
+  "com.mander.wildear.continent.oceania": {"name": "오세아니아 팩", "description": "오세아니아의 잠긴 목소리가 모두 열려요"},
+  "com.mander.wildear.continent.southamerica": {"name": "남아메리카 팩", "description": "남아메리카의 잠긴 목소리가 모두 열려요"},
+  "com.mander.wildear.lantern5": {"name": "안개 랜턴 5개", "description": "1개로 안개 낀 나라 한 곳을 맑게 해요"},
+  "com.mander.wildear.hint10": {"name": "퀴즈 힌트 10개", "description": "1개로 퀴즈의 오답 두 개를 지워요"}
+}

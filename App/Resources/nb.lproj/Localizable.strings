@@ -91,7 +91,7 @@
 "shell.card.hint" = "Åpner kortet til krabaten";
 
 "shell.celebrate.title" = "En ny venn!";
-"shell.celebrate.stamped" = "Stemplet inn i lydalbumet ditt.";
+"shell.celebrate.stamped" = "Stemplet i lydalbumet ditt.";
 "shell.celebrate.dismiss" = "Så fint";
 "shell.celebrate.announce" = "Ny venn i samlingen: %@";
 "shell.pip.happy" = "Pip ser glad ut";
@@ -132,7 +132,7 @@
 "shell.onboard.listen.title" = "Bli og lytt";
 "shell.onboard.listen.text" = "Lytt til en stemme en liten stund, så får krabaten plass i lydalbumet ditt.";
 "shell.onboard.fog.title" = "Jag bort tåka";
-"shell.onboard.fog.text" = "Verdenskartet er tåkete i starten. Hver krabat du møter, hjelper til med å lette tåka.";
+"shell.onboard.fog.text" = "Verdenskartet er tåkete i starten. Hver krabat du møter, hjelper til med å fjerne tåka.";
 "shell.onboard.home.title" = "Hvor er hjemme?";
 "shell.onboard.home.text" = "Hjemlandet ditt er fritt for tåke fra start. Dette er valgfritt og blir liggende på enheten din.";
 "shell.onboard.home.choose" = "Velg et land";
@@ -159,7 +159,7 @@
 "shell.wallet.lanterns.earn" = "Hver lykt fjerner tåka over ett land. Du får én for hver %lld. nye krabat du møter.";
 "shell.wallet.hints" = "Quizhint";
 "shell.wallet.hints.earn" = "Hvert hint fjerner to gale svar. Du får ett for hvert %lld. riktige svar.";
-"shell.wallet.footer" = "Begge deler kan du få bare ved å spille.";
+"shell.wallet.footer" = "Du kan tjene opp begge deler helt enkelt ved å spille.";
 "shell.wallet.more" = "Få flere lykter og hint";
 
 /* ===== Map: the Explore tab ===== */
@@ -186,7 +186,7 @@
 "map.fog.clear" = "Her har tåka lettet.";
 "map.fog.thin" = "Tåka begynner å lette. Møt flere stemmer herfra for å få den helt bort.";
 "map.fog.thick" = "Landet ligger i tåke. Møt en stemme herfra, eller tenn en tåkelykt.";
-"map.state.clear" = "Klart";
+"map.state.clear" = "Tåkefritt";
 "map.state.thin" = "Tåka letter";
 "map.state.fog" = "I tåke";
 "map.light" = "Tenn en tåkelykt";
@@ -198,7 +198,7 @@
 "map.radio.continent" = "Start radio fra %@";
 "map.radio.stop" = "Slå av radioen";
 "map.radio.pause" = "Sett radioen på pause";
-"map.radio.resume" = "Fortsett radioen";
+"map.radio.resume" = "Start radioen igjen";
 "map.radio.few" = "Det er ikke nok stemmer her til en radiokanal ennå.";
 "map.mystery" = "En mystisk stemme";
 "map.play" = "Spill av %@";
@@ -251,7 +251,7 @@
 
 /* Mixer */
 "radio.mix.title" = "Min natt";
-"radio.mix.subtitle" = "Miks dine egne stemmer";
+"radio.mix.subtitle" = "Lag din egen miks av stemmer";
 "radio.mix.intro" = "Bland opptil %lld stemmer du har møtt.";
 "radio.mix.add" = "Legg til en stemme";
 "radio.mix.count" = "I miksen din: %1$lld av %2$lld";
@@ -364,12 +364,12 @@
 "collect.book.empty.title" = "Albumet venter";
 "collect.book.empty.message" = "Det er ingen lyder å samle på ennå.";
 "collect.book.first.title" = "Din første venn er der ute";
-"collect.book.first.message" = "Lytt til en stemme, så blir den stemplet inn her.";
+"collect.book.first.message" = "Lytt til en stemme, så får den et stempel her.";
 "collect.book.voicesCollected" = "stemmer samlet";
 "collect.book.overall" = "%1$lld av %2$lld stemmer samlet";
 "collect.book.progress" = "%1$@, %2$lld av %3$lld samlet";
 "collect.book.expanded" = "Utvidet";
-"collect.book.collapsed" = "Skjult";
+"collect.book.collapsed" = "Slått sammen";
 "collect.book.tile" = "%1$@, %2$@";
 "collect.book.openHint" = "Åpner kortet";
 "collect.book.unlockHint" = "Viser hvordan du låser opp";
@@ -383,7 +383,7 @@
 "collect.paywall.promise" = "Engangskjøp. Ingen abonnement. Ingen reklame.";
 "collect.paywall.free" = "Gratis for alle: %1$lld av %2$lld stemmer, pluss kartet, radioen, gjetteleken, vendekortene, lydmikseren og lydalbumet. Opptak med CC BY er alltid gratis.";
 "collect.paywall.worldPass" = "Verdensbilletten";
-"collect.paywall.worldPass.detail" = "Låser opp alle låste stemmer, i alle verdensdeler og enda lenger. Ekstra stemmer: %lld";
+"collect.paywall.worldPass.detail" = "Låser opp alle låste stemmer i alle verdensdeler. Ekstra stemmer: %lld";
 "collect.paywall.pack" = "%@-pakken";
 "collect.paywall.pack.detail" = "Låser opp de låste stemmene i denne verdensdelen. Ekstra stemmer: %lld";
 "collect.paywall.worldOnly" = "Stemmer herfra følger med Verdensbilletten.";

@@ -79,10 +79,10 @@ struct SettingsView: View {
 
     private var walletSection: some View {
         Section {
-            walletRow(title: L("shell.wallet.lanterns"), symbol: "lightbulb.fill",
+            walletRow(title: L("shell.wallet.lanterns"), symbol: "flame.fill",
                       count: game.wallet.lanterns,
                       detail: L("shell.wallet.lanterns.earn", Wallet.crittersPerLantern))
-            walletRow(title: L("shell.wallet.hints"), symbol: "sparkles",
+            walletRow(title: L("shell.wallet.hints"), symbol: "lightbulb.fill",
                       count: game.wallet.hints,
                       detail: L("shell.wallet.hints.earn", Wallet.rightAnswersPerHint))
             // The shop also sells both, for World Pass owners too.

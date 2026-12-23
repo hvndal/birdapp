@@ -1,31 +1,31 @@
 {
   "com.mander.wildear.worldpass": {
     "name": "世界通行證",
-    "description": "一次購買，解鎖各大洲及更遠處的通行證聲音"
+    "description": "一次購買，解鎖全部上鎖的聲音"
   },
   "com.mander.wildear.continent.africa": {
     "name": "非洲聲音包",
-    "description": "一次購買，解鎖非洲的通行證聲音"
+    "description": "一次購買，解鎖非洲所有上鎖的聲音"
   },
   "com.mander.wildear.continent.asia": {
     "name": "亞洲聲音包",
-    "description": "一次購買，解鎖亞洲的通行證聲音"
+    "description": "一次購買，解鎖亞洲所有上鎖的聲音"
   },
   "com.mander.wildear.continent.europe": {
     "name": "歐洲聲音包",
-    "description": "一次購買，解鎖歐洲的通行證聲音"
+    "description": "一次購買，解鎖歐洲所有上鎖的聲音"
   },
   "com.mander.wildear.continent.northamerica": {
     "name": "北美洲聲音包",
-    "description": "一次購買，解鎖北美洲的通行證聲音"
+    "description": "一次購買，解鎖北美洲所有上鎖的聲音"
   },
   "com.mander.wildear.continent.oceania": {
     "name": "大洋洲聲音包",
-    "description": "一次購買，解鎖大洋洲的通行證聲音"
+    "description": "一次購買，解鎖大洋洲所有上鎖的聲音"
   },
   "com.mander.wildear.continent.southamerica": {
     "name": "南美洲聲音包",
-    "description": "一次購買，解鎖南美洲的通行證聲音"
+    "description": "一次購買，解鎖南美洲所有上鎖的聲音"
   },
   "com.mander.wildear.lantern5": {
     "name": "撥霧燈 5 盞",

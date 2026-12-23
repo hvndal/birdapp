@@ -383,7 +383,7 @@
 "collect.paywall.promise" = "一次性购买。无订阅，无广告。";
 "collect.paywall.free" = "人人免费：全部 %2$lld 个声音中的 %1$lld 个，还有地图、电台、猜猜是谁、翻翻卡、混音器和声音手账。CC BY 录音永远免费。";
 "collect.paywall.worldPass" = "世界通行证";
-"collect.paywall.worldPass.detail" = "解锁各大洲乃至更远地方所有上锁的声音。额外声音：%lld";
+"collect.paywall.worldPass.detail" = "解锁各大洲所有上锁的声音。额外声音：%lld";
 "collect.paywall.pack" = "%@声音包";
 "collect.paywall.pack.detail" = "解锁本大洲所有上锁的声音。额外声音：%lld";
 "collect.paywall.worldOnly" = "世界通行证收录了这里的声音。";

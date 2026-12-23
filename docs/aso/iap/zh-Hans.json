@@ -1,31 +1,31 @@
 {
   "com.mander.wildear.worldpass": {
     "name": "世界通行证",
-    "description": "一次购买，解锁各大洲及更远处的通行证声音"
+    "description": "一次购买，解锁全部上锁的声音"
   },
   "com.mander.wildear.continent.africa": {
     "name": "非洲声音包",
-    "description": "一次购买，解锁非洲的通行证声音"
+    "description": "一次购买，解锁非洲所有上锁的声音"
   },
   "com.mander.wildear.continent.asia": {
     "name": "亚洲声音包",
-    "description": "一次购买，解锁亚洲的通行证声音"
+    "description": "一次购买，解锁亚洲所有上锁的声音"
   },
   "com.mander.wildear.continent.europe": {
     "name": "欧洲声音包",
-    "description": "一次购买，解锁欧洲的通行证声音"
+    "description": "一次购买，解锁欧洲所有上锁的声音"
   },
   "com.mander.wildear.continent.northamerica": {
     "name": "北美洲声音包",
-    "description": "一次购买，解锁北美洲的通行证声音"
+    "description": "一次购买，解锁北美洲所有上锁的声音"
   },
   "com.mander.wildear.continent.oceania": {
     "name": "大洋洲声音包",
-    "description": "一次购买，解锁大洋洲的通行证声音"
+    "description": "一次购买，解锁大洋洲所有上锁的声音"
   },
   "com.mander.wildear.continent.southamerica": {
     "name": "南美洲声音包",
-    "description": "一次购买，解锁南美洲的通行证声音"
+    "description": "一次购买，解锁南美洲所有上锁的声音"
   },
   "com.mander.wildear.lantern5": {
     "name": "拨雾灯 5 盏",

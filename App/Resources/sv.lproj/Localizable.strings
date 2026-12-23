@@ -91,7 +91,7 @@
 "shell.card.hint" = "Öppnar krabatens kort";
 
 "shell.celebrate.title" = "En ny vän!";
-"shell.celebrate.stamped" = "Instämplad i ditt ljudalbum.";
+"shell.celebrate.stamped" = "Stämplad i ditt ljudalbum.";
 "shell.celebrate.dismiss" = "Härligt";
 "shell.celebrate.announce" = "Ny vän i samlingen: %@";
 "shell.pip.happy" = "Pip ser glad ut";
@@ -134,7 +134,7 @@
 "shell.onboard.fog.title" = "Skingra dimman";
 "shell.onboard.fog.text" = "Världskartan är dimmig från början. Varje krabat du träffar hjälper till att skingra dimman.";
 "shell.onboard.home.title" = "Var är hemma?";
-"shell.onboard.home.text" = "Ditt hemland är fritt från dimma från start. Du behöver inte välja något, och valet stannar på din enhet.";
+"shell.onboard.home.text" = "Ditt hemland är fritt från dimma från start. Det är frivilligt att välja, och valet stannar på din enhet.";
 "shell.onboard.home.choose" = "Välj ett land";
 "shell.onboard.home.hint" = "Öppnar listan över länder";
 
@@ -159,7 +159,7 @@
 "shell.wallet.lanterns.earn" = "Varje lykta skingrar dimman över ett land. Du får en för varje %lld nya krabater du träffar.";
 "shell.wallet.hints" = "Ledtrådar";
 "shell.wallet.hints.earn" = "Varje ledtråd tar bort två felaktiga svar. Du får en för varje %lld rätta svar.";
-"shell.wallet.footer" = "Båda går att få bara genom att spela.";
+"shell.wallet.footer" = "Du kan tjäna ihop båda helt enkelt genom att spela.";
 "shell.wallet.more" = "Skaffa fler lyktor och ledtrådar";
 
 /* ===== Map: the Explore tab ===== */
@@ -186,7 +186,7 @@
 "map.fog.clear" = "Här har dimman lättat.";
 "map.fog.thin" = "Dimman börjar lätta. Träffa fler röster härifrån så skingras den.";
 "map.fog.thick" = "Landet ligger i dimma. Träffa en röst härifrån eller tänd en dimlykta.";
-"map.state.clear" = "Klart";
+"map.state.clear" = "Dimfritt";
 "map.state.thin" = "Dimman lättar";
 "map.state.fog" = "I dimma";
 "map.light" = "Tänd en dimlykta";
@@ -251,7 +251,7 @@
 
 /* Mixer */
 "radio.mix.title" = "Min natt";
-"radio.mix.subtitle" = "Blanda dina egna röster";
+"radio.mix.subtitle" = "Blanda din egen mix av röster";
 "radio.mix.intro" = "Blanda upp till %lld röster som du har träffat.";
 "radio.mix.add" = "Lägg till en röst";
 "radio.mix.count" = "I din mix: %1$lld av %2$lld";
@@ -300,7 +300,7 @@
 
 /* Flip cards */
 "play.cards.title" = "Vändkort";
-"play.cards.subtitle" = "Lyssna, vänd och se om du kunde.";
+"play.cards.subtitle" = "Lyssna, vänd och se om du kunde den.";
 "play.cards.progress" = "Kort %1$lld av %2$lld";
 "play.cards.mystery" = "En mystisk röst";
 "play.cards.play" = "Spela upp ljudet";
@@ -364,7 +364,7 @@
 "collect.book.empty.title" = "Albumet väntar";
 "collect.book.empty.message" = "Det finns inga ljud att samla på än.";
 "collect.book.first.title" = "Din första vän finns där ute";
-"collect.book.first.message" = "Lyssna på en röst så stämplas den in här.";
+"collect.book.first.message" = "Lyssna på en röst, så får den sin stämpel här.";
 "collect.book.voicesCollected" = "samlade röster";
 "collect.book.overall" = "%1$lld av %2$lld röster samlade";
 "collect.book.progress" = "%1$@, %2$lld av %3$lld samlade";
@@ -383,7 +383,7 @@
 "collect.paywall.promise" = "Engångsköp. Ingen prenumeration. Ingen reklam.";
 "collect.paywall.free" = "Gratis för alla: %1$lld av %2$lld röster, plus kartan, radion, gissningsleken, vändkorten, ljudmixern och ljudalbumet. Inspelningar med CC BY är alltid gratis.";
 "collect.paywall.worldPass" = "Världsbiljetten";
-"collect.paywall.worldPass.detail" = "Låser upp alla låsta röster, i alla världsdelar och ännu längre bort. Extra röster: %lld";
+"collect.paywall.worldPass.detail" = "Låser upp alla låsta röster i alla världsdelar. Extra röster: %lld";
 "collect.paywall.pack" = "%@paketet";
 "collect.paywall.pack.detail" = "Låser upp de låsta rösterna i den här världsdelen. Extra röster: %lld";
 "collect.paywall.worldOnly" = "Röster härifrån ingår i Världsbiljetten.";

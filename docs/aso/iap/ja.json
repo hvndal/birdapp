@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "ワールドパス", "description": "すべての大陸のロックされた声を解放します"},
+  "com.mander.wildear.continent.africa": {"name": "アフリカパック", "description": "アフリカのロックされた声を解放します"},
+  "com.mander.wildear.continent.asia": {"name": "アジアパック", "description": "アジアのロックされた声を解放します"},
+  "com.mander.wildear.continent.europe": {"name": "ヨーロッパパック", "description": "ヨーロッパのロックされた声を解放します"},
+  "com.mander.wildear.continent.northamerica": {"name": "北アメリカパック", "description": "北アメリカのロックされた声を解放します"},
+  "com.mander.wildear.continent.oceania": {"name": "オセアニアパック", "description": "オセアニアのロックされた声を解放します"},
+  "com.mander.wildear.continent.southamerica": {"name": "南アメリカパック", "description": "南アメリカのロックされた声を解放します"},
+  "com.mander.wildear.lantern5": {"name": "霧ランタン5個", "description": "1個で、霧に包まれた国を1つ晴らせます"},
+  "com.mander.wildear.hint10": {"name": "クイズのヒント10個", "description": "1個で、まちがいの選択肢が2つ消えます"}
+}

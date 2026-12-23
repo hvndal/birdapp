@@ -14,10 +14,12 @@ es-MX is the default for 16 Latin American storefronts and an additional languag
 
 ## Fields and differences from es-ES
 
-- Name "WildEar: sonidos y animales": same core words as es-ES, different order.
+- Name "WildEar: sonidos de animales": same as es-ES on purpose. It is the natural phrase, and
+  the two localizations share almost no storefront.
 - Subtitle "Canto de pájaros y naturaleza": "pájaros" reads as more everyday than "aves" in
   Mexico (judgement), so "aves" moves to keywords.
-- Keywords use "trivia" (rather than "quiz"), "pajaritos" and "mundo".
+- Keywords use "trivia" (rather than "quiz"), "pajaritos" and "monos" ("monos" replaced
+  "mundo" on review: a concrete animal with many recordings).
 - Copy uses "Junta", "Arma", "te atoras", "adentro".
 - In-app purchase names keep the app's own terms ("farolillos"), because the app ships a
   single Spanish localization.
@@ -25,7 +27,7 @@ es-MX is the default for 16 Latin American storefronts and an additional languag
 ## Target phrases
 
 sonidos de animales, canto de pajaros, sonidos de aves, sonidos de pajaritos, sonidos de la
-naturaleza, adivina el animal, trivia de animales, animales del mundo, sonidos de granja,
+naturaleza, adivina el animal, trivia de animales, sonidos de monos, sonidos de granja,
 sonidos relajantes, sonidos para dormir
 
 ## Deliberately left out
@@ -36,9 +38,9 @@ sonidos relajantes, sonidos para dormir
 
 ## A/B and later updates to try
 
-- Name "WildEar: sonidos de animales" (exact phrase; same as es-ES).
+- Name "WildEar: sonidos y animales" (the first draft).
 - Subtitle "Cantos, ranas y naturaleza" or "Adivina quién está cantando".
-- Keywords to rotate in: chicharra, perros, gatos, vacas, mapa, radio, selva (only if the
+- Keywords to rotate in: mundo, chicharra, perros, gatos, vacas, mapa, radio, selva (only if the
   final catalog supports it).
 - Screenshot order: critter card first.
 
@@ -54,6 +56,6 @@ sonidos relajantes, sonidos para dormir
   release by searching both spellings.
 - Combining words from name, subtitle and keywords into one phrase is also community
   knowledge (RULES.md section 6).
-- Animal words in keywords (wolves, whales, crickets and so on) were checked against the
-  catalog while it was still being rebuilt. Re-check them against the final catalog.json
-  before submitting, and drop any with no matching recording.
+- Animal words in keywords and descriptions were re-checked against the rebuilt
+  catalog.json on 2026-12-23: each has at least one matching recording. Check again if the
+  catalog changes.

@@ -11,7 +11,7 @@
 "habitat.mammals" = "Bos";
 "habitat.animals" = "Boerenerf";
 "habitat.insects" = "Tuin";
-"habitat.arachnids" = "Webbenhoekje";
+"habitat.arachnids" = "Spinnenhoekje";
 "habitat.frogs" = "Vijver";
 "habitat.ocean" = "Kust";
 "habitat.fantasy" = "Dromenland";
@@ -23,7 +23,7 @@
 "category.arachnids" = "Spinachtigen";
 "category.frogs" = "Kikkers";
 "category.ocean" = "Oceaan";
-"category.fantasy" = "Fantasie";
+"category.fantasy" = "Fantasiewezens";
 
 "tagline.birds" = "Ochtendkoor en nachtroepen";
 "tagline.mammals" = "Huilen, brullen en piepen";
@@ -45,7 +45,7 @@
 
 "level.unmet" = "Nog niet ontmoet";
 "level.heard" = "Gehoord";
-"level.learned" = "Geleerd";
+"level.learned" = "Bekend";
 "level.friend" = "Vriendje";
 
 "mood.any" = "Altijd";
@@ -66,7 +66,7 @@
 "flavor.7" = "Zegt gedag van ergens vlakbij.";
 
 "store.unavailable" = "De winkel is nu even niet beschikbaar. Probeer het straks nog eens.";
-"store.pending" = "Je aankoop wacht op goedkeuring. Zodra die binnen is, komt je aankoop vanzelf.";
+"store.pending" = "Je aankoop wacht op goedkeuring. Zodra die is gegeven, komt je aankoop vanzelf binnen.";
 "store.failed" = "Er ging iets mis met de winkel. Probeer het nog eens.";
 "store.nothingToRestore" = "Er waren geen eerdere aankopen om te herstellen.";
 "store.restored" = "Je aankopen zijn hersteld.";
@@ -134,8 +134,8 @@
 "shell.onboard.listen.title" = "Blijf even luisteren";
 "shell.onboard.listen.text" = "Luister een poosje naar een stem en dat beestje komt in je Geluidenboek.";
 "shell.onboard.fog.title" = "Verdrijf de mist";
-"shell.onboard.fog.text" = "De wereldkaart begint in de mist. Elk beestje dat je leert kennen, helpt de mist op te lossen.";
-"shell.onboard.home.title" = "Waar is jouw thuis?";
+"shell.onboard.fog.text" = "De wereldkaart begint in de mist. Elk beestje dat je leert kennen, helpt de mist te verdrijven.";
+"shell.onboard.home.title" = "Waar ben je thuis?";
 "shell.onboard.home.text" = "Je thuisland is vanaf het begin mistvrij. Kiezen hoeft niet en je keuze blijft op je apparaat.";
 "shell.onboard.home.choose" = "Kies een land";
 "shell.onboard.home.hint" = "Opent de lijst met landen";
@@ -277,7 +277,7 @@
 "play.title" = "Spelen";
 "play.hub.intro" = "Welk spelletje gaan we doen?";
 "play.hints.balance" = "Pips tips: %lld";
-"play.hints.earn" = "Goede antwoorden tot de volgende tip: %lld";
+"play.hints.earn" = "Goede antwoorden per nieuwe tip: %lld";
 
 /* Guess who */
 "play.quiz.title" = "Raad eens wie";
@@ -298,7 +298,7 @@
 "play.quiz.hintUsed" = "Twee foute antwoorden weggehaald.";
 "play.quiz.next" = "Volgend geluid";
 "play.quiz.empty.title" = "Maak eerst wat meer vriendjes";
-"play.quiz.empty.body" = "Zoveel beestjes moet je nog ontmoeten voor dit spel kan beginnen: %lld. Luister een geluid helemaal af om er een te ontmoeten.";
+"play.quiz.empty.body" = "Zoveel beestjes moet je nog ontmoeten voor dit spel kan beginnen: %lld. Luister helemaal tot het eind naar een geluid om er een te ontmoeten.";
 
 /* Flip cards */
 "play.cards.title" = "Flitskaarten";
@@ -314,7 +314,7 @@
 "play.cards.photoCredit" = "Foto: %1$@ · %2$@";
 "play.cards.loadFailed" = "Dat geluid kon niet laden. Controleer je verbinding en tik op afspelen om het nog eens te proberen.";
 "play.cards.empty.title" = "Maak eerst een vriendje";
-"play.cards.empty.body" = "Op de flitskaarten staan beestjes die je al hebt ontmoet. Luister een geluid helemaal af om er een toe te voegen.";
+"play.cards.empty.body" = "Op de flitskaarten staan beestjes die je al hebt ontmoet. Luister helemaal tot het eind naar een geluid om er een toe te voegen.";
 "play.cards.caughtUp.title" = "Je bent helemaal bij";
 "play.cards.caughtUp.body" = "Er zijn nu geen kaarten aan de beurt. Ze komen vanzelf terug, dus geen haast.";
 "play.cards.done.title" = "Ronde klaar";
@@ -357,8 +357,8 @@
 "collect.card.hint.failed" = "Dat geluid wilde niet laden. Controleer je verbinding en tik op afspelen om het nog eens te proberen.";
 "collect.card.hint.enjoy" = "Geniet van het gezelschap.";
 "collect.card.hint.again" = "Tik om nog eens te luisteren.";
-"collect.card.hint.collect" = "Luister tot het eind om deze stem te verzamelen. Lange opnames tellen na %lld seconden.";
-"collect.card.hint.keepListening" = "Blijf luisteren. Lange opnames tellen na %lld seconden.";
+"collect.card.hint.collect" = "Luister tot het eind om deze stem te verzamelen. Lange opnames tellen mee na %lld seconden.";
+"collect.card.hint.keepListening" = "Blijf luisteren. Lange opnames tellen mee na %lld seconden.";
 
 /* Sound Book and passport */
 "collect.book.title" = "Geluidenboek";
@@ -385,14 +385,14 @@
 "collect.paywall.promise" = "Eenmalige aankoop. Geen abonnement. Geen reclame.";
 "collect.paywall.free" = "Gratis voor iedereen: %1$lld van %2$lld stemmen, plus de kaart, radio, quiz, flitskaarten, geluidsmixer en het Geluidenboek. Opnames met CC BY zijn altijd gratis.";
 "collect.paywall.worldPass" = "Wereldpas";
-"collect.paywall.worldPass.detail" = "Ontgrendelt alle vergrendelde stemmen, op elk continent en daarbuiten. Extra stemmen: %lld";
+"collect.paywall.worldPass.detail" = "Ontgrendelt alle vergrendelde stemmen op elk continent. Extra stemmen: %lld";
 "collect.paywall.pack" = "%@-pakket";
 "collect.paywall.pack.detail" = "Ontgrendelt de vergrendelde stemmen van dit continent. Extra stemmen: %lld";
 "collect.paywall.worldOnly" = "Stemmen van hier krijg je met de Wereldpas.";
 "collect.paywall.lanterns" = "Mistlantaarns ×%lld";
-"collect.paywall.lanterns.detail" = "Elke lantaarn verdrijft de mist boven één land. Ook te verdienen door te spelen: nieuwe beestjes per gratis lantaarn: %1$lld. Je hebt er: %2$lld.";
+"collect.paywall.lanterns.detail" = "Elke lantaarn verdrijft de mist boven één land. Je kunt ze ook verdienen door te spelen (nieuwe beestjes per gratis lantaarn: %1$lld). Je hebt er: %2$lld.";
 "collect.paywall.hints" = "Pips tips ×%lld";
-"collect.paywall.hints.detail" = "Elke tip haalt in de quiz twee foute antwoorden weg. Ook te verdienen door te spelen: goede antwoorden per gratis tip: %1$lld. Je hebt er: %2$lld.";
+"collect.paywall.hints.detail" = "Elke tip haalt in de quiz twee foute antwoorden weg. Je kunt ze ook verdienen door te spelen (goede antwoorden per gratis tip: %1$lld). Je hebt er: %2$lld.";
 "collect.paywall.pricePlaceholder" = "Prijs niet beschikbaar";
 "collect.paywall.buy" = "%1$@ kopen voor %2$@";
 "collect.paywall.buyNoPrice" = "%@ kopen";
@@ -414,7 +414,7 @@
 "collect.credits.photoSourceFor" = "Bron van de foto van %@";
 "collect.credits.photoLicenceFor" = "Licentievoorwaarden voor de foto van %@";
 "collect.credits.map" = "Kaart";
-"collect.credits.map.text" = "Landvormen van Natural Earth (publiek domein).";
+"collect.credits.map.text" = "Landcontouren van Natural Earth (publiek domein).";
 "collect.credits.fonts" = "Lettertypen";
 "collect.credits.fonts.text" = "Sniglet en Quicksand worden gebruikt onder de SIL Open Font License.";
 "collect.credits.fontLicence" = "Licentie van %@";

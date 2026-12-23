@@ -11,7 +11,7 @@
 "habitat.mammals" = "Forêt";
 "habitat.animals" = "Ferme";
 "habitat.insects" = "Jardin";
-"habitat.arachnids" = "Coin des toiles";
+"habitat.arachnids" = "Coin des araignées";
 "habitat.frogs" = "Mare";
 "habitat.ocean" = "Rivage";
 "habitat.fantasy" = "Pays des rêves";
@@ -25,12 +25,12 @@
 "category.ocean" = "Océan";
 "category.fantasy" = "Fantastique";
 
-"tagline.birds" = "Concerts de l’aube et cris de nuit";
+"tagline.birds" = "Concerts de l’aube et cris nocturnes";
 "tagline.mammals" = "Hurlements, rugissements et couinements";
 "tagline.animals" = "La ferme, la maison et les copains";
 "tagline.insects" = "Ça bourdonne et ça stridule";
 "tagline.arachnids" = "Huit pattes, des sons rares";
-"tagline.frogs" = "Coâ coâ et petits sifflets";
+"tagline.frogs" = "Coâ coâ et petits sifflements";
 "tagline.ocean" = "Baleines, phoques et éclaboussures";
 "tagline.fantasy" = "Dragons et créatures inventées";
 
@@ -59,7 +59,7 @@
 "flavor.0" = "On dirait un après-midi tout endormi.";
 "flavor.1" = "Se trouve formidable aujourd’hui.";
 "flavor.2" = "Aimerait que tu tendes bien l’oreille.";
-"flavor.3" = "A quelque chose d’important à dire.";
+"flavor.3" = "Tient à te dire quelque chose d’important.";
 "flavor.4" = "Fredonne à son propre rythme.";
 "flavor.5" = "Un peu de timidité, puis de la voix !";
 "flavor.6" = "Devrait sûrement déjà dormir.";
@@ -102,11 +102,11 @@
 "shell.pip.excited" = "Pip, fou de joie";
 
 "shell.greeting.morning" = "Bonjour";
-"shell.greeting.afternoon" = "Bon après-midi";
+"shell.greeting.afternoon" = "Bonjour";
 "shell.greeting.evening" = "Bonsoir";
 "shell.home.subtitle" = "Qui allons-nous écouter aujourd’hui ?";
-"shell.visitor.title" = "La visite du jour";
-"shell.visitor.a11y" = "La visite du jour : %1$@. %2$@";
+"shell.visitor.title" = "L’invité du jour";
+"shell.visitor.a11y" = "L’invité du jour : %1$@. %2$@";
 "shell.habitat.a11y" = "%1$@, %2$@";
 "shell.progress.of" = "%1$lld sur %2$lld";
 "shell.progress.collected" = "%1$lld sur %2$lld dans ta collection";
@@ -116,7 +116,7 @@
 "shell.pass.owned" = "Le Pass Monde est à toi";
 
 "shell.habitat.subtitle" = "%1$@ : %2$@";
-"shell.habitat.failed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche lecture pour réessayer.";
+"shell.habitat.failed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche « Lecture » pour réessayer.";
 "shell.habitat.empty.title" = "Côté %@, tout est calme";
 "shell.habitat.empty.text" = "Personne n’a encore emménagé. En attendant, Pip fait une petite sieste.";
 "shell.row.a11y" = "%1$@, %2$@";
@@ -130,13 +130,13 @@
 "shell.onboard.next" = "Suivant";
 "shell.onboard.start" = "Commencer";
 "shell.onboard.meet.title" = "Voici Pip";
-"shell.onboard.meet.text" = "Pip adore écouter. Ensemble, vous allez découvrir qui chante, bourdonne et barbote là-dehors.";
+"shell.onboard.meet.text" = "Pip adore écouter. Avec lui, tu vas découvrir qui chante, bourdonne et barbote dans la nature.";
 "shell.onboard.listen.title" = "Prends le temps d’écouter";
 "shell.onboard.listen.text" = "Écoute une voix un petit moment et la bestiole rejoint ton Carnet sonore.";
 "shell.onboard.fog.title" = "Chasse la brume";
 "shell.onboard.fog.text" = "Au début, la carte du monde est dans la brume. Chaque bestiole rencontrée aide à la dissiper.";
 "shell.onboard.home.title" = "Où habites-tu ?";
-"shell.onboard.home.text" = "Ton pays est dégagé dès le départ. C’est facultatif et cela reste sur ton appareil.";
+"shell.onboard.home.text" = "Dès le départ, il n’y a pas de brume sur ton pays. C’est facultatif et cela reste sur ton appareil.";
 "shell.onboard.home.choose" = "Choisir un pays";
 "shell.onboard.home.hint" = "Ouvre la liste des pays";
 
@@ -150,7 +150,7 @@
 "shell.settings.home.footer" = "Sur la carte, ton pays est toujours dégagé.";
 "shell.settings.purchases" = "Achats";
 "shell.settings.restore" = "Restaurer les achats";
-"shell.settings.purchases.footer" = "Uniquement des achats uniques. Pas d’abonnement.";
+"shell.settings.purchases.footer" = "Uniquement des achats ponctuels. Aucun abonnement.";
 "shell.settings.about" = "À propos";
 "shell.settings.credits" = "Crédits et licences";
 "shell.settings.privacy" = "Confidentialité";
@@ -185,9 +185,9 @@
 "map.progress" = "Rencontres : %1$lld sur %2$lld";
 "map.noCritters" = "Aucune voix d’ici pour le moment.";
 "map.fog.home" = "Chez toi. Ici, le ciel est toujours dégagé.";
-"map.fog.clear" = "Cette terre est dégagée.";
+"map.fog.clear" = "Ces terres sont dégagées.";
 "map.fog.thin" = "La brume se lève. Rencontre d’autres voix d’ici pour la dissiper.";
-"map.fog.thick" = "Cette terre est dans la brume. Rencontre une voix d’ici ou allume une Lanterne des brumes.";
+"map.fog.thick" = "Ces terres sont dans la brume. Rencontre une voix d’ici ou allume une Lanterne des brumes.";
 "map.state.clear" = "Dégagé";
 "map.state.thin" = "La brume se lève";
 "map.state.fog" = "Dans la brume";
@@ -213,7 +213,7 @@
 "map.dreamland.hint" = "Quelque chose dort dans la brume. Rencontre %1$lld bestioles pour le découvrir. Déjà rencontrées : %2$lld";
 "map.dreamland.found" = "Une île cachée, peuplée de créatures imaginaires.";
 "map.ok" = "OK";
-"map.fog.quiet" = "Cette terre est dans la brume. Rencontre d’autres voix de son continent ou allume une Lanterne des brumes.";
+"map.fog.quiet" = "Ces terres sont dans la brume. Rencontre d’autres voix de leur continent ou allume une Lanterne des brumes.";
 
 /* ===== Radio and mixer ===== */
 
@@ -242,12 +242,12 @@
 "radio.recordingBy" = "Enregistrement de %1$@ · %2$@";
 "radio.photoBy" = "Photo de %1$@ · %2$@";
 "radio.openCard" = "Ouvrir la fiche et les crédits";
-"radio.loadFailed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche lecture pour réessayer.";
+"radio.loadFailed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche « Lecture » pour réessayer.";
 "radio.few.title" = "Cette station est bien calme";
 "radio.few.body" = "Une station a besoin d’au moins %lld voix. Essaie une autre ambiance ou une autre station.";
-"radio.few.locked" = "Certaines voix d’ici font partie d’un déblocage à achat unique.";
-"radio.unlock" = "Voir les déblocages";
-"radio.sleep" = "Minuterie de sommeil";
+"radio.few.locked" = "Certaines voix d’ici se débloquent avec un achat unique.";
+"radio.unlock" = "Voir comment débloquer";
+"radio.sleep" = "Minuterie d’arrêt";
 "radio.sleep.off" = "Aucune";
 "radio.sleep.minutes" = "%lld min";
 
@@ -283,7 +283,7 @@
 "play.quiz.title" = "Qui chante ?";
 "play.quiz.subtitle" = "Écoute, puis choisis le nom.";
 "play.quiz.who" = "Qui ça peut bien être ?";
-"play.quiz.right" = "Tu connais cette voix ! C’est bien : %@.";
+"play.quiz.right" = "Tu connais cette voix ! C’est : %@.";
 "play.quiz.wrong" = "Bien essayé ! C’était : %@.";
 "play.quiz.score" = "Trouvés : %1$lld sur %2$lld";
 "play.quiz.playMystery" = "Écouter le son mystère";
@@ -312,8 +312,8 @@
 "play.cards.knew" = "Je savais";
 "play.cards.learning" = "J’apprends encore";
 "play.cards.photoCredit" = "Photo : %1$@ · %2$@";
-"play.cards.loadFailed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche lecture pour réessayer.";
-"play.cards.empty.title" = "D’abord, un premier ami";
+"play.cards.loadFailed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche « Lecture » pour réessayer.";
+"play.cards.empty.title" = "Rencontre d’abord un ami";
 "play.cards.empty.body" = "Les cartes utilisent les bestioles que tu as déjà rencontrées. Écoute un son jusqu’au bout pour en ajouter une.";
 "play.cards.caughtUp.title" = "Tout est à jour";
 "play.cards.caughtUp.body" = "Aucune carte à revoir pour l’instant. Elles reviennent toutes seules, rien ne presse.";
@@ -354,7 +354,7 @@
 "collect.card.unlock" = "Débloquer";
 "collect.card.hint.lockedPack" = "Cette voix est incluse dans le Pass Monde ou dans le pack de son continent.";
 "collect.card.hint.lockedWorld" = "Cette voix est incluse dans le Pass Monde.";
-"collect.card.hint.failed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche lecture pour réessayer.";
+"collect.card.hint.failed" = "Ce son n’a pas pu se charger. Vérifie ta connexion et touche « Lecture » pour réessayer.";
 "collect.card.hint.enjoy" = "Profite de la compagnie.";
 "collect.card.hint.again" = "Touche pour réécouter.";
 "collect.card.hint.collect" = "Écoute jusqu’au bout pour collectionner cette voix. Les longs enregistrements comptent après %lld secondes.";
@@ -381,32 +381,32 @@
 
 /* Paywall */
 "collect.paywall.title" = "Débloquer plus de voix";
-"collect.paywall.headline" = "Écoute encore plus la nature";
+"collect.paywall.headline" = "Encore plus de voix sauvages";
 "collect.paywall.promise" = "Achat unique. Sans abonnement. Sans pub.";
-"collect.paywall.free" = "Gratuit pour tout le monde : %1$lld voix sur %2$lld, plus la carte, la radio, le quiz, les cartes à retourner, le mélangeur de sons et le Carnet sonore. Les enregistrements CC BY sont toujours gratuits.";
+"collect.paywall.free" = "Gratuit pour tout le monde : %1$lld voix sur %2$lld, ainsi que la carte, la radio, le quiz, les cartes à retourner, le mélangeur de sons et le Carnet sonore. Les enregistrements CC BY sont toujours gratuits.";
 "collect.paywall.worldPass" = "Pass Monde";
-"collect.paywall.worldPass.detail" = "Débloque toutes les voix payantes, sur tous les continents et au-delà. Voix en plus : %lld";
+"collect.paywall.worldPass.detail" = "Débloque toutes les voix payantes, sur tous les continents. Voix en plus : %lld";
 "collect.paywall.pack" = "Pack %@";
 "collect.paywall.pack.detail" = "Débloque les voix payantes de ce continent. Voix en plus : %lld";
 "collect.paywall.worldOnly" = "Les voix d’ici sont incluses dans le Pass Monde.";
 "collect.paywall.lanterns" = "Lanternes des brumes ×%lld";
-"collect.paywall.lanterns.detail" = "Chaque lanterne dissipe la brume sur un pays. On en gagne aussi en jouant : nouvelles bestioles pour une lanterne gratuite : %1$lld. Tu en as : %2$lld.";
+"collect.paywall.lanterns.detail" = "Chaque lanterne dissipe la brume sur un pays. On en gagne aussi en jouant : une lanterne gratuite toutes les %1$lld nouvelles bestioles. Tu en as : %2$lld.";
 "collect.paywall.hints" = "Indices de Pip ×%lld";
-"collect.paywall.hints.detail" = "Chacun retire deux mauvaises réponses au quiz. On en gagne aussi en jouant : bonnes réponses pour un indice gratuit : %1$lld. Tu en as : %2$lld.";
+"collect.paywall.hints.detail" = "Chacun retire deux mauvaises réponses au quiz. On en gagne aussi en jouant : un indice gratuit toutes les %1$lld bonnes réponses. Tu en as : %2$lld.";
 "collect.paywall.pricePlaceholder" = "Prix indisponible";
 "collect.paywall.buy" = "Acheter %1$@ pour %2$@";
 "collect.paywall.buyNoPrice" = "Acheter %@";
 "collect.paywall.owned" = "Déjà à toi";
 "collect.paywall.included" = "Inclus dans ton Pass Monde";
 "collect.paywall.restore" = "Restaurer les achats";
-"collect.paywall.footnote" = "Le Pass Monde et les packs continent s’achètent une seule fois et peuvent être restaurés. Les lanternes et les indices s’utilisent au fil du jeu. Rien n’est aléatoire.";
+"collect.paywall.footnote" = "Le Pass Monde et les packs de continent s’achètent une seule fois et peuvent être restaurés. Les lanternes et les indices sont consommés au fil du jeu. Rien n’est aléatoire.";
 
 /* Credits */
 "collect.credits.title" = "Crédits";
-"collect.credits.intro" = "Chaque son et chaque photo de WildEar est dans le domaine public, sous CC0 ou sous CC BY. Merci aux personnes qui les ont partagés. Les photos peuvent être recadrées pour s’ajuster.";
+"collect.credits.intro" = "Chaque son et chaque photo de WildEar est dans le domaine public ou sous licence CC0 ou CC BY. Merci aux personnes qui les ont partagés. Les photos peuvent être recadrées pour s’adapter à l’affichage.";
 "collect.credits.mystery" = "Les bestioles que tu n’as pas encore rencontrées restent un mystère ici aussi.";
 "collect.credits.showTitle" = "Afficher le titre original (il peut révéler le nom)";
-"collect.credits.search" = "Rechercher noms et auteurs";
+"collect.credits.search" = "Rechercher un nom ou un auteur";
 "collect.credits.noMatches" = "Aucun résultat.";
 "collect.credits.section" = "%1$@ : %2$@";
 "collect.credits.licenceFor" = "Conditions de la licence : %@";
@@ -416,6 +416,6 @@
 "collect.credits.map" = "Carte";
 "collect.credits.map.text" = "Contours des pays issus de Natural Earth (domaine public).";
 "collect.credits.fonts" = "Polices";
-"collect.credits.fonts.text" = "Les polices Sniglet et Quicksand sont utilisées selon la SIL Open Font License.";
+"collect.credits.fonts.text" = "Les polices Sniglet et Quicksand sont utilisées sous la licence SIL Open Font License.";
 "collect.credits.fontLicence" = "Licence %@";
 "collect.credits.fontMissing" = "Impossible d’ouvrir le texte de la licence. La SIL Open Font License est aussi disponible sur openfontlicense.org.";

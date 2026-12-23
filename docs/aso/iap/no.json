@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "Verdensbilletten", "description": "Alle låste stemmer, i alle verdensdeler"},
+  "com.mander.wildear.continent.africa": {"name": "Afrika-pakken", "description": "Åpner de låste stemmene i Afrika"},
+  "com.mander.wildear.continent.asia": {"name": "Asia-pakken", "description": "Åpner de låste stemmene i Asia"},
+  "com.mander.wildear.continent.europe": {"name": "Europa-pakken", "description": "Åpner de låste stemmene i Europa"},
+  "com.mander.wildear.continent.northamerica": {"name": "Nord-Amerika-pakken", "description": "Åpner de låste stemmene i Nord-Amerika"},
+  "com.mander.wildear.continent.oceania": {"name": "Oseania-pakken", "description": "Åpner de låste stemmene i Oseania"},
+  "com.mander.wildear.continent.southamerica": {"name": "Sør-Amerika-pakken", "description": "Åpner de låste stemmene i Sør-Amerika"},
+  "com.mander.wildear.lantern5": {"name": "5 tåkelykter", "description": "Hver lykt fjerner tåka over ett land"},
+  "com.mander.wildear.hint10": {"name": "10 quizhint", "description": "Hvert hint fjerner to gale svar"}
+}

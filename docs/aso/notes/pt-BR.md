@@ -20,6 +20,8 @@ pt-BR is the default in Brazil and an additional language in the US (RULES.md se
 - Keywords: Brazilian everyday words ("bichos", "passarinho", "sapos", "cigarra", "fazenda").
   "passarinho" is kept beside "pássaros" from the subtitle because diminutives are common in
   speech (judgement, unverified for search).
+- "sabia" replaced "radio" on review (same bytes): the catalog has sabia-laranjeira, a bird
+  Brazilians name, and a bare "radio" search is likely to mean FM radio apps.
 
 ## Target phrases
 
@@ -31,14 +33,15 @@ relaxantes, sons para dormir
 
 - "para criancas" and baby terms: not in the Kids category.
 - Identification words: the app does not identify anything.
-- Names of Brazilian birds or biomes: not checked against the final catalog.
+- Biome names, and Brazilian birds other than "sabia": no room. "bem-te-vi", "tucano" and
+  "bugio" have matching recordings and can be rotated in.
 - "gratis" and other apps' names.
 
 ## A/B and later updates to try
 
 - Name "WildEar: sons de animais" (cleaner) with "quiz" moved to keywords.
 - Subtitle "Sons da natureza e pássaros" or "Adivinhe quem está cantando".
-- Keywords to rotate in: cachorro, gato, lobos, mapa, mundo, floresta, coruja (only if the
+- Keywords to rotate in: radio, cachorro, gato, lobos, mapa, mundo, floresta, coruja, bem-te-vi, bugio (only if the
   final catalog supports them).
 - Screenshot order: guess-who first.
 
@@ -54,6 +57,6 @@ relaxantes, sons para dormir
   release by searching both spellings.
 - Combining words from name, subtitle and keywords into one phrase is also community
   knowledge (RULES.md section 6).
-- Animal words in keywords (wolves, whales, crickets and so on) were checked against the
-  catalog while it was still being rebuilt. Re-check them against the final catalog.json
-  before submitting, and drop any with no matching recording.
+- Animal words in keywords and descriptions were re-checked against the rebuilt
+  catalog.json on 2026-12-23: each has at least one matching recording. Check again if the
+  catalog changes.

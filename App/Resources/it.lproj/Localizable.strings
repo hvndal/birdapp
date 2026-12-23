@@ -11,7 +11,7 @@
 "habitat.mammals" = "Bosco";
 "habitat.animals" = "Fattoria";
 "habitat.insects" = "Giardino";
-"habitat.arachnids" = "Angolo ragnatele";
+"habitat.arachnids" = "Angolo delle ragnatele";
 "habitat.frogs" = "Stagno";
 "habitat.ocean" = "Riva";
 "habitat.fantasy" = "Paese dei sogni";
@@ -30,7 +30,7 @@
 "tagline.animals" = "Fattoria, casa e amici";
 "tagline.insects" = "Ronzii, cri cri e brusii";
 "tagline.arachnids" = "Otto zampe, suoni rari";
-"tagline.frogs" = "Cra cra e fischietti";
+"tagline.frogs" = "Cra cra e piccoli fischi";
 "tagline.ocean" = "Balene, foche e spruzzi";
 "tagline.fantasy" = "Draghi e creature inventate";
 
@@ -43,12 +43,12 @@
 "continent.ocean" = "Mare aperto";
 "continent.dreamland" = "Paese dei sogni";
 
-"level.unmet" = "Mai incontrato";
+"level.unmet" = "Non ancora incontrato";
 "level.heard" = "Ascoltato";
 "level.learned" = "Conosciuto";
 "level.friend" = "Amico";
 
-"mood.any" = "Sempre";
+"mood.any" = "A ogni ora";
 "mood.dawn" = "Alba";
 "mood.night" = "Notte";
 
@@ -56,7 +56,7 @@
 "time.day" = "Giorno";
 "time.night" = "Notte";
 
-"flavor.0" = "Sa di pomeriggio sonnacchioso.";
+"flavor.0" = "Sembra un pomeriggio sonnacchioso.";
 "flavor.1" = "Oggi si piace un sacco.";
 "flavor.2" = "Ti chiede di ascoltare bene.";
 "flavor.3" = "Ha qualcosa di importante da dire.";
@@ -136,7 +136,7 @@
 "shell.onboard.fog.title" = "Dirada la nebbia";
 "shell.onboard.fog.text" = "All’inizio la mappa del mondo è avvolta nella nebbia. Ogni animaletto che incontri aiuta a diradarla.";
 "shell.onboard.home.title" = "Dove abiti?";
-"shell.onboard.home.text" = "Il tuo Paese parte già senza nebbia. È facoltativo e resta sul tuo dispositivo.";
+"shell.onboard.home.text" = "Il tuo Paese è libero dalla nebbia fin dall’inizio. È facoltativo e resta sul tuo dispositivo.";
 "shell.onboard.home.choose" = "Scegli un Paese";
 "shell.onboard.home.hint" = "Apre l’elenco dei Paesi";
 
@@ -162,7 +162,7 @@
 "shell.wallet.hints" = "Indizi del quiz";
 "shell.wallet.hints.earn" = "Ognuno elimina due risposte sbagliate. Ne guadagni uno ogni %lld risposte esatte.";
 "shell.wallet.footer" = "Entrambi si guadagnano semplicemente giocando.";
-"shell.wallet.more" = "Altre lanterne e indizi";
+"shell.wallet.more" = "Ottieni altre lanterne e indizi";
 
 /* ===== Map: the Explore tab ===== */
 
@@ -246,7 +246,7 @@
 "radio.few.title" = "Questa stazione è molto silenziosa";
 "radio.few.body" = "Per una stazione servono almeno %lld voci. Prova un’altra atmosfera o stazione.";
 "radio.few.locked" = "Alcune voci di qui si sbloccano con un acquisto una tantum.";
-"radio.unlock" = "Vedi gli sblocchi";
+"radio.unlock" = "Vedi come sbloccare";
 "radio.sleep" = "Timer di spegnimento";
 "radio.sleep.off" = "No";
 "radio.sleep.minutes" = "%lld min";
@@ -283,7 +283,7 @@
 "play.quiz.title" = "Chi canta?";
 "play.quiz.subtitle" = "Ascolta, poi scegli il nome.";
 "play.quiz.who" = "Chi sarà mai?";
-"play.quiz.right" = "Conosci questa voce! È proprio: %@.";
+"play.quiz.right" = "Conosci questa voce! Si tratta di: %@.";
 "play.quiz.wrong" = "Bel tentativo! Era: %@.";
 "play.quiz.score" = "Indovinati: %1$lld su %2$lld";
 "play.quiz.playMystery" = "Ascolta il suono misterioso";
@@ -381,29 +381,29 @@
 
 /* Paywall */
 "collect.paywall.title" = "Sblocca altre voci";
-"collect.paywall.headline" = "Ascolta ancora più natura";
+"collect.paywall.headline" = "Ancora più voci della natura";
 "collect.paywall.promise" = "Acquisto una tantum. Niente abbonamenti. Niente pubblicità.";
 "collect.paywall.free" = "Gratis per tutti: %1$lld voci su %2$lld, più la mappa, la radio, il quiz, le carte da girare, il mixer dei suoni e l’Album dei suoni. Le registrazioni CC BY sono sempre gratuite.";
 "collect.paywall.worldPass" = "Pass Mondo";
-"collect.paywall.worldPass.detail" = "Sblocca tutte le voci a pagamento, in ogni continente e oltre. Voci in più: %lld";
+"collect.paywall.worldPass.detail" = "Sblocca tutte le voci a pagamento, in ogni continente. Voci in più: %lld";
 "collect.paywall.pack" = "Pacchetto %@";
 "collect.paywall.pack.detail" = "Sblocca le voci a pagamento di questo continente. Voci in più: %lld";
 "collect.paywall.worldOnly" = "Le voci di qui sono incluse nel Pass Mondo.";
 "collect.paywall.lanterns" = "Lanterne scaccianebbia ×%lld";
-"collect.paywall.lanterns.detail" = "Ogni lanterna libera un Paese dalla nebbia. Si guadagnano anche giocando: nuovi animaletti per una lanterna gratis: %1$lld. Ne hai: %2$lld.";
+"collect.paywall.lanterns.detail" = "Ogni lanterna libera un Paese dalla nebbia. Si guadagnano anche giocando: una lanterna gratis ogni %1$lld nuovi animaletti. Ne hai: %2$lld.";
 "collect.paywall.hints" = "Indizi di Pip ×%lld";
-"collect.paywall.hints.detail" = "Ognuno elimina due risposte sbagliate nel quiz. Si guadagnano anche giocando: risposte esatte per un indizio gratis: %1$lld. Ne hai: %2$lld.";
+"collect.paywall.hints.detail" = "Ognuno elimina due risposte sbagliate nel quiz. Si guadagnano anche giocando: un indizio gratis ogni %1$lld risposte esatte. Ne hai: %2$lld.";
 "collect.paywall.pricePlaceholder" = "Prezzo non disponibile";
 "collect.paywall.buy" = "Acquista %1$@ a %2$@";
 "collect.paywall.buyNoPrice" = "Acquista %@";
 "collect.paywall.owned" = "Acquistato";
 "collect.paywall.included" = "Incluso nel tuo Pass Mondo";
 "collect.paywall.restore" = "Ripristina acquisti";
-"collect.paywall.footnote" = "Il Pass Mondo e i pacchetti continente si comprano una volta sola e si possono ripristinare. Lanterne e indizi si consumano giocando. Niente è casuale.";
+"collect.paywall.footnote" = "Il Pass Mondo e i pacchetti dei continenti si comprano una volta sola e si possono ripristinare. Lanterne e indizi si consumano giocando. Niente è casuale.";
 
 /* Credits */
 "collect.credits.title" = "Crediti";
-"collect.credits.intro" = "Ogni suono e ogni foto di WildEar è di pubblico dominio, CC0 o CC BY. Grazie a chi li ha condivisi. Le foto possono essere ritagliate per adattarsi.";
+"collect.credits.intro" = "Ogni suono e ogni foto di WildEar è di pubblico dominio o con licenza CC0 o CC BY. Grazie a chi li ha condivisi. Le foto possono essere ritagliate per adattarsi allo schermo.";
 "collect.credits.mystery" = "Gli animaletti che non hai ancora incontrato restano un mistero anche qui.";
 "collect.credits.showTitle" = "Mostra il titolo originale (potrebbe svelare il nome)";
 "collect.credits.search" = "Cerca nomi e autori";
@@ -416,6 +416,6 @@
 "collect.credits.map" = "Mappa";
 "collect.credits.map.text" = "Sagome dei Paesi da Natural Earth (pubblico dominio).";
 "collect.credits.fonts" = "Caratteri";
-"collect.credits.fonts.text" = "I caratteri Sniglet e Quicksand sono usati secondo la SIL Open Font License.";
+"collect.credits.fonts.text" = "I caratteri Sniglet e Quicksand sono usati con licenza SIL Open Font License.";
 "collect.credits.fontLicence" = "Licenza %@";
 "collect.credits.fontMissing" = "Non è stato possibile aprire il testo della licenza. La SIL Open Font License è disponibile anche su openfontlicense.org.";

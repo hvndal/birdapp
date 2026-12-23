@@ -59,7 +59,8 @@ keywords change with a new version, so compare them release by release, one chan
 
 ## Check before submitting
 
-- "Frösche" and "Wale" assume the final catalog has frog and whale recordings in this build.
+- "Frösche" and "Wale": the catalog read on 2026-12-23 has frog and whale recordings. Recheck if
+  it is rebuilt.
 - If a screenshot shows a locked voice or the paywall, its caption must say a purchase is needed.
   Captions 4 and 6 carry the purchase wording.
 - Radio and mixer are set to keep playing with the screen off (`project.yml`). The listing does

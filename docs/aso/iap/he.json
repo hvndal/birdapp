@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "כרטיס עולמי", "description": "כל הקולות הנעולים, בכל היבשות"},
+  "com.mander.wildear.continent.africa": {"name": "חבילת אפריקה", "description": "פותחת את הקולות הנעולים באפריקה"},
+  "com.mander.wildear.continent.asia": {"name": "חבילת אסיה", "description": "פותחת את הקולות הנעולים באסיה"},
+  "com.mander.wildear.continent.europe": {"name": "חבילת אירופה", "description": "פותחת את הקולות הנעולים באירופה"},
+  "com.mander.wildear.continent.northamerica": {"name": "חבילת צפון אמריקה", "description": "פותחת את הקולות הנעולים בצפון אמריקה"},
+  "com.mander.wildear.continent.oceania": {"name": "חבילת אוקיאניה", "description": "פותחת את הקולות הנעולים באוקיאניה"},
+  "com.mander.wildear.continent.southamerica": {"name": "חבילת דרום אמריקה", "description": "פותחת את הקולות הנעולים בדרום אמריקה"},
+  "com.mander.wildear.lantern5": {"name": "5 פנסי ערפל", "description": "כל פנס מפזר את הערפל ממדינה אחת"},
+  "com.mander.wildear.hint10": {"name": "10 רמזים לחידון", "description": "כל רמז מסיר שתי תשובות שגויות"}
+}

@@ -21,7 +21,7 @@
 "category.arachnids" = "Spindlere";
 "category.frogs" = "Frøer";
 "category.ocean" = "Hav";
-"category.fantasy" = "Fantasi";
+"category.fantasy" = "Fabeldyr";
 
 "tagline.birds" = "Morgenkor og natlige kald";
 "tagline.mammals" = "Hyl, brøl og piv";
@@ -91,7 +91,7 @@
 "shell.card.hint" = "Åbner dyrets kort";
 
 "shell.celebrate.title" = "En ny ven!";
-"shell.celebrate.stamped" = "Stemplet ind i dit lydalbum.";
+"shell.celebrate.stamped" = "Nyt stempel i dit lydalbum.";
 "shell.celebrate.dismiss" = "Hvor dejligt";
 "shell.celebrate.announce" = "Ny ven i samlingen: %@";
 "shell.pip.happy" = "Pip ser glad ud";
@@ -107,7 +107,7 @@
 "shell.visitor.a11y" = "Dagens gæst: %1$@. %2$@";
 "shell.habitat.a11y" = "%1$@, %2$@";
 "shell.progress.of" = "%1$lld af %2$lld";
-"shell.progress.collected" = "%1$lld af %2$lld samlet";
+"shell.progress.collected" = "%1$lld af %2$lld indsamlet";
 
 "shell.pass.title" = "Verdenspas";
 "shell.pass.subtitle" = "Ét køb åbner alle låste stemmer på alle kontinenter.";
@@ -239,7 +239,7 @@
 "radio.timeOfDay" = "Tidspunkt: %@";
 "radio.recordingBy" = "Optagelse: %1$@ · %2$@";
 "radio.photoBy" = "Foto: %1$@ · %2$@";
-"radio.openCard" = "Åbn kort og krediteringer";
+"radio.openCard" = "Åbn dyrets kort og krediteringer";
 "radio.loadFailed" = "Lyden kunne ikke indlæses. Tjek din forbindelse, og tryk på afspil for at prøve igen.";
 "radio.few.title" = "Der er meget stille på denne station";
 "radio.few.body" = "En station skal have mindst %lld stemmer. Prøv en anden stemning eller station.";
@@ -364,10 +364,10 @@
 "collect.book.empty.title" = "Albummet venter";
 "collect.book.empty.message" = "Der er ingen lyde at samle endnu.";
 "collect.book.first.title" = "Din første ven venter derude";
-"collect.book.first.message" = "Lyt til en stemme, så bliver den stemplet ind her.";
-"collect.book.voicesCollected" = "samlede stemmer";
-"collect.book.overall" = "%1$lld af %2$lld stemmer samlet";
-"collect.book.progress" = "%1$@, %2$lld af %3$lld samlet";
+"collect.book.first.message" = "Lyt til en stemme, så får den et stempel her.";
+"collect.book.voicesCollected" = "indsamlede stemmer";
+"collect.book.overall" = "%1$lld af %2$lld stemmer indsamlet";
+"collect.book.progress" = "%1$@, %2$lld af %3$lld indsamlet";
 "collect.book.expanded" = "Foldet ud";
 "collect.book.collapsed" = "Foldet sammen";
 "collect.book.tile" = "%1$@, %2$@";
@@ -383,7 +383,7 @@
 "collect.paywall.promise" = "Engangskøb. Intet abonnement. Ingen reklamer.";
 "collect.paywall.free" = "Gratis for alle: %1$lld af %2$lld stemmer samt verdenskortet, radioen, quizzen, vendekortene, lydmikseren og lydalbummet. CC BY-optagelser er altid gratis.";
 "collect.paywall.worldPass" = "Verdenspas";
-"collect.paywall.worldPass.detail" = "Åbner alle låste stemmer på alle kontinenter og mere til. Ekstra stemmer: %lld";
+"collect.paywall.worldPass.detail" = "Åbner alle låste stemmer på alle kontinenter. Ekstra stemmer: %lld";
 "collect.paywall.pack" = "%@-pakke";
 "collect.paywall.pack.detail" = "Åbner de låste stemmer på dette kontinent. Ekstra stemmer: %lld";
 "collect.paywall.worldOnly" = "Stemmer herfra følger med Verdenspasset.";

@@ -88,7 +88,7 @@ struct HomeView: View {
                 }
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .accessibilityHidden(true)
             }
             .foregroundStyle(Color.ink)

@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "Maailmanpassi", "description": "Kaikki lukitut äänet joka mantereelta"},
+  "com.mander.wildear.continent.africa": {"name": "Afrikka-paketti", "description": "Avaa Afrikan lukitut äänet"},
+  "com.mander.wildear.continent.asia": {"name": "Aasia-paketti", "description": "Avaa Aasian lukitut äänet"},
+  "com.mander.wildear.continent.europe": {"name": "Eurooppa-paketti", "description": "Avaa Euroopan lukitut äänet"},
+  "com.mander.wildear.continent.northamerica": {"name": "Pohjois-Amerikka-paketti", "description": "Avaa Pohjois-Amerikan lukitut äänet"},
+  "com.mander.wildear.continent.oceania": {"name": "Oseania-paketti", "description": "Avaa Oseanian lukitut äänet"},
+  "com.mander.wildear.continent.southamerica": {"name": "Etelä-Amerikka-paketti", "description": "Avaa Etelä-Amerikan lukitut äänet"},
+  "com.mander.wildear.lantern5": {"name": "5 sumulyhtyä", "description": "Jokainen hälventää sumun yhdestä maasta"},
+  "com.mander.wildear.hint10": {"name": "10 visavihjettä", "description": "Jokainen poistaa kaksi väärää vastausta"}
+}

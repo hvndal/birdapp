@@ -1,0 +1,11 @@
+{
+  "com.mander.wildear.worldpass": {"name": "World Pass", "description": "Unlocks every locked voice on all continents"},
+  "com.mander.wildear.continent.africa": {"name": "Africa Pack", "description": "Unlocks every locked voice from Africa"},
+  "com.mander.wildear.continent.asia": {"name": "Asia Pack", "description": "Unlocks every locked voice from Asia"},
+  "com.mander.wildear.continent.europe": {"name": "Europe Pack", "description": "Unlocks every locked voice from Europe"},
+  "com.mander.wildear.continent.northamerica": {"name": "North America Pack", "description": "Unlocks every locked voice from North America"},
+  "com.mander.wildear.continent.oceania": {"name": "Oceania Pack", "description": "Unlocks every locked voice from Oceania"},
+  "com.mander.wildear.continent.southamerica": {"name": "South America Pack", "description": "Unlocks every locked voice from South America"},
+  "com.mander.wildear.lantern5": {"name": "5 Fog Lanterns", "description": "Each lantern lifts the mist from a country"},
+  "com.mander.wildear.hint10": {"name": "10 Quiz Hints", "description": "Each one takes away two wrong quiz answers"}
+}

@@ -384,7 +384,7 @@
 "collect.paywall.promise" = "One-time purchase. No subscription. No ads.";
 "collect.paywall.free" = "Free for everyone: %1$lld of %2$lld voices, plus the map, radio, quiz, flip cards, sound mixer and Sound Book. CC BY recordings are always free.";
 "collect.paywall.worldPass" = "World Pass";
-"collect.paywall.worldPass.detail" = "Unlocks every pass voice, on every continent and beyond. Extra voices: %lld";
+"collect.paywall.worldPass.detail" = "Unlocks every pass voice, on every continent. Extra voices: %lld";
 "collect.paywall.pack" = "%@ pack";
 "collect.paywall.pack.detail" = "Unlocks the pass voices of this continent. Extra voices: %lld";
 "collect.paywall.worldOnly" = "Voices from here come with the World Pass.";

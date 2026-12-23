@@ -16,7 +16,8 @@
 - Subtitle "Cantos de aves y naturaleza": covers "cantos de aves" and, with the name,
   "sonidos de la naturaleza".
 - Keywords: quiz intent (adivina, quiz), calm listening (dormir, relajantes), animals the app
-  features, and map, radio.
+  features, and map. "monos" replaced "radio" on review (same bytes): a bare "radio" search is
+  likely to mean FM radio apps.
 
 ## Target phrases
 
@@ -40,7 +41,7 @@ compared release to release, one change at a time.
   keywords and dropping "adivina".
 - Subtitle "Cantos de aves y adivinanzas", moving "naturaleza" into keywords.
 - Name "WildEar: cantos y sonidos".
-- Keywords to rotate in: coleccion, bosque, perros, gatos, vacas, cigarras.
+- Keywords to rotate in: coleccion, bosque, radio, perros, gatos, vacas, cigarras, leones.
 - Screenshot order: guess-who first instead of the map.
 
 ## Data and assumptions
@@ -55,6 +56,6 @@ compared release to release, one change at a time.
   release by searching both spellings.
 - Combining words from name, subtitle and keywords into one phrase is also community
   knowledge (RULES.md section 6).
-- Animal words in keywords (wolves, whales, crickets and so on) were checked against the
-  catalog while it was still being rebuilt. Re-check them against the final catalog.json
-  before submitting, and drop any with no matching recording.
+- Animal words in keywords and descriptions were re-checked against the rebuilt
+  catalog.json on 2026-12-23: each has at least one matching recording. Check again if the
+  catalog changes.

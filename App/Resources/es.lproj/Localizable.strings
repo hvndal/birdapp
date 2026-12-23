@@ -25,7 +25,7 @@
 "category.ocean" = "Océano";
 "category.fantasy" = "Fantasía";
 
-"tagline.birds" = "Coros del alba y cantos nocturnos";
+"tagline.birds" = "Coro del alba y cantos nocturnos";
 "tagline.mammals" = "Aullidos, rugidos y chillidos";
 "tagline.animals" = "Granja, mascotas y amigos";
 "tagline.insects" = "Zumbidos y cri-cri";
@@ -57,7 +57,7 @@
 "time.night" = "Noche";
 
 "flavor.0" = "Suena a tarde de siesta.";
-"flavor.1" = "Hoy no cabe en sí de gozo.";
+"flavor.1" = "Hoy presume de lo lindo.";
 "flavor.2" = "Pide que escuches con atención.";
 "flavor.3" = "Tiene algo importante que decir.";
 "flavor.4" = "Canturrea a su propio ritmo.";
@@ -168,7 +168,7 @@
 
 "map.title" = "Explorar";
 "map.jump" = "Ir a un lugar";
-"map.home" = "Mi casa";
+"map.home" = "Mi hogar";
 "map.list" = "Lista de países";
 "map.list.title" = "Lugares";
 "map.list.elsewhere" = "Otros lugares";
@@ -196,8 +196,8 @@
 "map.lanterns" = "Farolillos de niebla: %lld";
 "map.lanterns.earn" = "También ganas un farolillo por cada %lld animalitos nuevos.";
 "map.lanterns.buy" = "Comprar %1$lld farolillos de niebla por %2$@";
-"map.radio.here" = "Poner radio de aquí";
-"map.radio.continent" = "Poner radio de %@";
+"map.radio.here" = "Poner la radio de aquí";
+"map.radio.continent" = "Poner la radio de %@";
 "map.radio.stop" = "Apagar radio";
 "map.radio.pause" = "Pausar radio";
 "map.radio.resume" = "Reanudar radio";
@@ -310,7 +310,7 @@
 "play.cards.tapToFlip" = "Toca la carta para darle la vuelta";
 "play.cards.flip" = "Ver quién es";
 "play.cards.knew" = "Lo sabía";
-"play.cards.learning" = "Aún aprendo";
+"play.cards.learning" = "Aún aprendiendo";
 "play.cards.photoCredit" = "Foto: %1$@ · %2$@";
 "play.cards.loadFailed" = "No se pudo cargar ese sonido. Revisa tu conexión y toca reproducir para intentarlo otra vez.";
 "play.cards.empty.title" = "Primero haz un amigo";
@@ -385,7 +385,7 @@
 "collect.paywall.promise" = "Pago único. Sin suscripción. Sin anuncios.";
 "collect.paywall.free" = "Gratis para todo el mundo: %1$lld de %2$lld voces, además del mapa, la radio, el juego de adivinar, las cartas de repaso, el mezclador de sonidos y el Álbum de sonidos. Las grabaciones CC BY son siempre gratis.";
 "collect.paywall.worldPass" = "Pase Mundial";
-"collect.paywall.worldPass.detail" = "Desbloquea todas las voces de pago, en todos los continentes y más allá. Voces extra: %lld";
+"collect.paywall.worldPass.detail" = "Desbloquea todas las voces de pago en todos los continentes. Voces extra: %lld";
 "collect.paywall.pack" = "Paquete %@";
 "collect.paywall.pack.detail" = "Desbloquea las voces de pago de este continente. Voces extra: %lld";
 "collect.paywall.worldOnly" = "Las voces de aquí vienen con el Pase Mundial.";
@@ -399,7 +399,7 @@
 "collect.paywall.owned" = "Comprado";
 "collect.paywall.included" = "Incluido en tu Pase Mundial";
 "collect.paywall.restore" = "Restaurar compras";
-"collect.paywall.footnote" = "El Pase Mundial y los paquetes de continentes se compran una sola vez y se pueden restaurar. Los farolillos y las pistas se gastan al jugar. Nada es al azar.";
+"collect.paywall.footnote" = "El Pase Mundial y los paquetes de continentes se compran una sola vez y se pueden restaurar. Los farolillos y las pistas se gastan al jugar. No hay nada al azar.";
 
 /* Credits */
 "collect.credits.title" = "Créditos";

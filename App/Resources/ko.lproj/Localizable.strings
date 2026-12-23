@@ -386,7 +386,7 @@
 "collect.paywall.promise" = "일회성 결제. 구독 없음. 광고 없음.";
 "collect.paywall.free" = "누구나 무료: 목소리 %2$lld개 중 %1$lld개와 지도, 라디오, 퀴즈, 카드 뒤집기, 사운드 믹서, 소리 수첩. CC BY 녹음은 언제나 무료예요.";
 "collect.paywall.worldPass" = "월드 패스";
-"collect.paywall.worldPass.detail" = "모든 대륙과 그 너머의 패스 전용 목소리가 전부 열려요. 추가되는 목소리: %lld";
+"collect.paywall.worldPass.detail" = "모든 대륙의 패스 전용 목소리가 전부 열려요. 추가되는 목소리: %lld";
 "collect.paywall.pack" = "%@ 팩";
 "collect.paywall.pack.detail" = "이 대륙의 패스 전용 목소리가 열려요. 추가되는 목소리: %lld";
 "collect.paywall.worldOnly" = "이곳의 목소리는 월드 패스로 들을 수 있어요.";

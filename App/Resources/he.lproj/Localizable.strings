@@ -384,7 +384,7 @@
 "collect.paywall.promise" = "רכישה חד־פעמית. בלי מנוי. בלי פרסומות.";
 "collect.paywall.free" = "חינם לכולם: %1$lld מתוך %2$lld קולות, וגם המפה, הרדיו, החידון, הכרטיסיות, מיקסר הקולות וספר הצלילים. הקלטות CC BY תמיד חינם.";
 "collect.paywall.worldPass" = "כרטיס עולמי";
-"collect.paywall.worldPass.detail" = "פותח את כל הקולות הנעולים, בכל היבשות וגם מעבר להן. קולות נוספים: %lld";
+"collect.paywall.worldPass.detail" = "פותח את כל הקולות הנעולים, בכל היבשות. קולות נוספים: %lld";
 "collect.paywall.pack" = "חבילת %@";
 "collect.paywall.pack.detail" = "פותחת את הקולות הנעולים של היבשת הזאת. קולות נוספים: %lld";
 "collect.paywall.worldOnly" = "קולות מכאן כלולים בכרטיס העולמי.";

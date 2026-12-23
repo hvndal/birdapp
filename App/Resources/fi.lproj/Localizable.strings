@@ -91,12 +91,12 @@
 "shell.card.hint" = "Avaa otuksen kortin";
 
 "shell.celebrate.title" = "Uusi ystävä!";
-"shell.celebrate.stamped" = "Leimattu äänialbumiisi.";
+"shell.celebrate.stamped" = "Uusi leima äänialbumissasi.";
 "shell.celebrate.dismiss" = "Ihanaa";
 "shell.celebrate.announce" = "Uusi ystävä kokoelmassa: %@";
 "shell.pip.happy" = "Pip näyttää iloiselta";
 "shell.pip.listening" = "Pip kuuntelee tarkkaavaisesti";
-"shell.pip.sleepy" = "Pipiä nukuttaa";
+"shell.pip.sleepy" = "Pip on uninen";
 "shell.pip.excited" = "Pip on aivan innoissaan";
 
 "shell.greeting.morning" = "Hyvää huomenta";
@@ -383,7 +383,7 @@
 "collect.paywall.promise" = "Kertaostos. Ei tilausta. Ei mainoksia.";
 "collect.paywall.free" = "Kaikille maksutta: %1$lld/%2$lld ääntä sekä kartta, radio, tietovisa, kääntökortit, äänimikseri ja äänialbumi. CC BY -äänitykset ovat aina maksuttomia.";
 "collect.paywall.worldPass" = "Maailmanpassi";
-"collect.paywall.worldPass.detail" = "Avaa kaikki lukitut äänet joka mantereelta ja vähän kauempaakin. Lisä-ääniä: %lld";
+"collect.paywall.worldPass.detail" = "Avaa kaikki lukitut äänet joka mantereelta. Lisä-ääniä: %lld";
 "collect.paywall.pack" = "%@-paketti";
 "collect.paywall.pack.detail" = "Avaa tämän mantereen lukitut äänet. Lisä-ääniä: %lld";
 "collect.paywall.worldOnly" = "Täkäläiset äänet sisältyvät Maailmanpassiin.";
@@ -397,7 +397,7 @@
 "collect.paywall.owned" = "Ostettu";
 "collect.paywall.included" = "Sisältyy Maailmanpassiisi";
 "collect.paywall.restore" = "Palauta ostokset";
-"collect.paywall.footnote" = "Maailmanpassi ja mannerpaketit ostetaan kerran, ja ne voi palauttaa. Lyhdyt ja vihjeet kuluvat pelatessa. Mikään ei perustu sattumaan.";
+"collect.paywall.footnote" = "Maailmanpassi ja mannerpaketit ostetaan kerran, ja ne saa takaisin käyttöön Palauta ostokset -toiminnolla. Lyhdyt ja vihjeet kuluvat pelatessa. Mikään ei perustu sattumaan.";
 
 /* Credits */
 "collect.credits.title" = "Tekijätiedot";

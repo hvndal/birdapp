@@ -6,6 +6,6 @@
   "com.mander.wildear.continent.northamerica": {"name": "Nordamerika-Paket", "description": "Alle Stimmen aus Nordamerika freischalten"},
   "com.mander.wildear.continent.oceania": {"name": "Ozeanien-Paket", "description": "Alle Stimmen aus Ozeanien freischalten"},
   "com.mander.wildear.continent.southamerica": {"name": "Südamerika-Paket", "description": "Alle Stimmen aus Südamerika freischalten"},
-  "com.mander.wildear.lantern5": {"name": "5 Nebellaternen", "description": "Jede Laterne lichtet ein Land im Nebel"},
+  "com.mander.wildear.lantern5": {"name": "5 Nebellaternen", "description": "Jede vertreibt den Nebel über einem Land"},
   "com.mander.wildear.hint10": {"name": "10 Quiz-Tipps", "description": "Jeder Tipp streicht zwei falsche Antworten"}
 }

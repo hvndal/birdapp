@@ -1,0 +1,38 @@
+{
+  "com.mander.wildear.worldpass": {
+    "name": "Pass Monde",
+    "description": "Ouvre toutes les voix payantes"
+  },
+  "com.mander.wildear.continent.africa": {
+    "name": "Pack Afrique",
+    "description": "Ouvre les voix payantes d’Afrique"
+  },
+  "com.mander.wildear.continent.asia": {
+    "name": "Pack Asie",
+    "description": "Ouvre les voix payantes d’Asie"
+  },
+  "com.mander.wildear.continent.europe": {
+    "name": "Pack Europe",
+    "description": "Ouvre les voix payantes d’Europe"
+  },
+  "com.mander.wildear.continent.northamerica": {
+    "name": "Pack Amérique du Nord",
+    "description": "Les voix payantes d’Amérique du Nord"
+  },
+  "com.mander.wildear.continent.oceania": {
+    "name": "Pack Océanie",
+    "description": "Ouvre les voix payantes d’Océanie"
+  },
+  "com.mander.wildear.continent.southamerica": {
+    "name": "Pack Amérique du Sud",
+    "description": "Les voix payantes d’Amérique du Sud"
+  },
+  "com.mander.wildear.lantern5": {
+    "name": "5 Lanternes des brumes",
+    "description": "Chacune dégage un pays dans la brume"
+  },
+  "com.mander.wildear.hint10": {
+    "name": "10 indices de Pip",
+    "description": "Chacun retire deux mauvaises réponses"
+  }
+}
