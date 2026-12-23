@@ -64,7 +64,25 @@ GROUPS = {"birds": "Aves", "frogs": "Amphibia", "mammals": "Mammalia",
           "insects": "Insecta", "arachnids": "Arachnida"}
 TARGETS = {"birds": 110, "frogs": 30, "mammals": 22, "insects": 30, "arachnids": 1000}
 # Countries shown region by region get extra birds of their own: code -> (place id, continent, how many).
-SPOTLIGHTS = {"IN": (6681, "asia", 120)}
+SPOTLIGHTS = {
+    "IN": (6681, "asia", 120),
+    "AR": (7190, "south-america", 93),
+    "AU": (6744, "oceania", 44),
+    "BR": (6878, "south-america", 78),
+    "CA": (6712, "north-america", 99),
+    "CN": (6903, "asia", 128),
+    "CO": (7196, "south-america", 126),
+    "DE": (7207, "europe", 118),
+    "ES": (6774, "europe", 122),
+    "FR": (6753, "europe", 125),
+    "GB": (6857, "europe", 102),
+    "IT": (6973, "europe", 118),
+    "JP": (6737, "asia", 114),
+    "MX": (6793, "north-america", 128),
+    "PE": (7513, "south-america", 129),
+    "US": (1, "north-america", 54),
+    "ZA": (6986, "africa", 48),
+}
 CATEGORY_ORDER = ["birds", "mammals", "animals", "insects", "arachnids", "frogs", "ocean"]
 
 CETACEA, PINNIPEDS = 152871, 372843

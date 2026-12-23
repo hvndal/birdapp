@@ -37,6 +37,7 @@ creatures synthesised by `tools/make_dreamland.py`.
 - [ ] Create the products and prices in App Store Connect ([docs/MONETIZATION.md](docs/MONETIZATION.md)).
 - [ ] Take real screenshots to go with `docs/aso/screenshots/`.
 - [ ] If selling in mainland China, check whether the app needs an ICP filing number.
+- [ ] Check how disputed borders are drawn against the law of each country you sell in.
 
 ## Build
 
