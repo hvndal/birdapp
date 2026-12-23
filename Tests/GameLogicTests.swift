@@ -157,4 +157,11 @@ final class GameLogicTests: XCTestCase {
         _ = state.collect("a", on: Date(timeIntervalSince1970: 5))
         XCTAssertEqual(try JSONDecoder().decode(PlayerState.self, from: JSONEncoder().encode(state)), state)
     }
+
+    #if os(iOS)
+    func testGlobePageShipsWithTheApp() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "world", withExtension: "html"))
+        XCTAssertTrue(try String(contentsOf: url, encoding: .utf8).contains("window.app"))
+    }
+    #endif
 }

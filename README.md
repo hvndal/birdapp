@@ -7,7 +7,8 @@ It does **not** identify sounds with the microphone. No ads, no subscription.
 
 ## What's in it
 
-- **Map** with fog of war by country, and a hidden Dreamland island
+- **Storybook globe** you can spin and zoom into, with pink mist over lands you haven't heard yet,
+  and a hidden Dreamland
 - **Habitats**, **Sound Book** and a **passport** of continents and countries
 - **Radio** by continent, country or habitat, with dawn and night moods and a sleep timer
 - **Guess who** quiz, **flip cards** and a four-voice **mixer**
@@ -21,7 +22,8 @@ creatures synthesised by `tools/make_dreamland.py`.
 
 - The app builds and its unit tests pass in GitHub Actions. **Nobody has run the screens on a
   simulator or a phone yet.**
-- The map in the app is flat. A CRT-style globe is only a browser mock-up in `docs/brand/globe/`.
+- The globe is a WebGL page (`App/Resources/world.html`) in a web view. It has been tested in a desktop
+  browser with a stand-in for the app, not on an iPhone, so its speed and battery use are unknown.
 
 ## Before release
 
@@ -90,6 +92,16 @@ python3 tools/build_inat_catalog.py
 Needs `ffmpeg`. It takes a long time and respects iNaturalist's request limits; see
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Photos picked by hand are kept in
 `tools/photo_overrides.json`. The world map comes from `tools/build_map.py`.
+
+The globe's terrain and trees are drawn by code. After changing them or `docs/brand/world/tpl.html`:
+
+```bash
+python3 tools/make_terrain.py
+```
+
+```bash
+python3 docs/brand/world/build.py
+```
 
 ## Licences and credits
 

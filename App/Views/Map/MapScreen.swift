@@ -3,15 +3,11 @@ import SwiftUI
 private enum MapSheet: Identifiable {
     case place(MapPlace)
     case list
-    case critter(SoundItem)
-    case paywall(SoundItem)
 
     var id: String {
         switch self {
         case .place(let place): place.id
         case .list: "list"
-        case .critter(let item): "critter-" + item.id
-        case .paywall(let item): "paywall-" + item.id
         }
     }
 }
@@ -22,46 +18,35 @@ struct MapScreen: View {
     @EnvironmentObject private var game: GameStore
     @EnvironmentObject private var player: AudioPlayer
     @EnvironmentObject private var radio: RadioController
-    @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.colorScheme) private var colorScheme
 
-    @State private var camera = MapCamera(x: MapCamera.mapX(lon: 12), y: MapCamera.mapY(lat: 22), zoom: 1)
-    @State private var size: CGSize = .zero
-    @State private var geometry = MapGeometry.empty
-    @State private var scene = MapSceneData()
-    @State private var liftStep: Double = 0
-    @State private var highlight: String?
+    /// Where Dreamland and the open-sea pin sit on the globe.
+    private static let dreamland = (lon: -130.0, lat: -40.0)
+    private static let sea = (lon: -32.0, lat: 28.0)
+
+    @StateObject private var globe = GlobeController()
     @State private var suggestion: String?
     @State private var sheet: MapSheet?
     @State private var isVisible = false
     @State private var placedCamera = false
 
-    @GestureState private var isPinching = false
-    @State private var dragStart: CGPoint?
-    @State private var dragged: CGSize = .zero
-    @State private var pinchStart: CGPoint?
-    @State private var magnified: CGFloat = 1
-
     var body: some View {
         NavigationStack {
-            GeometryReader { proxy in
-                mapView
-                    .onAppear { appear(size: proxy.size) }
-                    .onChange(of: proxy.size) { _, newSize in resize(newSize) }
-            }
-            .background(MapPainter.seaColor(dark: colorScheme == .dark).ignoresSafeArea())
-            .overlay(alignment: .bottom) { controls }
-            .navigationTitle(L("map.title"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbarContent }
+            mapView
+                .background(Color.plum.ignoresSafeArea())
+                .overlay(alignment: .bottom) { controls }
+                .navigationTitle(L("map.title"))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { toolbarContent }
         }
-        .onDisappear { isVisible = false }
-        .onChange(of: game.exploration) { _, _ in progressChanged() }
-        .onChange(of: game.book.count) { _, _ in progressChanged() }
-        .onChange(of: purchases.entitlements) { _, _ in progressChanged() }
+        .onAppear { appear() }
+        .onDisappear {
+            isVisible = false
+            refresh()
+        }
+        .onChange(of: state) { _, _ in refresh() }
         .onChange(of: game.exploration.homeCountry) { _, code in
-            if let code { show(code, outline: false) }
+            if let code { show(code) }
         }
         .sheet(item: $sheet, onDismiss: sheetClosed) { shown in
             sheetContent(shown)
@@ -69,11 +54,7 @@ struct MapScreen: View {
     }
 
     private var mapView: some View {
-        MapLayers(camera: camera, lift: liftStep, liftStep: liftStep, geometry: geometry, scene: scene,
-                  highlight: highlight, drifting: isVisible && sheet == nil)
-            .contentShape(Rectangle())
-            .onTapGesture(coordinateSpace: .local) { location in tapped(location) }
-            .gesture(panAndZoom)
+        GlobeView(controller: globe, countries: library.map.countries)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(L("map.a11y.map")))
             .accessibilityHint(Text(L("map.a11y.hint")))
@@ -87,12 +68,12 @@ struct MapScreen: View {
         ToolbarItem(placement: .topBarLeading) {
             Menu {
                 if let home = game.exploration.homeCountry {
-                    Button(L("map.home")) { show(home, outline: true) }
+                    Button(L("map.home")) { show(home) }
                 }
                 ForEach(Continent.land) { continent in
                     Button(continent.title) { jump(to: continent) }
                 }
-                Button(scene.dreamlandRevealed ? L("map.dreamland.title") : L("map.dreamland.mystery")) {
+                Button(dreamlandTitle) {
                     jump(to: .dreamland)
                 }
             } label: {
@@ -132,13 +113,13 @@ struct MapScreen: View {
                 .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
         }
         .buttonStyle(.plain)
-        .disabled(scene.critterCountries.isEmpty)
+        .disabled(critterCountries.isEmpty)
     }
 
     private var zoomButtons: some View {
         VStack(spacing: 8) {
-            roundButton("plus", label: L("map.zoomIn")) { zoomStep(1.6) }
-            roundButton("minus", label: L("map.zoomOut")) { zoomStep(1 / 1.6) }
+            roundButton("plus", label: L("map.zoomIn")) { globe.zoom(by: 1.7) }
+            roundButton("minus", label: L("map.zoomOut")) { globe.zoom(by: 1 / 1.7) }
         }
     }
 
@@ -212,10 +193,6 @@ struct MapScreen: View {
                 .presentationDetents([.medium, .large])
         case .list:
             MapSheetFrame { MapListView(onOpen: { place in follow(place) }) }
-        case .critter(let item):
-            MapSheetFrame { CritterCardScreen(item: item) }
-        case .paywall(let item):
-            PaywallView(continent: item.continent)
         }
     }
 
@@ -223,185 +200,115 @@ struct MapScreen: View {
         game.isCardSheetOpen = false
         // The radio carries on; a single critter from a sheet does not.
         if !radio.isOnAir { player.stop() }
-        refresh(geometry)
+        refresh()
     }
 
     // MARK: - Progress
 
-    private func appear(size newSize: CGSize) {
-        size = newSize
+    private var dreamlandTitle: String {
+        Exploration.dreamlandRevealed(book: game.book) ? L("map.dreamland.title") : L("map.dreamland.mystery")
+    }
+
+    private var critterCountries: Set<String> {
+        Set(library.sounds.compactMap(\.country))
+    }
+
+    private var clarity: [String: Double] {
+        game.exploration.clarity(countries: library.map.countries, sounds: library.sounds, book: game.book)
+    }
+
+    private var state: GlobeState {
+        var pins: [GlobePin] = []
+        let friends = Dictionary(grouping: library.sounds.filter { $0.country != nil && game.book.has($0.id) },
+                                 by: { $0.country! })
+        for country in library.map.countries where country.center.count >= 2 {
+            let isSuggested = country.code == suggestion
+            let friend = friends[country.code]?.first { $0.photo != nil }
+            guard isSuggested || friend != nil else { continue }
+            pins.append(GlobePin(id: country.code, lon: country.center[0], lat: country.center[1],
+                                 label: countryName(country.code),
+                                 photo: isSuggested ? nil : friend?.photo?.url.absoluteString,
+                                 mark: isSuggested ? "!" : nil))
+        }
+        // The first of two crowded pins wins, so the suggestion goes first.
+        pins.sort { $0.mark != nil && $1.mark == nil }
+        pins.append(GlobePin(id: "sea", lon: Self.sea.lon, lat: Self.sea.lat, label: L("map.sea.title"), mark: "≈"))
+        pins.append(GlobePin(id: "dreamland", lon: Self.dreamland.lon, lat: Self.dreamland.lat,
+                             label: dreamlandTitle,
+                             mark: Exploration.dreamlandRevealed(book: game.book) ? "✦" : "?"))
+        return GlobeState(clarity: clarity, pins: pins, paused: !isVisible || sheet != nil, still: reduceMotion)
+    }
+
+    private func appear() {
         isVisible = true
-        let shapes = geometry.shapes.isEmpty ? MapGeometry(map: library.map) : geometry
-        geometry = shapes
-        if !placedCamera && newSize.width > 0 {
+        globe.onTap = { tapped($0) }
+        refresh()
+        if !placedCamera, let home = game.exploration.homeCountry {
             placedCamera = true
-            if let code = game.exploration.homeCountry, let shape = shapes.byCode[code] {
-                camera = MapFit.camera(for: shape, size: newSize)
-            } else {
-                camera = camera.clamped(width: Double(newSize.width), height: Double(newSize.height))
-            }
+            show(home)
         }
-        if sheet == nil { refresh(shapes) }
     }
 
-    private func resize(_ newSize: CGSize) {
-        if !placedCamera {
-            appear(size: newSize)
-            return
-        }
-        size = newSize
-        camera = camera.clamped(width: Double(newSize.width), height: Double(newSize.height))
-    }
-
-    private func progressChanged() {
-        // Wait until the map can be seen, so the fog lifts in front of the player.
-        guard isVisible, sheet == nil else { return }
-        refresh(geometry)
-    }
-
-    private func refresh(_ shapes: MapGeometry) {
-        let clarity = game.exploration.clarity(countries: library.map.countries, sounds: library.sounds,
-                                               book: game.book)
-        let before = scene.clarity.isEmpty ? clarity : scene.clarity
-        let lifting = before != clarity
-        scene = MapSceneData.make(sounds: library.sounds, geometry: shapes, clarity: clarity, previous: before,
-                                  book: game.book, entitlements: purchases.entitlements)
-        if lifting {
-            withAnimation(.easeOut(duration: 1.6)) { liftStep += 1 }
-        }
+    /// The globe keeps its old fog while a sheet covers it, so it lifts in front of the player.
+    private func refresh() {
+        let next = state
+        globe.update(next.paused ? GlobeState(still: reduceMotion) : next)
     }
 
     // MARK: - Moving around
 
-    private func fly(to target: MapCamera, duration: Double = 0.9) {
-        let goal = target.clamped(width: Double(size.width), height: Double(size.height))
-        if reduceMotion {
-            camera = goal
-        } else {
-            withAnimation(.easeInOut(duration: duration)) { camera = goal }
-        }
-    }
-
-    private func show(_ code: String, outline: Bool) {
-        guard let shape = geometry.byCode[code] else { return }
-        highlight = outline ? code : nil
+    private func show(_ code: String) {
+        guard let country = library.map.country(code: code), country.center.count >= 2 else { return }
         suggestion = nil
-        fly(to: MapFit.camera(for: shape, size: size))
+        // The longest outline stands for the mainland.
+        let ring = country.rings.max { $0.count < $1.count } ?? []
+        let lons = ring.map { $0[0] }, lats = ring.map { $0[1] }
+        let span = max((lons.max() ?? 0) - (lons.min() ?? 0), (lats.max() ?? 0) - (lats.min() ?? 0))
+        globe.fly(lon: country.center[0], lat: country.center[1], span: max(span, 8))
     }
 
     private func jump(to continent: Continent) {
-        highlight = nil
         suggestion = nil
-        fly(to: MapFit.camera(for: continent, size: size))
+        if continent == .dreamland {
+            globe.fly(lon: Self.dreamland.lon, lat: Self.dreamland.lat, span: 30)
+            return
+        }
+        let preset = MapCamera.preset(continent)
+        globe.fly(lon: preset.x - 180, lat: 90 - preset.y, span: continent == .europe ? 35 : 70)
     }
 
-    /// Moves the map behind the country list to whatever was opened there.
+    /// Turns the globe behind the country list to whatever was opened there.
     private func follow(_ place: MapPlace) {
         switch place {
-        case .country(let code): show(code, outline: true)
+        case .country(let code): show(code)
         case .dreamland: jump(to: .dreamland)
         case .sea: break
         }
     }
 
     private func surprise() {
-        let known = scene.critterCountries.filter { geometry.byCode[$0] != nil }
-        var pool = known.filter { (scene.clarity[$0] ?? 0) == 0 }
-        if pool.isEmpty { pool = known.filter { (scene.clarity[$0] ?? 0) < 1 } }
+        let known = critterCountries.filter { library.map.country(code: $0) != nil }.sorted()
+        let fog = clarity
+        var pool = known.filter { (fog[$0] ?? 0) == 0 }
+        if pool.isEmpty { pool = known.filter { (fog[$0] ?? 0) < 1 } }
         if pool.isEmpty { pool = known }
-        if pool.count > 1, let last = suggestion { pool.remove(last) }
+        if pool.count > 1, let last = suggestion { pool.removeAll { $0 == last } }
         guard let code = pool.randomElement() else { return }
-        show(code, outline: true)
+        show(code)
         suggestion = code
         AccessibilityNotification.Announcement(L("map.surprise.found", countryName(code))).post()
     }
 
-    private func zoomStep(_ factor: Double) {
-        var target = camera
-        target.zoom = min(max(camera.zoom * factor, MapCamera.minZoom), MapCamera.maxZoom)
-        fly(to: target, duration: 0.3)
-    }
-
-    private func pan(dx: CGFloat, dy: CGFloat) {
-        let width = Double(size.width), height = Double(size.height)
-        guard width > 0, height > 0 else { return }
-        let scale = camera.scale(width: width, height: height)
-        var next = camera
-        next.x -= Double(dx) / scale
-        next.y -= Double(dy) / scale
-        camera = next.clamped(width: width, height: height)
-    }
-
-    /// Zooms so that the spot under `point` stays under it.
-    private func zoom(by factor: Double, around point: CGPoint) {
-        let width = Double(size.width), height = Double(size.height)
-        guard width > 0, height > 0, factor > 0 else { return }
-        let offsetX = Double(point.x) - width / 2
-        let offsetY = Double(point.y) - height / 2
-        let oldScale = camera.scale(width: width, height: height)
-        let mapX: Double = camera.x + offsetX / oldScale
-        let mapY: Double = camera.y + offsetY / oldScale
-        var next = camera
-        next.zoom = min(max(camera.zoom * factor, MapCamera.minZoom), MapCamera.maxZoom)
-        let newScale = next.scale(width: width, height: height)
-        next.x = mapX - offsetX / newScale
-        next.y = mapY - offsetY / newScale
-        camera = next.clamped(width: width, height: height)
-    }
-
-    // MARK: - Gestures
-
-    private var panAndZoom: some Gesture {
-        let drag = DragGesture(minimumDistance: 6)
-            .onChanged { value in dragChanged(value) }
-            .onEnded { _ in dragStart = nil }
-        let magnify = MagnifyGesture()
-            .updating($isPinching) { _, pinching, _ in pinching = true }
-            .onChanged { value in pinchChanged(value) }
-            .onEnded { _ in pinchStart = nil }
-        return drag.simultaneously(with: magnify)
-    }
-
-    private func dragChanged(_ value: DragGesture.Value) {
-        if dragStart != value.startLocation {
-            dragStart = value.startLocation
-            dragged = .zero
-        }
-        let dx = value.translation.width - dragged.width
-        let dy = value.translation.height - dragged.height
-        dragged = value.translation
-        // Two fingers belong to the pinch.
-        guard !isPinching else { return }
-        pan(dx: dx, dy: dy)
-    }
-
-    private func pinchChanged(_ value: MagnifyGesture.Value) {
-        if pinchStart != value.startLocation {
-            pinchStart = value.startLocation
-            magnified = 1
-        }
-        let factor = value.magnification / magnified
-        magnified = value.magnification
-        zoom(by: Double(factor), around: value.startLocation)
-    }
-
-    private func tapped(_ location: CGPoint) {
-        guard size.width > 0 else { return }
+    private func tapped(_ tap: GlobeTap) {
         suggestion = nil
-        let painter = MapPainter(camera: camera, size: size, dark: false)
-
-        let island = painter.screen(MapSceneData.dreamlandCenter)
-        if MapGeometry.distance(island, location) <= painter.dreamlandScreenRadius + 8 {
-            highlight = nil
-            sheet = .place(.dreamland)
-            return
+        switch tap {
+        case .pin("sea"): sheet = .place(.sea)
+        case .pin("dreamland"): sheet = .place(.dreamland)
+        case .pin(let code): sheet = .place(.country(code))
+        case .point(let lon, let lat):
+            if let country = library.map.country(lon: lon, lat: lat) {
+                sheet = .place(.country(country.code))
+            }
         }
-        if let entry = painter.seaDots(scene).first(where: { MapGeometry.distance($0.at, location) <= 24 }) {
-            sheet = entry.dot.locked ? .paywall(entry.dot.item) : .critter(entry.dot.item)
-            return
-        }
-        let code = geometry.code(at: location, painter: painter, preferred: scene.critterCountries)
-        highlight = code
-        if let code { sheet = .place(.country(code)) }
     }
 }
