@@ -7,6 +7,7 @@ struct SettingsView: View {
     @EnvironmentObject private var game: GameStore
     @EnvironmentObject private var purchases: PurchaseStore
     @State private var showingPaywall = false
+    @AppStorage("wildear.crt") private var crt = true
 
     private var homeName: String {
         guard let code = game.exploration.homeCountry else { return L("shell.country.none") }
@@ -20,9 +21,8 @@ struct SettingsView: View {
             walletSection
             aboutSection
         }
-        .foregroundStyle(Color.ink)
         .scrollContentBackground(.hidden)
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .navigationTitle(L("shell.settings.title"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingPaywall) { PaywallView() }
@@ -30,6 +30,7 @@ struct SettingsView: View {
 
     private var homeSection: some View {
         Section {
+            Group {
             NavigationLink {
                 HomeCountryPicker(countries: library.map.countries,
                                   selected: game.exploration.homeCountry) { code in
@@ -38,16 +39,20 @@ struct SettingsView: View {
             } label: {
                 LabeledContent(L("shell.settings.country"), value: homeName)
             }
+            }
+            .gameRow()
         } header: {
             Text(L("shell.settings.home"))
+                .foregroundStyle(Color.onSky)
         } footer: {
             Text(L("shell.settings.home.footer"))
+                .foregroundStyle(Color.onSky)
         }
-        .listRowBackground(Color.paper)
     }
 
     private var purchaseSection: some View {
         Section {
+            Group {
             if purchases.entitlements.hasWorldPass {
                 Label(L("shell.pass.owned"), systemImage: "checkmark.seal.fill")
             } else {
@@ -69,16 +74,20 @@ struct SettingsView: View {
                 .frame(minHeight: 44)
             }
             .disabled(purchases.isBusy)
+            }
+            .gameRow()
         } header: {
             Text(L("shell.settings.purchases"))
+                .foregroundStyle(Color.onSky)
         } footer: {
             Text(L("shell.settings.purchases.footer"))
+                .foregroundStyle(Color.onSky)
         }
-        .listRowBackground(Color.paper)
     }
 
     private var walletSection: some View {
         Section {
+            Group {
             walletRow(title: L("shell.wallet.lanterns"), symbol: "flame.fill",
                       count: game.wallet.lanterns,
                       detail: L("shell.wallet.lanterns.earn", Wallet.crittersPerLantern))
@@ -92,12 +101,15 @@ struct SettingsView: View {
                 Label(L("shell.wallet.more"), systemImage: "bag.fill")
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
+            }
+            .gameRow()
         } header: {
             Text(L("shell.wallet.title"))
+                .foregroundStyle(Color.onSky)
         } footer: {
             Text(L("shell.wallet.footer"))
+                .foregroundStyle(Color.onSky)
         }
-        .listRowBackground(Color.paper)
     }
 
     private func walletRow(title: String, symbol: String, count: Int, detail: String) -> some View {
@@ -117,6 +129,7 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         Section {
+            Group {
             NavigationLink {
                 CreditsView()
             } label: {
@@ -130,10 +143,16 @@ struct SettingsView: View {
             }
             .padding(.vertical, 4)
             .accessibilityElement(children: .combine)
+            Toggle(isOn: $crt) {
+                Label(L("map.crt"), systemImage: "tv.fill")
+            }
+            .frame(minHeight: 44)
+            }
+            .gameRow()
         } header: {
             Text(L("shell.settings.about"))
+                .foregroundStyle(Color.onSky)
         }
-        .listRowBackground(Color.paper)
     }
 }
 
@@ -173,7 +192,7 @@ struct HomeCountryPicker: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .searchable(text: $query, prompt: Text(L("shell.country.search")))
         .navigationTitle(L("shell.country.title"))
         .navigationBarTitleDisplayMode(.inline)
@@ -199,7 +218,7 @@ struct HomeCountryPicker: View {
             .contentShape(Rectangle())
         }
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
-        .listRowBackground(Color.paper)
+        .gameRow()
     }
 
     private func build() {

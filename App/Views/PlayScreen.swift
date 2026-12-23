@@ -18,9 +18,8 @@ struct PlayScreen: View {
                     hintBalance
                 }
                 .padding()
-                .foregroundStyle(Color.ink)
             }
-            .background(Color.cream.ignoresSafeArea())
+            .nightSky()
             .navigationTitle(L("play.title"))
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -80,6 +79,7 @@ private struct GameChoice: View {
                 .foregroundStyle(Color.plum)
                 .frame(width: 64, height: 64)
                 .background(tint, in: Circle())
+                .overlay { Circle().strokeBorder(Color.ink, lineWidth: 3) }
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)

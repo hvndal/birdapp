@@ -127,7 +127,7 @@ struct RadioStationPicker: View {
                 group(L("radio.section.countries"), section: 3)
             }
             .scrollContentBackground(.hidden)
-            .background(Color.cream.ignoresSafeArea())
+            .nightSky()
             .searchable(text: $query)
             .navigationTitle(L("radio.station.choose"))
             .navigationBarTitleDisplayMode(.inline)
@@ -137,14 +137,18 @@ struct RadioStationPicker: View {
                 }
             }
         }
+        .gameScreen()
     }
 
     @ViewBuilder
     private func group(_ title: String, section: Int) -> some View {
         let here = matches.filter { $0.radioSection == section }
         if !here.isEmpty {
-            Section(title) {
+            Section {
                 ForEach(here, id: \.self) { row($0) }
+            } header: {
+                Text(title)
+                    .foregroundStyle(Color.onSky)
             }
         }
     }
@@ -156,7 +160,6 @@ struct RadioStationPicker: View {
         } label: {
             HStack {
                 Text(station.radioName)
-                    .foregroundStyle(Color.ink)
                 Spacer()
                 if station == selected {
                     Image(systemName: "checkmark")
@@ -166,7 +169,7 @@ struct RadioStationPicker: View {
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
-        .listRowBackground(Color.paper)
+        .gameRow()
         .accessibilityAddTraits(station == selected ? .isSelected : [])
     }
 }
@@ -185,9 +188,7 @@ struct RadioChip: View {
                 .minimumScaleFactor(0.7)
                 .padding(.horizontal, 6)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .foregroundStyle(isOn ? Color.plum : Color.ink)
-                .background(isOn ? Color.sunrise : Color.ink.opacity(0.08), in: Capsule())
-                .contentShape(Capsule())
+                .gameFace(isOn ? Color.sunrise : Color.paper, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])

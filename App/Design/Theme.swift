@@ -8,15 +8,23 @@ extension Color {
                   blue: Double(hex & 0xFF) / 255)
     }
 
-    private static func adaptive(light: UInt32, dark: UInt32) -> Color {
-        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
-    }
-
-    static let cream = adaptive(light: 0xFFF6E5, dark: 0x231C33)
-    static let paper = adaptive(light: 0xFFFDF7, dark: 0x322847)
-    static let ink = adaptive(light: 0x3A2E2A, dark: 0xFFF1DC)
-    /// Text and control tint: readable on cream and paper. Matches the AccentColor asset.
-    static let terracotta = adaptive(light: 0xA8461F, dark: 0xFFB347)
+    // The app is one night-time storybook world in every system setting, so no colour adapts.
+    /// The face of a game box. Text on it is `ink`.
+    static let cream = Color(hex: 0xFFF0D6)
+    static let paper = Color(hex: 0xFFF0D6)
+    /// Text and borders on cream boxes. Never put it straight on the night sky.
+    static let ink = Color(hex: 0x2E2444)
+    /// Text that sits straight on the night sky.
+    static let onSky = Color(hex: 0xFFF0D6)
+    /// The inner ring of a game box.
+    static let tan = Color(hex: 0xE7C48F)
+    /// A box for something not met yet.
+    static let foggy = Color(hex: 0xCFC3E0)
+    static let nightTop = Color(hex: 0x1B1A3A)
+    static let nightBottom = Color(hex: 0x2E2752)
+    static let hud = Color(hex: 0x8FF7FF)
+    /// Tint and accent text on cream boxes only.
+    static let terracotta = Color(hex: 0xA8461F)
     static let plum = Color(hex: 0x3B2F5C)
     static let sunrise = Color(hex: 0xFFB347)
     static let peach = Color(hex: 0xFF8A7A)
@@ -41,10 +49,8 @@ extension SoundCategory {
 }
 
 extension SoundCategory {
-    /// For glyphs and strokes on cream or paper: the deep shade in light mode, the pale one in dark.
-    var foreground: Color {
-        Color(UIColor { UIColor(colors[$0.userInterfaceStyle == .dark ? 0 : 2]) })
-    }
+    /// For glyphs and strokes on cream boxes. On the night sky use `colors[0]`.
+    var foreground: Color { colors[2] }
 }
 
 extension Font {
@@ -59,15 +65,167 @@ extension Font {
     }
 }
 
+/// The game box: cream face, ink border, tan inner ring and a hard drop shadow.
+/// Everything inside is drawn as dark-on-light, whatever surrounds the box.
 private struct PaperCard: ViewModifier {
     var radius: CGFloat
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        content
+            .foregroundStyle(Color.ink)
+            .tint(Color.terracotta)
+            .environment(\.colorScheme, .light)
+            .background {
+                shape.fill(Color.paper)
+                    .background { shape.fill(Color.black.opacity(0.35)).offset(y: 5) }
+            }
+            // On top, so that pictures reaching the edge stay inside the frame.
+            .overlay {
+                ZStack {
+                    shape.inset(by: 3).strokeBorder(Color.tan, lineWidth: 3)
+                    shape.strokeBorder(Color.ink, lineWidth: 3)
+                }
+                .allowsHitTesting(false)
+            }
+    }
+}
+
+/// The face of a button: a flat colour (gold by default) with the box's border and shadow.
+private struct GameFace<Face: InsettableShape>: ViewModifier {
+    var fill: Color
+    var shape: Face
+
     func body(content: Content) -> some View {
         content
-            .background(Color.paper, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .shadow(color: .black.opacity(0.10), radius: 10, y: 5)
+            .foregroundStyle(Color.ink)
+            .background {
+                shape.fill(fill)
+                    .overlay { shape.strokeBorder(Color.ink, lineWidth: 3) }
+                    .background { shape.fill(Color.black.opacity(0.35)).offset(y: 4) }
+            }
+            .contentShape(shape)
+    }
+}
+
+/// Deep indigo with a fixed scatter of stars.
+private struct NightSky: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [Color.nightTop, Color.nightBottom], startPoint: .top, endPoint: .bottom)
+            Canvas { context, size in
+                for index in 0..<90 {
+                    // A fixed pattern, so the stars never jump when the view is redrawn.
+                    let x = CGFloat((index * 7919 + 131) % 1009) / 1009 * size.width
+                    let y = CGFloat((index * 3571 + 57) % 997) / 997 * size.height
+                    let side: CGFloat = index % 11 == 0 ? 2.5 : 1.5
+                    let color: Color = index % 9 == 0 ? Color.hud : Color.onSky
+                    context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: side, height: side)),
+                                 with: .color(color.opacity(index % 4 == 0 ? 0.7 : 0.35)))
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Still, one-pixel scanlines. Drawn once, never animated.
+private struct Scanlines: View {
+    @Environment(\.displayScale) private var displayScale
+
+    var body: some View {
+        Canvas { context, size in
+            let pixel: CGFloat = 1 / max(displayScale, 1)
+            var lines = Path()
+            var y: CGFloat = 0
+            while y < size.height {
+                lines.addRect(CGRect(x: 0, y: y, width: size.width, height: pixel))
+                y += pixel * 3
+            }
+            context.fill(lines, with: .color(Color.black.opacity(0.10)))
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// What every window-like surface needs: the app itself and each sheet or cover.
+private struct GameScreen: ViewModifier {
+    @AppStorage("wildear.crt") private var crt = true
+
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                if crt {
+                    Scanlines().ignoresSafeArea()
+                }
+            }
+            .preferredColorScheme(.dark)
     }
 }
 
 extension View {
     func paperCard(radius: CGFloat = 24) -> some View { modifier(PaperCard(radius: radius)) }
+
+    func gameFace<Face: InsettableShape>(_ fill: Color = Color.sunrise, in shape: Face) -> some View {
+        modifier(GameFace(fill: fill, shape: shape))
+    }
+
+    /// The starry background of a screen. Text left unstyled on it turns light.
+    func nightSky() -> some View {
+        foregroundStyle(Color.onSky)
+            .background { NightSky().ignoresSafeArea() }
+    }
+
+    /// A List or Form row drawn as part of a cream box. Put it on rows, not on a whole Section.
+    func gameRow() -> some View {
+        foregroundStyle(Color.ink)
+            .tint(Color.terracotta)
+            .environment(\.colorScheme, .light)
+            .listRowBackground(Color.paper)
+    }
+
+    func gameScreen() -> some View { modifier(GameScreen()) }
+}
+
+/// Navigation and tab bars, styled once at launch.
+@MainActor
+enum GameChrome {
+    static func apply() {
+        let night = UIColor(Color.nightTop)
+        let cream = UIColor(Color.onSky)
+        let gold = UIColor(Color.sunrise)
+        let line = UIColor(Color.hud).withAlphaComponent(0.35)
+
+        let bar = UINavigationBarAppearance()
+        bar.configureWithOpaqueBackground()
+        bar.backgroundColor = night
+        bar.shadowColor = line
+        bar.titleTextAttributes = [.foregroundColor: cream, .font: heading(18, .headline)]
+        bar.largeTitleTextAttributes = [.foregroundColor: cream, .font: heading(32, .largeTitle)]
+        UINavigationBar.appearance().standardAppearance = bar
+        UINavigationBar.appearance().compactAppearance = bar
+        UINavigationBar.appearance().scrollEdgeAppearance = bar
+        UINavigationBar.appearance().tintColor = gold
+
+        let tabs = UITabBarAppearance()
+        tabs.configureWithOpaqueBackground()
+        tabs.backgroundColor = night
+        tabs.shadowColor = line
+        let idle = cream.withAlphaComponent(0.7)
+        for item in [tabs.stackedLayoutAppearance, tabs.inlineLayoutAppearance, tabs.compactInlineLayoutAppearance] {
+            item.normal.iconColor = idle
+            item.normal.titleTextAttributes = [.foregroundColor: idle]
+            item.selected.iconColor = gold
+            item.selected.titleTextAttributes = [.foregroundColor: gold]
+        }
+        UITabBar.appearance().standardAppearance = tabs
+        UITabBar.appearance().scrollEdgeAppearance = tabs
+    }
+
+    private static func heading(_ size: CGFloat, _ style: UIFont.TextStyle) -> UIFont {
+        let font = UIFont(name: "Sniglet-Regular", size: size) ?? UIFont.systemFont(ofSize: size, weight: .bold)
+        return UIFontMetrics(forTextStyle: style).scaledFont(for: font)
+    }
 }

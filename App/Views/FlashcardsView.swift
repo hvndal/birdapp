@@ -34,7 +34,7 @@ struct FlashcardsView: View {
             }
             .padding()
         }
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .safeAreaInset(edge: .bottom) {
             if card != nil {
                 actionBar
@@ -51,12 +51,12 @@ struct FlashcardsView: View {
         if let card {
             Text(L("play.cards.progress", index + 1, session?.count ?? 0))
                 .font(.cozy(15, relativeTo: .subheadline))
-                .foregroundStyle(Color.ink)
+                .foregroundStyle(Color.onSky)
             flipCard(card)
             if player.failed && player.current?.id == card.id {
                 Text(L("play.cards.loadFailed"))
                     .font(.cozy(15, relativeTo: .subheadline))
-                    .foregroundStyle(Color.ink)
+                    .foregroundStyle(Color.onSky)
                     .multilineTextAlignment(.center)
             }
         } else if pool.isEmpty {
@@ -142,9 +142,8 @@ struct FlashcardsView: View {
         return Button { player.toggle(item, mode: .secret) } label: {
             Image(systemName: sounding ? "pause.fill" : "play.fill")
                 .font(.system(size: playSize * 0.4, weight: .bold))
-                .foregroundStyle(Color.plum)
                 .frame(width: playSize, height: playSize)
-                .background(Color.sunrise, in: Circle())
+                .gameFace(in: Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
@@ -178,7 +177,7 @@ struct FlashcardsView: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .background(Color.cream)
+        .background(Color.nightBottom)
     }
 
     private var knewButton: some View {
@@ -197,9 +196,7 @@ struct FlashcardsView: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .frame(maxWidth: .infinity, minHeight: 48)
-                .foregroundStyle(Color.plum)
-                .background(fill, in: Capsule())
-                .contentShape(Capsule())
+                .gameFace(fill, in: Capsule())
         }
         .buttonStyle(.plain)
     }

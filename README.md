@@ -14,6 +14,7 @@ It does **not** identify sounds with the microphone. No ads, no subscription.
 - **Radio** by continent, country or habitat, with dawn and night moods and a sleep timer
 - **Guess who** quiz, **flip cards** and a four-voice **mixer**
 - One-time purchases: World Pass, six continent packs, Fog Lanterns and quiz hints
+- History for every country with recordings, and regions within 17 of them (English only)
 - 16 app languages and listing text for 21 App Store locales
 
 1,215 real recordings (851 free, 364 in the paid tier) with 1,190 photos, plus 10 made-up Dreamland

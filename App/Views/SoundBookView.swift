@@ -19,8 +19,7 @@ struct SoundBookView: View {
             ScrollView {
                 content
             }
-            .background(Color.cream.ignoresSafeArea())
-            .foregroundStyle(Color.ink)
+            .nightSky()
             .navigationTitle(L("collect.book.title"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -64,7 +63,7 @@ struct SoundBookView: View {
         let value = progress.total > 0 ? Double(progress.collected) / Double(progress.total) : 0
         return VStack(spacing: 10) {
             ZStack {
-                ProgressRing(value: value, color: Color.peach, lineWidth: 12)
+                ProgressRing(value: value, color: Color.terracotta, lineWidth: 12)
                 Text(verbatim: "\(progress.collected)/\(progress.total)")
                     .font(.display(28))
                     .minimumScaleFactor(0.5)
@@ -231,7 +230,7 @@ struct SoundBookView: View {
         } label: {
             HStack(spacing: 10) {
                 ProgressRing(value: Double(progress.collected) / Double(items.count),
-                             color: category.foreground, lineWidth: 5)
+                             color: category.colors[0], lineWidth: 5)
                     .frame(width: 36, height: 36)
                 Text(category.habitat)
                     .font(.display(22, relativeTo: .title2))
@@ -276,7 +275,9 @@ struct SoundBookView: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity, minHeight: 130)
-            .background(isMet ? Color.paper : Color.clear,
+            .foregroundStyle(Color.ink)
+            .environment(\.colorScheme, .light)
+            .background(isMet ? Color.paper : Color.foggy,
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -338,5 +339,6 @@ private struct BookCardSheet: View {
                 CelebrationView(item: found) { game.newlyCollected = nil }
             }
         }
+        .gameScreen()
     }
 }

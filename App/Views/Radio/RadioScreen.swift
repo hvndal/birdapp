@@ -56,7 +56,7 @@ struct RadioScreen: View {
                 }
                 .padding()
             }
-            .background(Color.cream.ignoresSafeArea())
+            .nightSky()
             .navigationTitle(L("radio.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $cardItem) { CritterCardScreen(item: $0) }
@@ -104,7 +104,16 @@ struct RadioScreen: View {
                            startPoint: .top, endPoint: .bottom),
             in: RoundedRectangle(cornerRadius: 32, style: .continuous)
         )
-        .shadow(color: .black.opacity(0.18), radius: 10, y: 6)
+        .overlay {
+            RoundedRectangle(cornerRadius: 32, style: .continuous)
+                .strokeBorder(Color.ink, lineWidth: 3)
+                .allowsHitTesting(false)
+        }
+        .background {
+            RoundedRectangle(cornerRadius: 32, style: .continuous)
+                .fill(Color.black.opacity(0.35))
+                .offset(y: 6)
+        }
     }
 
     private var speaker: some View {
@@ -135,10 +144,8 @@ struct RadioScreen: View {
             Button { playOrPause() } label: {
                 Image(systemName: isAudible ? "pause.fill" : "play.fill")
                     .font(.system(size: playSize * 0.4, weight: .bold))
-                    .foregroundStyle(Color.plum)
                     .frame(width: playSize, height: playSize)
-                    .background(Color.sunrise, in: Circle())
-                    .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
+                    .gameFace(in: Circle())
             }
             .buttonStyle(.plain)
             .disabled(!isAudible && !isTuned && !hasEnough)
@@ -154,7 +161,7 @@ struct RadioScreen: View {
         return Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: 20, weight: .bold))
-                .foregroundStyle(Color(hex: 0x3A2E2A))
+                .foregroundStyle(Color.ink)
                 .frame(width: 56, height: 56)
                 .background(Color(hex: 0xFFF1D8), in: Circle())
         }
@@ -201,9 +208,8 @@ struct RadioScreen: View {
                 Button { offer(for: locked) } label: {
                     Text(L("radio.unlock"))
                         .font(.cozy(17, relativeTo: .headline).weight(.bold))
-                        .foregroundStyle(Color.plum)
                         .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(Color.sunrise, in: Capsule())
+                        .gameFace(in: Capsule())
                 }
                 .buttonStyle(.plain)
             }

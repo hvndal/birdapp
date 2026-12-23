@@ -832,5 +832,4249 @@
    "https://en.wikipedia.org/wiki/Kolleru_Lake",
    "https://natureinfocus.in/animals/meet-the-official-bird-of-every-state-union-territory-of-india/"
   ]
+ },
+ {
+  "id": "ar-northwest",
+  "country": "AR",
+  "name": "Northwest",
+  "states": [
+   "Jujuy",
+   "Salta",
+   "Tucumán",
+   "Catamarca",
+   "Santiago del Estero"
+  ],
+  "tagline": "Painted valleys and old mountain roads",
+  "history": [
+   {
+    "when": "Last 10,000 years",
+    "text": "People use the Quebrada de Humahuaca, a narrow Jujuy valley, as a major travel and trade route."
+   },
+   {
+    "when": "c. 1480",
+    "text": "The Inca Empire brings the Diaguita peoples into its realm, leaving a strong cultural influence."
+   },
+   {
+    "when": "1560-1667",
+    "text": "In the Calchaquí Wars, the Diaguita confederation fights Spanish rule over many decades."
+   },
+   {
+    "when": "9 July 1816",
+    "text": "A congress meeting in San Miguel de Tucumán declares independence from Spain."
+   },
+   {
+    "when": "2003",
+    "text": "UNESCO adds the Quebrada de Humahuaca to the World Heritage List."
+   }
+  ],
+  "wildlife": "Toco toucans are sought in the Yungas cloud forest. High on the altiplano, flamingos gather at the salty Laguna de Pozuelos.",
+  "sources": [
+   "https://whc.unesco.org/en/list/1116%2F",
+   "https://en.wikipedia.org/wiki/Calchaqu%C3%AD_Wars",
+   "https://en.wikipedia.org/wiki/Argentine_Declaration_of_Independence",
+   "https://naturetrek.co.uk/tours/northern-argentina-from-the-andes-to-iguazu"
+  ]
+ },
+ {
+  "id": "ar-chaco",
+  "country": "AR",
+  "name": "Gran Chaco",
+  "states": [
+   "Chaco",
+   "Formosa"
+  ],
+  "tagline": "Dry forest and river country",
+  "history": [
+   {
+    "when": "1600s",
+    "text": "The Qom, long at home in the Chaco, take up horses, which lets them travel and raid much farther."
+   },
+   {
+    "when": "1872",
+    "text": "Argentina creates a national Gran Chaco territory. It is later split, giving rise to Chaco and Formosa."
+   },
+   {
+    "when": "1884",
+    "text": "A military campaign led by War Minister Benjamín Victorica moves to take the land and subdue its Indigenous peoples."
+   },
+   {
+    "when": "1924",
+    "text": "At Napalpí, police and armed settlers massacre Qom and Moqoit people. A 2022 federal court ruling put the dead at roughly 400 to 500."
+   },
+   {
+    "when": "Today",
+    "text": "Qom and Wichí communities continue to live in Chaco and Formosa."
+   }
+  ],
+  "wildlife": "El Impenetrable National Park shelters giant anteaters, tapirs, giant armadillos and a few rare jaguars. Jabiru storks are among its birds.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/Toba_people",
+   "https://dobes.mpi.nl/?p=1077",
+   "https://www.wikipedia.org/wiki/Chaco_Province",
+   "https://en.mercopress.com/2022/05/20/argentine-court-rules-napalpi-massacre-a-crime-against-humanity",
+   "https://www.batimes.com.ar/news/argentina/argentine-state-bears-responsibility-for-1924-indigenous-massacre-rules-court.phtml",
+   "https://www.nationalgeographic.com/travel/article/argentina-impenetrable-national-park-anteaters-jaguars"
+  ]
+ },
+ {
+  "id": "ar-litoral",
+  "country": "AR",
+  "name": "Litoral",
+  "states": [
+   "Misiones",
+   "Corrientes",
+   "Entre Ríos"
+  ],
+  "tagline": "Great rivers, wetlands and red earth",
+  "history": [
+   {
+    "when": "1588",
+    "text": "The city of Corrientes is founded as Spanish settlement spreads from Asunción."
+   },
+   {
+    "when": "c. 1610",
+    "text": "Jesuits set up the San Ignacio Miní mission among the Guaraní. It later moves to its present site in Misiones."
+   },
+   {
+    "when": "1767-1768",
+    "text": "The Spanish king orders the Jesuits out of his lands, and they leave the Guaraní missions."
+   },
+   {
+    "when": "1817",
+    "text": "Luso-Brazilian forces destroy San Ignacio Miní and other missions during war in the region."
+   },
+   {
+    "when": "1984",
+    "text": "UNESCO lists San Ignacio Miní and other Guaraní missions as World Heritage."
+   }
+  ],
+  "wildlife": "Capybaras live in the Iberá wetlands, where rewilding teams have brought back giant anteaters and jaguars.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/San_Ignacio_Min%C3%AD",
+   "https://welcomeargentina.com/ciudadbuenosaires/history.html",
+   "https://www.rewildingargentina.org/wp-content/uploads/2024/07/Ibera-National-Park.pdf",
+   "https://es.mongabay.com/2019/07/argentina-reinsercion-de-especies-en-el-parque-nacional-ibera/"
+  ]
+ },
+ {
+  "id": "ar-cuyo",
+  "country": "AR",
+  "name": "Cuyo",
+  "states": [
+   "Mendoza",
+   "San Juan",
+   "San Luis",
+   "La Rioja"
+  ],
+  "tagline": "Canals, vineyard country and Andean peaks",
+  "history": [
+   {
+    "when": "Before 1561",
+    "text": "The Huarpe people water their crops with irrigation channels that later settlers build upon."
+   },
+   {
+    "when": "1561",
+    "text": "Pedro del Castillo founds the city of Mendoza, then governed from Chile."
+   },
+   {
+    "when": "1776",
+    "text": "With the new Viceroyalty of the Río de la Plata, the Mendoza area is no longer ruled from Chile."
+   },
+   {
+    "when": "1817",
+    "text": "José de San Martín's Army of the Andes sets out from Mendoza, crosses the mountains and wins at Chacabuco in Chile."
+   },
+   {
+    "when": "2000",
+    "text": "UNESCO lists Ischigualasto and Talampaya parks, whose rocks hold Triassic fossils, including early dinosaurs."
+   }
+  ],
+  "wildlife": "Andean condors soar over Ischigualasto, where guanacos also roam the dry landscape.",
+  "sources": [
+   "https://www.welcomeargentina.com/mendoza/historia.html",
+   "https://cges-infd.mendoza.edu.ar/sitio/upload/Historia_del_Riego_Mendoza.pdf",
+   "https://en.wikipedia.org/wiki/Crossing_of_the_Andes",
+   "https://whc.unesco.org/en/list/966",
+   "https://exactas.unsj.edu.ar/wp-content/uploads/2022/04/Resumen-completo-web-1.pdf"
+  ]
+ },
+ {
+  "id": "ar-pampas",
+  "country": "AR",
+  "name": "Pampas",
+  "states": [
+   "Buenos Aires",
+   "Ciudad de Buenos Aires",
+   "La Pampa",
+   "Santa Fe",
+   "Córdoba"
+  ],
+  "tagline": "Wide grasslands and busy river ports",
+  "history": [
+   {
+    "when": "1536",
+    "text": "Pedro de Mendoza founds a first Buenos Aires. Conflict with local peoples and hardship lead to its abandonment."
+   },
+   {
+    "when": "1573-1580",
+    "text": "Córdoba is founded on Comechingón land in 1573, and Juan de Garay refounds Buenos Aires in 1580."
+   },
+   {
+    "when": "1810",
+    "text": "The May Revolution in Buenos Aires removes the Spanish viceroy."
+   },
+   {
+    "when": "1812",
+    "text": "Manuel Belgrano raises the Argentine flag for the first time, beside the Paraná River at Rosario."
+   },
+   {
+    "when": "1850s-1910",
+    "text": "Immigration, much of it from Spain and Italy, helps Buenos Aires grow to about 1.3 million people."
+   }
+  ],
+  "wildlife": "Rheas, big flightless birds, stride across the grasslands. The rufous hornero, Argentina's national bird, builds oven-shaped mud nests.",
+  "sources": [
+   "https://turismo.buenosaires.gob.ar/es/article/historia-de-buenos-aires",
+   "https://en.wikipedia.org/wiki/C%C3%B3rdoba,_Argentina",
+   "https://www.casarosada.gob.ar/international/latest-news/51180-214-years-since-the-first-raising-of-the-national-flag-in-rosario",
+   "https://www.newworldencyclopedia.org/entry/Buenos_Aires",
+   "https://en.wikipedia.com/wiki/List_of_birds_of_Argentina"
+  ]
+ },
+ {
+  "id": "ar-patagonia",
+  "country": "AR",
+  "name": "Patagonia",
+  "states": [
+   "Neuquén",
+   "Río Negro",
+   "Chubut",
+   "Santa Cruz",
+   "Tierra del Fuego"
+  ],
+  "tagline": "Windy steppe at the far south",
+  "history": [
+   {
+    "when": "Thousands of years ago",
+    "text": "Hunter-gatherers paint hands and guanacos at Cueva de las Manos, now a World Heritage Site."
+   },
+   {
+    "when": "1520",
+    "text": "Magellan's voyage reaches the coast. The Europeans call the local people Patagones, giving the region its name."
+   },
+   {
+    "when": "1865",
+    "text": "Welsh settlers arrive in Chubut. Tehuelche people later help them get through early food shortages."
+   },
+   {
+    "when": "1870s-1880s",
+    "text": "Argentine military campaigns take control of Patagonia, with devastating results for its Indigenous peoples."
+   },
+   {
+    "when": "Late 1800s",
+    "text": "Sheep ranches spread over Selk'nam hunting lands in Tierra del Fuego, and a genocide of the Selk'nam follows."
+   }
+  ],
+  "wildlife": "Guanacos, southern right whales and Magellanic penguins can be seen at Península Valdés. Andean condors ride the mountain winds of Nahuel Huapi.",
+  "sources": [
+   "https://whc.unesco.org/en/documents/208997",
+   "https://www.pbs.org/edens/patagonia/history.htm",
+   "https://www.wikipedia.org/wiki/Y_Wladfa",
+   "https://en.wikipedia.org/wiki/Selknam_genocide",
+   "https://whc.unesco.org/en/list/937",
+   "https://naturetrek.co.uk/destinations/south-america/the-andes"
+  ]
+ },
+ {
+  "id": "br-north",
+  "country": "BR",
+  "name": "North",
+  "states": [
+   "Acre",
+   "Amapá",
+   "Amazonas",
+   "Pará",
+   "Rondônia",
+   "Roraima",
+   "Tocantins"
+  ],
+  "tagline": "Rainforest and mighty rivers",
+  "history": [
+   {
+    "when": "c. 400-1400",
+    "text": "The Marajoara culture flourishes on Marajó Island and is known for its finely made pottery."
+   },
+   {
+    "when": "1616",
+    "text": "The Portuguese build a fort that becomes the city of Belém, near the mouth of the Amazon."
+   },
+   {
+    "when": "c. 1879-1912",
+    "text": "A rubber boom brings great wealth to some in Amazon cities such as Manaus, while many rubber workers suffer."
+   },
+   {
+    "when": "1896",
+    "text": "Manaus opens the Teatro Amazonas opera house, a landmark of the rubber years."
+   },
+   {
+    "when": "1903",
+    "text": "The Treaty of Petrópolis with Bolivia makes Acre part of Brazil."
+   }
+  ],
+  "wildlife": "The harpy eagle, one of the world's most powerful eagles, hunts in the forest. Pink river dolphins swim in Amazon waters.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Marajoara_culture",
+   "https://en.wikipedia.com/wiki/Timeline_of_Amazon_history",
+   "https://en.wikipedia.com/wiki/History_of_Amazonas",
+   "https://en.wikipedia.org/wiki/Amazon_Theatre",
+   "https://wikipedia.com/wiki/History_of_Manaus",
+   "https://roughguides.com/brazil/wildlife"
+  ]
+ },
+ {
+  "id": "br-northeast",
+  "country": "BR",
+  "name": "Northeast",
+  "states": [
+   "Alagoas",
+   "Bahia",
+   "Ceará",
+   "Maranhão",
+   "Paraíba",
+   "Pernambuco",
+   "Piauí",
+   "Rio Grande do Norte",
+   "Sergipe"
+  ],
+  "tagline": "Ancient rock art and a sunny coast",
+  "history": [
+   {
+    "when": "Deep past",
+    "text": "People paint rock shelters at Serra da Capivara in Piauí. UNESCO says some paintings are over 25,000 years old."
+   },
+   {
+    "when": "1500",
+    "text": "Cabral's Portuguese fleet lands near today's Porto Seguro, on a coast where Indigenous peoples already live."
+   },
+   {
+    "when": "1549",
+    "text": "Tomé de Sousa founds Salvador, Brazil's first colonial capital."
+   },
+   {
+    "when": "1630-1654",
+    "text": "The Dutch take and hold Recife and part of the northeast until the Portuguese side regains it."
+   },
+   {
+    "when": "1695",
+    "text": "Zumbi, leader of Palmares, a large community of people who escaped slavery, is killed."
+   }
+  ],
+  "wildlife": "Lear's macaw, a deep blue parrot, lives only in the dry scrublands of northeastern Brazil and nests on cliffs.",
+  "sources": [
+   "https://whc.unesco.org/ES/list/606",
+   "https://www.wikipedia.org/wiki/Colonial_Brazil",
+   "https://worldhistory.org/timeline/Portuguese_Brazil",
+   "https://www.worldatlas.com/animals/11-iconic-animals-that-live-only-in-brazil.html"
+  ]
+ },
+ {
+  "id": "br-center-west",
+  "country": "BR",
+  "name": "Center-West",
+  "states": [
+   "Distrito Federal",
+   "Goiás",
+   "Mato Grosso",
+   "Mato Grosso do Sul"
+  ],
+  "tagline": "Savanna, wetlands and a planned capital",
+  "history": [
+   {
+    "when": "1719",
+    "text": "Explorers from São Paulo find gold around today's Cuiabá, drawing settlers far inland onto Indigenous lands."
+   },
+   {
+    "when": "1864",
+    "text": "Paraguayan forces invade Mato Grosso, an early campaign of the Paraguayan War."
+   },
+   {
+    "when": "1960",
+    "text": "Brasília, a new planned city, is inaugurated as Brazil's capital on 21 April."
+   },
+   {
+    "when": "1961",
+    "text": "A protected area on the Xingu River is created; today it is the Xingu Indigenous Park."
+   },
+   {
+    "when": "1977",
+    "text": "A law divides Mato Grosso, creating the state of Mato Grosso do Sul, set up in 1979."
+   }
+  ],
+  "wildlife": "The Pantanal wetland is a great place to see hyacinth macaws, the largest flying parrots, along with jabiru storks, capybaras and jaguars.",
+  "sources": [
+   "https://news.mongabay.com/2024/08/expanding-the-colonization-of-the-brazilian-amazon-through-gold-mining/",
+   "https://en.wikipedia.org/wiki/Mato_Grosso_campaign",
+   "https://www.wikipedia.org/wiki/Brasilia",
+   "https://en.wikipedia.com/wiki/Xingu_National_Park",
+   "https://www.wikipedia.org/wiki/Mato_Grosso_do_Sul",
+   "https://www.worldwildlife.org/stories/5-amazing-animals-that-live-in-the-pantanal-and-need-our-help"
+  ]
+ },
+ {
+  "id": "br-southeast",
+  "country": "BR",
+  "name": "Southeast",
+  "states": [
+   "Espírito Santo",
+   "Minas Gerais",
+   "Rio de Janeiro",
+   "São Paulo"
+  ],
+  "tagline": "Gold towns, coffee hills and big cities",
+  "history": [
+   {
+    "when": "1690s",
+    "text": "Gold finds in Minas Gerais start a rush, and the town later called Ouro Preto grows rich. Many enslaved Africans are forced to work the mines."
+   },
+   {
+    "when": "1763",
+    "text": "The colonial capital moves from Salvador to Rio de Janeiro."
+   },
+   {
+    "when": "1808",
+    "text": "The Portuguese royal court, leaving Europe ahead of Napoleon's army, reaches Brazil and settles in Rio."
+   },
+   {
+    "when": "1822",
+    "text": "On 7 September, Prince Pedro declares Brazil independent from Portugal."
+   },
+   {
+    "when": "1888",
+    "text": "The Golden Law of 13 May abolishes slavery in Brazil."
+   }
+  ],
+  "wildlife": "The golden lion tamarin, a small orange monkey, lives only in Atlantic Forest patches in Rio de Janeiro state.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/Brazil_Gold_Rush",
+   "https://en.wikipedia.org/wiki/Ouro_Preto",
+   "https://library.brown.edu/create/fivecenturiesofchange/chapters/chapter-3/",
+   "https://primate.wisc.edu/primate-info-net/pin-factsheets/pin-factsheet-golden-lion-tamarin/"
+  ]
+ },
+ {
+  "id": "br-south",
+  "country": "BR",
+  "name": "South",
+  "states": [
+   "Paraná",
+   "Santa Catarina",
+   "Rio Grande do Sul"
+  ],
+  "tagline": "Pine forests, plains and waterfalls",
+  "history": [
+   {
+    "when": "c. 7,500-1,000 years ago",
+    "text": "Coastal peoples build sambaquis, large shell mounds, along the shores of Santa Catarina."
+   },
+   {
+    "when": "1600s",
+    "text": "Jesuit missions with Guaraní people arise. Raiders from São Paulo attack them and enslave many in the 1630s."
+   },
+   {
+    "when": "1824-1875",
+    "text": "German settlers begin arriving in 1824 and Italian settlers in 1875, making new homes in the south."
+   },
+   {
+    "when": "1835-1845",
+    "text": "In the Farroupilha War, rebels in Rio Grande do Sul fight the Brazilian Empire."
+   },
+   {
+    "when": "1986",
+    "text": "Iguaçu National Park, home of great waterfalls in Paraná, joins the World Heritage List."
+   }
+  ],
+  "wildlife": "The azure jay is the official bird of Paraná. Toucans and jaguars live in the forests of Iguaçu.",
+  "sources": [
+   "https://revistapesquisa.fapesp.br/en/lower-sea-fewer-shell-mounds/",
+   "https://agencia.fapesp.br/51176",
+   "https://en.wikipedia.com/wiki/History_of_Rio_Grande_do_Sul",
+   "https://en.wikipedia.com/wiki/German_colonization_in_Rio_Grande_do_Sul",
+   "https://whc.unesco.org/en/list/355",
+   "https://fatbirder.com/?p=8788"
+  ]
+ },
+ {
+  "id": "pe-north",
+  "country": "PE",
+  "name": "North Coast and Cajamarca",
+  "states": [
+   "Tumbes",
+   "Piura",
+   "Lambayeque",
+   "La Libertad",
+   "Cajamarca"
+  ],
+  "tagline": "Adobe cities and royal tombs",
+  "history": [
+   {
+    "when": "c. 100-700",
+    "text": "The Moche culture flourishes on the north coast, with a centre near today's Trujillo."
+   },
+   {
+    "when": "c. 900-1470",
+    "text": "The Chimú rise and build Chan Chan, a vast city of mud brick."
+   },
+   {
+    "when": "c. 1470",
+    "text": "The Inca conquer the Chimú and bring the north coast into their empire."
+   },
+   {
+    "when": "1532",
+    "text": "In the plaza of Cajamarca, Pizarro's men ambush and capture the Inca ruler Atahualpa, killing thousands of his largely unarmed followers."
+   },
+   {
+    "when": "1987",
+    "text": "Archaeologists find the largely intact Moche tomb of the Lord of Sipán in Lambayeque."
+   }
+  ],
+  "wildlife": "Peru has more than 1,800 bird species, shaped by habitats from cool ocean coast to high mountains and rainforest.",
+  "sources": [
+   "https://www.thecollector.com/discover-land-moche-northern-peru",
+   "https://en.wikipedia.org/wiki/Pre-Columbian_Peru",
+   "https://en.wikipedia.org/wiki/Battle_of_Cajamarca",
+   "https://www.peruforless.com/blog/birding-in-peru"
+  ]
+ },
+ {
+  "id": "pe-central-coast",
+  "country": "PE",
+  "name": "Lima and South-Central Coast",
+  "states": [
+   "Lima",
+   "Lima Province",
+   "Callao",
+   "Ica"
+  ],
+  "tagline": "Desert shores and very old cities",
+  "history": [
+   {
+    "when": "c. 3000 BC",
+    "text": "People at Caral, in the Supe valley, build one of the oldest known cities in the Americas."
+   },
+   {
+    "when": "c. 800-100 BC",
+    "text": "The Paracas culture buries its dead with richly woven textiles."
+   },
+   {
+    "when": "c. 100 BC-AD 800",
+    "text": "The Nazca make painted pottery and draw giant figures on the desert floor."
+   },
+   {
+    "when": "1535",
+    "text": "Francisco Pizarro founds Lima, which becomes a centre of Spanish rule."
+   },
+   {
+    "when": "28 July 1821",
+    "text": "José de San Martín proclaims Peru's independence in Lima's main square."
+   }
+  ],
+  "wildlife": "The cool Humboldt Current feeds huge seabird colonies. Humboldt penguins, cormorants and pelicans can be seen at the Ballestas Islands.",
+  "sources": [
+   "https://www.zonacaral.gob.pe/management-and-protection-of-archaeological-sites/world-heritage",
+   "https://www.wikipedia.org/wiki/Nazca_people",
+   "https://www.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Peru",
+   "https://www.argentina.gob.ar/noticias/28-de-julio-bicentenario-de-la-independencia-del-peru",
+   "https://www.discoverwildlife.com/environment/holidays-days-out/south-america/wildlife-travel-what-animals-can-i-see-in-peru"
+  ]
+ },
+ {
+  "id": "pe-central-highlands",
+  "country": "PE",
+  "name": "Central Highlands",
+  "states": [
+   "Áncash",
+   "Huánuco",
+   "Pasco",
+   "Junín",
+   "Huancavelica",
+   "Ayacucho",
+   "Apurímac"
+  ],
+  "tagline": "Mountain temples and high lakes",
+  "history": [
+   {
+    "when": "c. 1500-300 BC",
+    "text": "The Chavín culture grows in the Andes. Its temple centre, Chavín de Huántar, draws people from far away."
+   },
+   {
+    "when": "c. 600-1000",
+    "text": "The Wari build a powerful state that spreads its settlements across much of the Andes."
+   },
+   {
+    "when": "6 August 1824",
+    "text": "Independence forces win the Battle of Junín, fought largely on horseback."
+   },
+   {
+    "when": "9 December 1824",
+    "text": "The Battle of Ayacucho is a decisive defeat for Spanish rule in South America."
+   },
+   {
+    "when": "1825",
+    "text": "The city of Huamanga is renamed Ayacucho in honour of the battle."
+   }
+  ],
+  "wildlife": "The Junín grebe, an endangered flightless waterbird, lives only on Lake Junín.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Peru",
+   "https://www.wikipedia.org/wiki/Battle_of_Junin",
+   "https://www.wikipedia.org/wiki/Battle_of_Ayacucho",
+   "https://datazone.birdlife.org/species/factsheet/junin-grebe-podiceps-taczanowskii"
+  ]
+ },
+ {
+  "id": "pe-south",
+  "country": "PE",
+  "name": "Southern Andes",
+  "states": [
+   "Cusco",
+   "Puno",
+   "Arequipa",
+   "Moquegua",
+   "Tacna"
+  ],
+  "tagline": "Inca heartland and Lake Titicaca",
+  "history": [
+   {
+    "when": "c. 500-1000",
+    "text": "The Tiwanaku culture thrives in the Lake Titicaca basin."
+   },
+   {
+    "when": "1400s",
+    "text": "The Inca, governing from Cusco, build a large Andean empire."
+   },
+   {
+    "when": "c. 1450",
+    "text": "Machu Picchu is built as an Inca estate high above a river valley."
+   },
+   {
+    "when": "1780-1781",
+    "text": "Túpac Amaru II leads a great uprising against colonial abuses. He is captured and executed in Cusco in 1781."
+   },
+   {
+    "when": "1983",
+    "text": "The Historic Sanctuary of Machu Picchu is added to the World Heritage List."
+   }
+  ],
+  "wildlife": "The Titicaca grebe, a flightless and endangered bird, has its main home on Lake Titicaca.",
+  "sources": [
+   "https://web.gps.caltech.edu/~clay/PeruTrip/Talks/Pre-Inca-History-Liu.pdf",
+   "https://whc.unesco.org/en/list/274/",
+   "https://en.wikipedia.com/wiki/Sierra_Uprising",
+   "https://datazone.birdlife.org/species/factsheet/titicaca-grebe-rollandia-microptera/text"
+  ]
+ },
+ {
+  "id": "pe-amazon",
+  "country": "PE",
+  "name": "Amazon and Cloud Forest",
+  "states": [
+   "Amazonas",
+   "San Martín",
+   "Loreto",
+   "Ucayali",
+   "Madre de Dios"
+  ],
+  "tagline": "Cloud warriors and rainforest rivers",
+  "history": [
+   {
+    "when": "c. 500-1570",
+    "text": "The Chachapoya people live at Kuelap, a great walled town on a mountain ridge, building most of it around 900-1100."
+   },
+   {
+    "when": "1538",
+    "text": "Spaniards found the city of Chachapoyas."
+   },
+   {
+    "when": "c. 1570",
+    "text": "Kuelap is abandoned in the years after the Spanish conquest."
+   },
+   {
+    "when": "c. 1879-1912",
+    "text": "A rubber boom brings terrible forced labour and mass death to Indigenous peoples of the Putumayo."
+   },
+   {
+    "when": "1920",
+    "text": "Peru's constitution recognises the legal existence of Indigenous communities."
+   }
+  ],
+  "wildlife": "In the Manu cloud forest, bright orange male Andean cocks-of-the-rock, Peru's national bird, display at dawn. Hoatzins and harpy eagles live in the region too.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ku%C3%A9lap",
+   "https://www.wikipedia.org/wiki/Chachapoyas,_Peru",
+   "https://www.wikipedia.org/wiki/Putumayo_genocide",
+   "https://tesis.pucp.edu.pe/repositorio/handle/20.500.12404/6708",
+   "https://a-z-animals.com/blog/andean-cock-of-the-rock-national-bird-of-peru/"
+  ]
+ },
+ {
+  "id": "co-caribbean",
+  "country": "CO",
+  "name": "Caribbean",
+  "states": [
+   "Atlántico",
+   "Bolívar",
+   "Cesar",
+   "Córdoba",
+   "La Guajira",
+   "Magdalena",
+   "Sucre"
+  ],
+  "tagline": "Lost cities and walled ports",
+  "history": [
+   {
+    "when": "c. 800",
+    "text": "In the Sierra Nevada de Santa Marta, the Tairona are building Teyuna, now often called the Lost City."
+   },
+   {
+    "when": "1525",
+    "text": "The Spanish establish Santa Marta. Early contact with the Tairona brings violence."
+   },
+   {
+    "when": "1533",
+    "text": "Pedro de Heredia founds Cartagena on the site of an Indigenous village."
+   },
+   {
+    "when": "c. 1600",
+    "text": "Benkos Biohó leads people escaping slavery; San Basilio de Palenque keeps that story and its own language alive."
+   },
+   {
+    "when": "1811",
+    "text": "On 11 November, Cartagena declares independence from Spain."
+   }
+  ],
+  "wildlife": "The Sierra Nevada de Santa Marta has birds found nowhere else, such as the Santa Marta parakeet. La Guajira, home of the Wayuu people, draws shorebirds.",
+  "sources": [
+   "https://www.worldhistory.org/Tairona_Civilization",
+   "https://www.wikipedia.org/wiki/Teyuna",
+   "https://en.wikipedia.org/wiki/Timeline_of_Cartagena,_Colombia",
+   "https://en.wikipedia.org/wiki/San_Basilio_de_Palenque",
+   "https://datazone.birdlife.org/eba/factsheet/36",
+   "https://minorityrights.org/communities/wayuu/"
+  ]
+ },
+ {
+  "id": "co-andes",
+  "country": "CO",
+  "name": "Andes",
+  "states": [
+   "Antioquia",
+   "Boyacá",
+   "Caldas",
+   "Cundinamarca",
+   "Bogota",
+   "Norte de Santander",
+   "Quindío",
+   "Risaralda",
+   "Santander",
+   "Tolima"
+  ],
+  "tagline": "High plains and coffee hills",
+  "history": [
+   {
+    "when": "Before 1538",
+    "text": "The Muisca live on the high plateau of today's Cundinamarca and Boyacá, joined in confederations."
+   },
+   {
+    "when": "1538",
+    "text": "Gonzalo Jiménez de Quesada founds Bogotá in Muisca territory."
+   },
+   {
+    "when": "1781",
+    "text": "The Comunero Revolt against new taxes begins in Socorro and draws thousands of people."
+   },
+   {
+    "when": "7 August 1819",
+    "text": "Bolívar's army wins the Battle of Boyacá, securing independence for New Granada."
+   },
+   {
+    "when": "2011",
+    "text": "UNESCO lists the Coffee Cultural Landscape, where farming families grow coffee on steep Andean slopes."
+   }
+  ],
+  "wildlife": "The Andean condor is Colombia's national bird. Spectacled bears roam the Chingaza páramo near Bogotá, and tall wax palms rise in Quindío.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/Spanish_conquest_of_the_Muisca",
+   "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/historia-de-bogota-recorrido-por-la-historia-de-la-ciudad-de-bogota",
+   "https://en.wikipedia.com/wiki/Revoluci%C3%B3n_Comunera",
+   "https://whc.unesco.org/JA/list/1121",
+   "https://historianatural.unal.edu.co/expo1/condor_eng.html",
+   "https://www.wikipedia.org/wiki/Eje_cafetero"
+  ]
+ },
+ {
+  "id": "co-pacific-southwest",
+  "country": "CO",
+  "name": "Pacific and Southwest",
+  "states": [
+   "Chocó",
+   "Valle del Cauca",
+   "Cauca",
+   "Nariño",
+   "Huila"
+  ],
+  "tagline": "Stone guardians and rainy forests",
+  "history": [
+   {
+    "when": "1st-8th century",
+    "text": "A culture at San Agustín, in Huila, carves large stone figures at burial and ritual sites."
+   },
+   {
+    "when": "1536-1537",
+    "text": "Sebastián de Belalcázar founds Cali and then Popayán."
+   },
+   {
+    "when": "1991",
+    "text": "A new constitution calls for a law on collective land titles for Black communities of the Pacific."
+   },
+   {
+    "when": "1993",
+    "text": "Law 70 recognises those communities and their right to collective land."
+   },
+   {
+    "when": "1995",
+    "text": "The San Agustín Archaeological Park joins the World Heritage List."
+   }
+  ],
+  "wildlife": "The Chocó forests hold many birds found nowhere else. Humpback whales come to the waters off Utría National Park to give birth.",
+  "sources": [
+   "https://whc.unesco.org/en/list/744",
+   "https://www.wikipedia.com/wiki/Colombian_history",
+   "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=7388",
+   "https://datazone.birdlife.org/eba/factsheet/42",
+   "https://www.keybiodiversityareas.org/site/factsheet/14454"
+  ]
+ },
+ {
+  "id": "co-llanos",
+  "country": "CO",
+  "name": "Llanos",
+  "states": [
+   "Arauca",
+   "Casanare",
+   "Meta",
+   "Vichada"
+  ],
+  "tagline": "Flooded plains and cowboy songs",
+  "history": [
+   {
+    "when": "Long before Europeans",
+    "text": "Indigenous peoples, including ancestors of today's Sikuani, live on the plains, many by hunting and gathering."
+   },
+   {
+    "when": "Colonial era",
+    "text": "Catholic missions spread across the Llanos. Jesuits run large cattle estates to support their work."
+   },
+   {
+    "when": "1819",
+    "text": "Bolívar's campaign sets out across the Andes with help from Casanare, leading to victory at Boyacá."
+   },
+   {
+    "when": "Living tradition",
+    "text": "Llanero cowboy culture, with Indigenous, African and European roots, keeps joropo music and dance alive."
+   }
+  ],
+  "wildlife": "Flocks of scarlet ibises and tall jabiru storks fill the wetlands, along with capybaras. The rare Orinoco crocodile is protected in Casanare.",
+  "sources": [
+   "https://repositorio.uasb.edu.ec/bitstream/10644/10181/1/TD219-DECLA-Avila-Luchas.pdf",
+   "https://revistas.unal.edu.co/index.php/achsc/article/download/16710/17599/52314",
+   "https://www.wanderlustmagazine.com/?p=22879",
+   "https://theculturetrip.com/articles/11-amazing-things-to-see-and-do-in-colombias-eastern-plains",
+   "https://doaj.org/article/20aa5de4099a43119ec1e0403ae9b02c"
+  ]
+ },
+ {
+  "id": "co-amazon",
+  "country": "CO",
+  "name": "Amazon",
+  "states": [
+   "Amazonas",
+   "Caquetá",
+   "Guainía",
+   "Guaviare",
+   "Putumayo",
+   "Vaupés"
+  ],
+  "tagline": "Painted cliffs and pink dolphins",
+  "history": [
+   {
+    "when": "Ancient times",
+    "text": "Indigenous artists paint rock shelters in the Chiribiquete mountains with many thousands of images."
+   },
+   {
+    "when": "c. 1879-1912",
+    "text": "Rubber companies force Indigenous people of the Putumayo to work, with great violence and loss of life."
+   },
+   {
+    "when": "1922",
+    "text": "A treaty between Colombia and Peru sets their border and gives Colombia access to the Amazon at Leticia."
+   },
+   {
+    "when": "1932-1933",
+    "text": "Colombia and Peru fight over Leticia. It remains part of Colombia."
+   },
+   {
+    "when": "2018",
+    "text": "Chiribiquete National Park is declared a World Heritage Site."
+   }
+  ],
+  "wildlife": "Pink river dolphins swim near Puerto Nariño, home to Ticuna, Cocama and Yagua communities. Jaguars prowl the forest.",
+  "sources": [
+   "https://whc.unesco.org/en/list/1174",
+   "https://www.wikipedia.org/wiki/Putumayo_genocide",
+   "https://en.wikipedia.org/wiki/Colombia%E2%80%93Peru_War",
+   "https://colombia.travel/en/puerto-narino",
+   "https://www.pbs.org/video/two-rivers-1bwmpv"
+  ]
+ },
+ {
+  "id": "us-northeast",
+  "country": "US",
+  "name": "Northeast",
+  "states": [
+   "Maine",
+   "New Hampshire",
+   "Vermont",
+   "Massachusetts",
+   "Rhode Island",
+   "Connecticut",
+   "New York",
+   "New Jersey",
+   "Pennsylvania"
+  ],
+  "tagline": "Longhouse lands, harbors and canals",
+  "history": [
+   {
+    "when": "Before colonization",
+    "text": "Haudenosaunee nations held a homeland stretching across much of what is now upstate New York."
+   },
+   {
+    "when": "1621",
+    "text": "The Wampanoag leader Massasoit and the English settlers of Plymouth Colony agreed a treaty of peace and mutual defense."
+   },
+   {
+    "when": "1776",
+    "text": "In Philadelphia, the Continental Congress adopted the Declaration of Independence from Britain."
+   },
+   {
+    "when": "1825",
+    "text": "The Erie Canal opened, linking the Great Lakes to the Atlantic by way of the Hudson River. The canal and settlement displaced many Haudenosaunee."
+   }
+  ],
+  "wildlife": "Listen for the common loon on northern lakes, where its long wail carries far across the water.",
+  "sources": [
+   "https://daily.jstor.org/the-erie-canal-at-200",
+   "https://www.canals.ny.gov/About/History",
+   "https://en.wikipedia.org/wiki/Wampanoag_treaty",
+   "https://www.history.com/this-day-in-history/march-22/the-pilgrim-wampanoag-peace-treaty",
+   "https://www.archives.gov/founding-docs/declaration",
+   "https://www.audubon.org/field-guide/bird/common-loon"
+  ]
+ },
+ {
+  "id": "us-southeast",
+  "country": "US",
+  "name": "Southeast",
+  "states": [
+   "Delaware",
+   "Maryland",
+   "District of Columbia",
+   "Virginia",
+   "West Virginia",
+   "Kentucky",
+   "Tennessee",
+   "North Carolina",
+   "South Carolina",
+   "Georgia",
+   "Florida",
+   "Alabama",
+   "Mississippi",
+   "Arkansas",
+   "Louisiana"
+  ],
+  "tagline": "Ancient earthworks, wetlands and hard history",
+  "history": [
+   {
+    "when": "c. 1700-1100 BCE",
+    "text": "People built the great earthen mounds and ridges of Poverty Point in what is now Louisiana."
+   },
+   {
+    "when": "1607",
+    "text": "English colonists founded Jamestown in Virginia, their first lasting settlement in North America, on Indigenous land."
+   },
+   {
+    "when": "1830s",
+    "text": "Under the 1830 Indian Removal Act, Native nations were forced west. Thousands of Cherokee and others died on or after the journey."
+   },
+   {
+    "when": "1861",
+    "text": "The bombardment of Fort Sumter in South Carolina began the American Civil War."
+   },
+   {
+    "when": "1955-1956",
+    "text": "Black residents of Montgomery, Alabama, boycotted the buses for over a year, and bus segregation was struck down."
+   }
+  ],
+  "wildlife": "Pink roseate spoonbills feed along the south Florida coast and in the Everglades, where scientists watch them as a sign of the wetland's health.",
+  "sources": [
+   "https://www.nps.gov/articles/000/monumental-earthworks-of-poverty-point-world-heritage-site.htm",
+   "https://neh.gov/divisions/preservation/featured-project/poverty-point-preservation-prehistoric-world-heritage-site",
+   "https://www.nps.gov/jame/learn/historyculture/a-short-history-of-jamestown.htm",
+   "https://www.nps.gov/articles/trailoftears.htm",
+   "https://www.nps.gov/articles/battle-of-fort-sumter-april-1861.htm",
+   "https://kinginstitute.stanford.edu/montgomery-bus-boycott",
+   "https://home.nps.gov/ever/learn/nature/roseatespoonbill.htm"
+  ]
+ },
+ {
+  "id": "us-midwest",
+  "country": "US",
+  "name": "Midwest",
+  "states": [
+   "Ohio",
+   "Indiana",
+   "Illinois",
+   "Michigan",
+   "Wisconsin",
+   "Minnesota",
+   "Iowa",
+   "Missouri"
+  ],
+  "tagline": "Mound cities, great lakes and busy factories",
+  "history": [
+   {
+    "when": "c. 1050-1150",
+    "text": "Cahokia, near today's St. Louis, was at its height: a city of perhaps 10,000 to 20,000 people with around 120 mounds."
+   },
+   {
+    "when": "1787",
+    "text": "The Northwest Ordinance set up the Northwest Territory, a US framework for governing lands where many Native nations lived."
+   },
+   {
+    "when": "1832",
+    "text": "In the Black Hawk War, US forces defeated a band of Sauk and Fox led by Black Hawk, and more Native land was ceded."
+   },
+   {
+    "when": "1913",
+    "text": "Ford began using a moving assembly line at its Highland Park plant in Michigan, speeding up car making."
+   }
+  ],
+  "wildlife": "The common loon's yodels and laughing calls belong to the northern lakes. Minnesota, which made it the state bird, has more nesting loons than any state but Alaska.",
+  "sources": [
+   "https://whc.unesco.org/en/list/198/",
+   "https://en.wikipedia.org/wiki/Cahokia",
+   "https://www.history.com/this-day-in-history/July-13/congress-enacts-the-northwest-ordinance",
+   "https://ebsco.com/research-starters/history/black-hawk-war",
+   "https://corporate.ford.com/articles/history/moving-assembly-line/",
+   "https://www.audubon.org/field-guide/bird/common-loon",
+   "https://www.allaboutbirds.org/news/?p=56828",
+   "https://www.wikipedia.com/wiki/State_game_bird"
+  ]
+ },
+ {
+  "id": "us-great-plains",
+  "country": "US",
+  "name": "Great Plains",
+  "states": [
+   "North Dakota",
+   "South Dakota",
+   "Nebraska",
+   "Kansas",
+   "Oklahoma",
+   "Texas"
+  ],
+  "tagline": "Big skies, bison and prairie",
+  "history": [
+   {
+    "when": "1803",
+    "text": "In the Louisiana Purchase, the US bought France's claim to a vast area including much of the Plains, home to many Native nations."
+   },
+   {
+    "when": "1830s",
+    "text": "The US forced southeastern Native nations to move west of the Mississippi, many of them to Indian Territory, now Oklahoma."
+   },
+   {
+    "when": "1862",
+    "text": "The Homestead Act offered settlers 160 acres of public land, much of it taken from Native nations, if they lived on it and improved it for five years."
+   },
+   {
+    "when": "1880s",
+    "text": "Bison, once numbering in the millions and central to Plains nations, had been hunted down to very few."
+   },
+   {
+    "when": "1930s",
+    "text": "In the Dust Bowl, drought and blowing soil brought failed harvests and deep hardship to the Plains."
+   }
+  ],
+  "wildlife": "Each migration season, great flocks of sandhill cranes gather along Nebraska's Platte River, filling the air with rolling calls.",
+  "sources": [
+   "https://www.fws.gov/story/2025-04/heart-american-heartlands",
+   "https://www.archives.gov/publications/prologue/2012/winter/homestead.pdf",
+   "https://www.nps.gov/trte/learn/historyculture/index.htm",
+   "https://www.nps.gov/jeff/planyourvisit/settlement-of-the-southern-plains.htm",
+   "https://www.americanyawp.com/commentpress/?p=60",
+   "https://forum.inaturalist.org/t/what-should-your-states-bird-be/36821?page=3"
+  ]
+ },
+ {
+  "id": "us-southwest",
+  "country": "US",
+  "name": "Southwest",
+  "states": [
+   "Arizona",
+   "New Mexico"
+  ],
+  "tagline": "Canyon towns and desert songs",
+  "history": [
+   {
+    "when": "c. 850-1150",
+    "text": "Chaco Canyon was a major center of Ancestral Puebloan life, with large stone buildings."
+   },
+   {
+    "when": "1680",
+    "text": "Pueblo peoples united in a revolt that drove Spanish colonists out of New Mexico. The Spanish returned in 1692."
+   },
+   {
+    "when": "1848",
+    "text": "The Treaty of Guadalupe Hidalgo ended the Mexican-American War and passed much of this region from Mexico to the US."
+   },
+   {
+    "when": "1864",
+    "text": "On the Long Walk, US forces marched thousands of Navajo people to Bosque Redondo. Many died."
+   },
+   {
+    "when": "1868",
+    "text": "A treaty allowed the Navajo to return to part of their homeland."
+   }
+  ],
+  "wildlife": "The greater roadrunner is New Mexico's state bird, while Arizona chose the cactus wren, a noisy desert resident.",
+  "sources": [
+   "https://www.nps.gov/chcu/learn/upload/Chaco-Brief-History.pdf",
+   "https://www.nps.gov/chcu/learn/historyculture/historic-period.htm",
+   "https://history.com/topics/us-states/arizona",
+   "https://www.history.com/articles/new-mexico",
+   "https://www.wikipedia.com/wiki/State_game_bird"
+  ]
+ },
+ {
+  "id": "us-mountain-west",
+  "country": "US",
+  "name": "Mountain West",
+  "states": [
+   "Montana",
+   "Idaho",
+   "Wyoming",
+   "Colorado",
+   "Utah",
+   "Nevada"
+  ],
+  "tagline": "High peaks, geysers and open valleys",
+  "history": [
+   {
+    "when": "1869",
+    "text": "The first transcontinental railroad was completed at Promontory Summit in Utah Territory."
+   },
+   {
+    "when": "1872",
+    "text": "Yellowstone became a national park, on lands long known and used by Native peoples."
+   },
+   {
+    "when": "1876",
+    "text": "Lakota and Cheyenne fighters defeated US Army troops under Custer at the Little Bighorn in Montana."
+   },
+   {
+    "when": "1877",
+    "text": "The Nez Perce fought a running retreat from the US Army before Chief Joseph surrendered near the Canadian border."
+   }
+  ],
+  "wildlife": "Yellowstone shelters bison, elk, wolves and trumpeter swans.",
+  "sources": [
+   "https://www.nps.gov/libi/learn/a-chronology-of-the-battle-of-the-little-bighorn.htm",
+   "https://npg.si.edu/exhibit/frontier/chronology_3.html",
+   "https://wilderness.net/learn-about-wilderness/history/1850-1900.php",
+   "https://www.nps.gov/yell/learn/upload/8_RI_2024_Wildlife.pdf",
+   "https://home.nps.gov/yell/learn/nature/trumpeter-swan.htm"
+  ]
+ },
+ {
+  "id": "us-pacific",
+  "country": "US",
+  "name": "Pacific Coast and Alaska",
+  "states": [
+   "California",
+   "Oregon",
+   "Washington",
+   "Alaska"
+  ],
+  "tagline": "Salmon rivers and a very long shore",
+  "history": [
+   {
+    "when": "1769",
+    "text": "A Spanish expedition entered Alta California. Missions followed, on lands where many Indigenous peoples lived."
+   },
+   {
+    "when": "1805",
+    "text": "The Lewis and Clark expedition reached the Pacific near the mouth of the Columbia River."
+   },
+   {
+    "when": "1848",
+    "text": "Gold found on California's American River set off a huge rush of newcomers, with devastating results for Native Californians."
+   },
+   {
+    "when": "1867",
+    "text": "The US bought Russia's claim to Alaska, the homeland of many Alaska Native peoples, for $7.2 million."
+   },
+   {
+    "when": "1971-1974",
+    "text": "A 1971 law settled Alaska Native land claims, and the 1974 Boldt ruling upheld tribal treaty fishing rights in Washington."
+   }
+  ],
+  "wildlife": "Salmon and steelhead run the rivers of the Northwest, where they are central to many tribes and feed a web of wildlife.",
+  "sources": [
+   "https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/colonization/american-acquisition-and-migration/",
+   "https://www.nps.gov/articles/clark-knew-they-were-near-pacific.htm",
+   "https://npg.si.edu/exhibit/frontier/chronology.html",
+   "https://ebsco.com/research-starters/history/alaska-native-claims-settlement-act",
+   "https://www.fws.gov/story/50-years-boldt-decision"
+  ]
+ },
+ {
+  "id": "us-hawaii",
+  "country": "US",
+  "name": "Hawaiʻi",
+  "states": [
+   "Hawaii"
+  ],
+  "tagline": "Islands reached by voyaging canoes",
+  "history": [
+   {
+    "when": "Early settlement",
+    "text": "Polynesian voyagers crossed the open Pacific and became the first people to settle the Hawaiian Islands."
+   },
+   {
+    "when": "1810",
+    "text": "Kamehameha I brought all the main islands together in one Hawaiian Kingdom."
+   },
+   {
+    "when": "1893",
+    "text": "A group of mainly American and European residents overthrew Queen Liliʻuokalani, after US Marines had landed in Honolulu."
+   },
+   {
+    "when": "1898",
+    "text": "The United States annexed Hawaiʻi, despite opposition from many Native Hawaiians."
+   },
+   {
+    "when": "1959",
+    "text": "Hawaiʻi became the 50th US state."
+   }
+  ],
+  "wildlife": "The nēnē, or Hawaiian goose, is the state bird and is slowly recovering. The bright red ʻiʻiwi, with its curved bill, lives in native forests.",
+  "sources": [
+   "https://www.history.com/topics/us-states/hawaii",
+   "https://en.wikipedia.com/wiki/Hawaiian_Revolution_of_1893",
+   "https://www.pbs.org/wnet/americanmasters/learn-the-rich-history-of-hawaii/21599",
+   "https://www.ebsco.com/research-starters/history/alaska-and-hawaii-gain-statehood",
+   "https://www.nps.gov/hale/learn/nature/haleakala-nene.htm",
+   "https://www.nps.gov/havo/learn/nature/birds.htm"
+  ]
+ },
+ {
+  "id": "ca-atlantic",
+  "country": "CA",
+  "name": "Atlantic Canada",
+  "states": [
+   "Newfoundland and Labrador",
+   "Nova Scotia",
+   "New Brunswick",
+   "Prince Edward Island"
+  ],
+  "tagline": "Sea cliffs, puffins and old harbors",
+  "history": [
+   {
+    "when": "c. 1000",
+    "text": "Norse voyagers built a short-lived camp at L'Anse aux Meadows in Newfoundland, a place Indigenous peoples had also used."
+   },
+   {
+    "when": "1755-1763",
+    "text": "British authorities deported about 10,000 French-speaking Acadians, and many died of disease, hunger or shipwreck."
+   },
+   {
+    "when": "1867",
+    "text": "Nova Scotia and New Brunswick joined in forming the Canadian Confederation."
+   },
+   {
+    "when": "1949",
+    "text": "Newfoundland became Canada's tenth province."
+   }
+  ],
+  "wildlife": "Witless Bay in Newfoundland hosts North America's largest Atlantic puffin colony.",
+  "sources": [
+   "https://parks.canada.ca/en/lhn-nhs/nl/meadows",
+   "https://thecanadianencyclopedia.ca/en/article/lanse-aux-meadows",
+   "https://thecanadianencyclopedia.ca/en/timeline/acadian-history",
+   "https://www.parks.canada.ca/culture/designation/evenement-event/terre-neuve-confederation-newfoundland",
+   "https://www.gov.nl.ca/ecc/natural-areas/wer/r-wbe"
+  ]
+ },
+ {
+  "id": "ca-quebec",
+  "country": "CA",
+  "name": "Québec",
+  "states": [
+   "Québec"
+  ],
+  "tagline": "The St. Lawrence and the northern forest",
+  "history": [
+   {
+    "when": "1608",
+    "text": "Samuel de Champlain founded Québec City on the St. Lawrence, on land long used by Indigenous peoples."
+   },
+   {
+    "when": "1701",
+    "text": "The Great Peace of Montréal was signed by New France and more than 30 First Nations."
+   },
+   {
+    "when": "1759",
+    "text": "British forces won the Battle of the Plains of Abraham, a turning point in the fall of New France."
+   },
+   {
+    "when": "1960s",
+    "text": "The Quiet Revolution brought rapid social and political change and a new sense of Québec identity."
+   },
+   {
+    "when": "1975",
+    "text": "Cree and Inuit signed the James Bay and Northern Québec Agreement with governments and Hydro-Québec."
+   }
+  ],
+  "wildlife": "Bonaventure Island, off the Gaspé coast, is home to one of the world's great colonies of northern gannets.",
+  "sources": [
+   "https://thecanadianencyclopedia.ca/en/timeline/quebec",
+   "https://www.sqrc.gouv.qc.ca/representation-quebec-canada/ottawa/documents/Grande-Paix_AN.pdf",
+   "https://en.wikipedia.com/wiki/Quebec_history",
+   "https://thecanadianencyclopedia.ca/en/article/james-bay-and-northern-quebec-agreement",
+   "https://www.canada.ca/en/environment-climate-change/services/migratory-bird-sanctuaries/locations/bonaventure-island-perce-rock.html"
+  ]
+ },
+ {
+  "id": "ca-ontario",
+  "country": "CA",
+  "name": "Ontario",
+  "states": [
+   "Ontario"
+  ],
+  "tagline": "Great Lakes and river country",
+  "history": [
+   {
+    "when": "1784",
+    "text": "The Haldimand Proclamation granted land along the Grand River to the Six Nations, who had been allies of Britain."
+   },
+   {
+    "when": "1791",
+    "text": "Britain split the Province of Québec, creating Upper Canada in what is now southern Ontario."
+   },
+   {
+    "when": "1813",
+    "text": "The Shawnee leader Tecumseh, allied with the British, was killed at the Battle of the Thames."
+   },
+   {
+    "when": "1867",
+    "text": "Ontario became one of the first four provinces of the new Canadian Confederation."
+   }
+  ],
+  "wildlife": "Common loons call across northern lakes and pause on the Great Lakes during migration.",
+  "sources": [
+   "https://www.thecanadianencyclopedia.ca/en/article/haldimand-proclamation",
+   "https://www.thecanadianencyclopedia.ca/en/article/upper-canada",
+   "https://thecanadianencyclopedia.ca/index.php/en/article/battle-of-the-thames-moraviantown",
+   "https://en.wikipedia.com/wiki/Canadian_Independence",
+   "https://www.audubon.org/birds/common-loon"
+  ]
+ },
+ {
+  "id": "ca-prairies",
+  "country": "CA",
+  "name": "Prairies",
+  "states": [
+   "Manitoba",
+   "Saskatchewan",
+   "Alberta"
+  ],
+  "tagline": "Grass seas, buffalo trails and wheat",
+  "history": [
+   {
+    "when": "For about 6,000 years",
+    "text": "Plains peoples used Head-Smashed-In Buffalo Jump in Alberta to hunt bison."
+   },
+   {
+    "when": "1869-1870",
+    "text": "The Red River Resistance, led in large part by the Métis, was followed by the creation of Manitoba."
+   },
+   {
+    "when": "1876",
+    "text": "Treaty 6 was signed by the Crown with Cree, Assiniboine and other peoples at Fort Carlton and Fort Pitt."
+   },
+   {
+    "when": "1919",
+    "text": "The Winnipeg General Strike saw workers walk off the job for about six weeks."
+   }
+  ],
+  "wildlife": "The small, long-legged burrowing owl lives on open short-grass prairie and is endangered in Canada.",
+  "sources": [
+   "https://whc.unesco.org/en/list/158",
+   "https://thecanadianencyclopedia.ca/en/article/head-smashed-in-buffalo-jump",
+   "https://www.wikipedia.org/wiki/Timeline_of_Manitoba_history",
+   "https://thecanadianencyclopedia.ca/index.php/en/timeline/saskatchewan",
+   "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/burrowing-owl-2017.html"
+  ]
+ },
+ {
+  "id": "ca-british-columbia",
+  "country": "CA",
+  "name": "British Columbia",
+  "states": [
+   "British Columbia"
+  ],
+  "tagline": "Rainforest, rivers and mountains",
+  "history": [
+   {
+    "when": "1858",
+    "text": "The Fraser River gold rush drew thousands of prospectors onto First Nations lands, and Britain declared the mainland a colony."
+   },
+   {
+    "when": "1871",
+    "text": "British Columbia joined Canada, with a promise of a railway linking it to the east."
+   },
+   {
+    "when": "1885",
+    "text": "The last spike of the Canadian Pacific Railway was driven at Craigellachie."
+   },
+   {
+    "when": "2000",
+    "text": "The Nisga'a Treaty took effect, B.C.'s first modern treaty, recognizing Nisga'a land and self-government."
+   }
+  ],
+  "wildlife": "The crested, deep blue Steller's jay is the provincial bird and is found throughout B.C.",
+  "sources": [
+   "https://thecanadianencyclopedia.ca/en/article/british-columbia-and-confederation",
+   "https://thecanadianencyclopedia.ca/index.php/en/article/gold-rush-sparked-american-interest-in-bc-feature",
+   "https://historymuseum.ca/history-hall/the-rail-from-sea-to-sea",
+   "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2020/05/may-11-marks-the-20th-anniversary-of-the-nisgaa-treaty.html",
+   "https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/symbols-of-bc"
+  ]
+ },
+ {
+  "id": "ca-north",
+  "country": "CA",
+  "name": "The North",
+  "states": [
+   "Yukon",
+   "Northwest Territories",
+   "Nunavut"
+  ],
+  "tagline": "Tundra, sea ice and long summer light",
+  "history": [
+   {
+    "when": "About 1000-1300",
+    "text": "Thule people, ancestors of today's Inuit, spread east across the Arctic."
+   },
+   {
+    "when": "1576",
+    "text": "English explorer Martin Frobisher reached Baffin Island and met Inuit while seeking a Northwest Passage."
+   },
+   {
+    "when": "1870",
+    "text": "Canada took over Rupert's Land and the North-Western Territory, lands where Indigenous peoples had long lived."
+   },
+   {
+    "when": "1896-1898",
+    "text": "The Klondike gold rush brought crowds north, and Yukon became a separate territory in 1898."
+   },
+   {
+    "when": "1999",
+    "text": "Nunavut became a territory, carved from the eastern Northwest Territories."
+   }
+  ],
+  "wildlife": "This is the land of caribou, muskoxen and polar bears, with gyrfalcons and snowy owls hunting over the tundra.",
+  "sources": [
+   "https://thecanadianencyclopedia.ca/en/article/thule-culture",
+   "https://historymuseum.ca/cmc/exhibitions/hist/frobisher/fraft01e.html",
+   "https://thecanadianencyclopedia.ca/en/article/yukon-and-confederation",
+   "https://thecanadianencyclopedia.ca/en/timeline/nunavut",
+   "https://www.gov.nt.ca/ecc/en/services/nwt-state-environment-report/15-state-wildlife",
+   "https://canadianbiodiversity.mcgill.ca/english/ecozones/northernarctic/northernarctic.htm"
+  ]
+ },
+ {
+  "id": "mx-north",
+  "country": "MX",
+  "name": "Northern Mexico",
+  "states": [
+   "Baja California",
+   "Baja California Sur",
+   "Sonora",
+   "Chihuahua",
+   "Coahuila",
+   "Nuevo León",
+   "Tamaulipas",
+   "Sinaloa",
+   "Durango",
+   "Zacatecas"
+  ],
+  "tagline": "Deserts, sierras and painted caves",
+  "history": [
+   {
+    "when": "Ancient times",
+    "text": "Early peoples painted huge figures of people and animals on rock shelters in the Sierra de San Francisco, Baja California Sur."
+   },
+   {
+    "when": "c. 700-1450",
+    "text": "The Casas Grandes culture flourished, with Paquimé in Chihuahua as its main town."
+   },
+   {
+    "when": "1546",
+    "text": "Spaniards found rich silver at Zacatecas, starting a mining boom on Indigenous lands."
+   },
+   {
+    "when": "1911",
+    "text": "Revolutionary forces took Ciudad Juárez, and the peace deal that followed led President Porfirio Díaz to step down."
+   }
+  ],
+  "wildlife": "Endangered thick-billed parrots nest in the pine and aspen forests of the Sierra Madre Occidental, and gray whales breed in Baja California Sur's lagoons.",
+  "sources": [
+   "https://whc.unesco.org/en/list/714/",
+   "https://whc.unesco.org/en/list/560/documents",
+   "https://en.wikipedia.org/wiki/Juan_de_Tolosa",
+   "https://www.wikipedia.com/wiki/Treaty_of_Ciudad_Ju%C3%A1rez",
+   "https://fieldguides.com/bird-tours/mexico-thick-billed-parrot-eared-quetzal/",
+   "https://www.ebsco.com/research-starters/history/whale-sanctuary-el-vizcaino"
+  ]
+ },
+ {
+  "id": "mx-west-bajio",
+  "country": "MX",
+  "name": "West and Bajío",
+  "states": [
+   "Nayarit",
+   "Jalisco",
+   "Colima",
+   "Michoacán",
+   "Aguascalientes",
+   "Guanajuato",
+   "Querétaro",
+   "San Luis Potosí"
+  ],
+  "tagline": "Agave fields, silver towns and butterflies",
+  "history": [
+   {
+    "when": "c. 300 BCE-500 CE",
+    "text": "The Teuchitlán culture built circular ceremonial sites, such as Guachimontones, in the Tequila valleys."
+   },
+   {
+    "when": "1810",
+    "text": "In the town of Dolores, priest Miguel Hidalgo gave the call that began Mexico's War of Independence."
+   },
+   {
+    "when": "1917",
+    "text": "A congress meeting in Querétaro produced a new constitution, with land reform and workers' rights."
+   },
+   {
+    "when": "2006",
+    "text": "UNESCO listed the agave landscape and old distilleries of Tequila as World Heritage."
+   }
+  ],
+  "wildlife": "Each winter, monarch butterflies from farther north cluster in the mountain forests of Michoacán and the neighboring State of Mexico.",
+  "sources": [
+   "https://whc.unesco.org/en/list/1209/maps",
+   "https://en.wikipedia.org/wiki/Teuchitl%C3%A1n_culture",
+   "https://en.wikipedia.org/wiki/Guachimontones",
+   "https://www.history.com/this-day-in-history/september-16/mexican-war-of-independence-begins",
+   "https://www.getty.edu/research/tools/guides_bibliographies/photography_mexico/chronology.html",
+   "https://en.unesco.org/biosphere/lac/mariposa-monarca"
+  ]
+ },
+ {
+  "id": "mx-central",
+  "country": "MX",
+  "name": "Central Highlands",
+  "states": [
+   "México",
+   "Distrito Federal",
+   "Hidalgo",
+   "Morelos",
+   "Tlaxcala",
+   "Puebla"
+  ],
+  "tagline": "Pyramids, volcanoes and a lake city",
+  "history": [
+   {
+    "when": "c. 1-650",
+    "text": "Teotihuacan grew into one of the great cities of its age, with huge pyramids, before its decline."
+   },
+   {
+    "when": "1325",
+    "text": "The Mexica founded Tenochtitlan on an island in a lake, the traditional date for the city."
+   },
+   {
+    "when": "1521",
+    "text": "Spanish forces and their Indigenous allies took Tenochtitlan. Mexico City rose on its ruins."
+   },
+   {
+    "when": "1862",
+    "text": "On 5 May, Mexican troops defeated a French army at Puebla, now remembered as Cinco de Mayo."
+   }
+  ],
+  "wildlife": "The canals of Xochimilco are the best-known wild home of the axolotl, a critically endangered salamander.",
+  "sources": [
+   "https://whc.unesco.org/en/list/414/",
+   "https://lugares.inah.gob.mx/en/node/6130",
+   "https://education.nationalgeographic.org/resource/tenochtitlan/",
+   "https://www.history.com/this-day-in-history/august-13/aztec-capital-falls-to-cortes",
+   "https://ipam.puebla.gob.mx/images/Material_De_Interes/Cinco_de_Mayo_160_Aniversario.pdf",
+   "https://www.conservation.org/places/mexico/axolotls-are-on-the-brink-can-we-bring-them-back"
+  ]
+ },
+ {
+  "id": "mx-gulf",
+  "country": "MX",
+  "name": "Gulf Coast",
+  "states": [
+   "Veracruz",
+   "Tabasco"
+  ],
+  "tagline": "Olmec country and a river of raptors",
+  "history": [
+   {
+    "when": "c. 1200 BCE",
+    "text": "Olmec culture was flourishing in the southern Gulf lowlands, famous today for colossal stone heads."
+   },
+   {
+    "when": "c. 600-1200",
+    "text": "The city of El Tajín flourished in northern Veracruz."
+   },
+   {
+    "when": "1519",
+    "text": "Hernán Cortés landed on the Veracruz coast, where a Spanish town named for the True Cross was founded."
+   },
+   {
+    "when": "1938",
+    "text": "After an oil workers' labor dispute, President Lázaro Cárdenas nationalized Mexico's oil industry."
+   }
+  ],
+  "wildlife": "Every autumn, millions of hawks and other migrating birds stream through Veracruz in the so-called River of Raptors.",
+  "sources": [
+   "https://www.history.com/topics/mexico/veracruz",
+   "https://www.wikipedia.org/wiki/Totonacapan",
+   "https://programadestinosmexico.com/es/historia/historia-de-veracruz/",
+   "https://www.audubon.org/magazine/river-raptors"
+  ]
+ },
+ {
+  "id": "mx-south",
+  "country": "MX",
+  "name": "Southern Mexico",
+  "states": [
+   "Guerrero",
+   "Oaxaca",
+   "Chiapas"
+  ],
+  "tagline": "Mountain cities and cloud forests",
+  "history": [
+   {
+    "when": "c. 500 BCE",
+    "text": "Zapotec people began building Monte Albán on a hilltop in the Oaxaca valley."
+   },
+   {
+    "when": "615-683",
+    "text": "The Maya ruler Pakal reigned at Palenque in Chiapas, a time of great building."
+   },
+   {
+    "when": "c. 700-800",
+    "text": "Monte Albán, long the leading city of the Oaxaca valley, declined and was largely abandoned."
+   },
+   {
+    "when": "1994",
+    "text": "An Indigenous-led armed uprising by the Zapatistas began in Chiapas."
+   }
+  ],
+  "wildlife": "The cloud forests of El Triunfo in Chiapas are a refuge for the resplendent quetzal.",
+  "sources": [
+   "https://whc.unesco.org/en/list/415",
+   "https://www.wikipedia.org/wiki/Monte_Alban",
+   "https://www.worldhistory.org/Pakal_the_Great/",
+   "https://www.eluniversal.com.mx/cultura/patrimonio/revelan-nuevos-detalles-de-las-guerras-lideradas-por-pakal/",
+   "https://theculturetrip.com/north-america/mexico/articles/the-best-places-to-see-wildlife-in-mexico"
+  ]
+ },
+ {
+  "id": "mx-yucatan",
+  "country": "MX",
+  "name": "Yucatán Peninsula",
+  "states": [
+   "Campeche",
+   "Yucatán",
+   "Quintana Roo"
+  ],
+  "tagline": "Maya cities, jungle and flamingos",
+  "history": [
+   {
+    "when": "Maya era",
+    "text": "Maya cities such as Calakmul and Chichén Itzá rose across the peninsula. Maya people still live here today."
+   },
+   {
+    "when": "1542",
+    "text": "Francisco de Montejo the Younger founded Mérida on the site of the Maya city of T'ho."
+   },
+   {
+    "when": "1847",
+    "text": "The Caste War began, a long conflict in which many Maya rose against the ruling authorities."
+   },
+   {
+    "when": "1974",
+    "text": "Quintana Roo, until then a federal territory, became a Mexican state."
+   },
+   {
+    "when": "1988",
+    "text": "Chichén Itzá was added to UNESCO's World Heritage List."
+   }
+  ],
+  "wildlife": "American flamingos feed around Celestún, and jaguars roam the forests of Calakmul.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/Timeline_of_M%C3%A9rida,_Mexico",
+   "https://www.history.com/topics/mexico/yucatan",
+   "https://www.history.com/articles/quintana-roo",
+   "https://www.newworldencyclopedia.org/entry/Yucatan",
+   "https://fieldguides.com/?p=68599",
+   "https://wikipedia.com/wiki/Yucatan",
+   "https://mexiconewsdaily.com/travel/where-to-travel-in-mexico-2025-guide-wildlife-enthusiasts/"
+  ]
+ },
+ {
+  "id": "au-new-south-wales",
+  "country": "AU",
+  "name": "New South Wales and ACT",
+  "states": [
+   "New South Wales",
+   "Australian Capital Territory",
+   "Jervis Bay Territory",
+   "Lord Howe Island"
+  ],
+  "tagline": "Ancient lakeshores to a harbour city",
+  "history": [
+   {
+    "when": "40,000+ years ago",
+    "text": "Aboriginal people lived beside Lake Mungo, where some of Australia's oldest human remains were found."
+   },
+   {
+    "when": "1788",
+    "text": "The British First Fleet arrived at Sydney Cove and began a colony on Aboriginal land."
+   },
+   {
+    "when": "1838",
+    "text": "At Myall Creek, colonists killed at least 28 unarmed Aboriginal people. Seven of the killers were later hanged."
+   },
+   {
+    "when": "1913",
+    "text": "The new national capital was named Canberra."
+   },
+   {
+    "when": "1932",
+    "text": "The Sydney Harbour Bridge opened."
+   }
+  ],
+  "wildlife": "The superb lyrebird of southeastern forests is famous for its rich song and mimicry.",
+  "sources": [
+   "https://www.nma.gov.au/defining-moments/resources/myall-creek-massacre",
+   "https://calico-prod.museumsvictoria.com.au/immigrationmuseum/resources/voices-across-time",
+   "https://www.nca.gov.au/history-national-capital",
+   "https://nma.gov.au/exhibitions/defining-symbols-australia/sydney-harbour-bridge",
+   "https://en.wikipedia.org/wiki/Myall_Creek,_New_South_Wales",
+   "https://animaldiversity.org/accounts/Menura_novaehollandia"
+  ]
+ },
+ {
+  "id": "au-victoria",
+  "country": "AU",
+  "name": "Victoria",
+  "states": [
+   "Victoria"
+  ],
+  "tagline": "Eel channels, goldfields and Melbourne",
+  "history": [
+   {
+    "when": "6,600+ years ago",
+    "text": "Gunditjmara people were farming eels at Budj Bim with channels, traps and weirs."
+   },
+   {
+    "when": "1835",
+    "text": "Settlers led by John Batman and John Pascoe Fawkner began what became Melbourne, on Aboriginal land."
+   },
+   {
+    "when": "1851",
+    "text": "Victoria became a colony separate from New South Wales, and gold finds soon drew huge crowds."
+   },
+   {
+    "when": "1854",
+    "text": "Gold miners at Ballarat made a stand at the Eureka Stockade, which soldiers and police stormed."
+   },
+   {
+    "when": "1956",
+    "text": "Melbourne hosted the Olympic Games."
+   }
+  ],
+  "wildlife": "Superb lyrebirds live in Victoria's forests, where they weave copied sounds into their songs.",
+  "sources": [
+   "https://www.unimelb.edu.au/newsroom/news/2019/july/budj-bim-heritage-area-gets-unesco-world-heritage-listing",
+   "https://wikipedia.com/wiki/Colony_of_Victoria",
+   "https://theculturetrip.com/pacific/australia/articles/12-moments-in-history-that-shaped-melbourne",
+   "https://www.nma.gov.au/defining-moments/resources/eureka-stockade",
+   "https://animaldiversity.org/accounts/Menura_novaehollandia"
+  ]
+ },
+ {
+  "id": "au-queensland",
+  "country": "AU",
+  "name": "Queensland",
+  "states": [
+   "Queensland"
+  ],
+  "tagline": "Rainforest, reef and outback",
+  "history": [
+   {
+    "when": "1859",
+    "text": "Queensland separated from New South Wales to become its own colony."
+   },
+   {
+    "when": "1891",
+    "text": "A great shearers' strike centred on Barcaldine, an event linked to the rise of the Labor Party."
+   },
+   {
+    "when": "1981",
+    "text": "The Great Barrier Reef was added to the World Heritage List."
+   },
+   {
+    "when": "1992",
+    "text": "In the Mabo case, led by Eddie Mabo of Mer Island, the High Court recognised native title."
+   }
+  ],
+  "wildlife": "The southern cassowary, a huge flightless bird, lives in the tropical rainforests of northern Queensland.",
+  "sources": [
+   "https://www.qld.gov.au/about/about-queensland/history/creation-of-state",
+   "https://www.slq.qld.gov.au/blog/shearers-strike-1891",
+   "https://wikipedia.com/wiki/Monuments_of_Australia",
+   "https://www.nma.gov.au/__data/assets/pdf_file/0013/540121/NMA-100-defining-moments-print-version.pdf",
+   "https://apps.des.qld.gov.au/species-search/details/?id=1468"
+  ]
+ },
+ {
+  "id": "au-western-australia",
+  "country": "AU",
+  "name": "Western Australia",
+  "states": [
+   "Western Australia"
+  ],
+  "tagline": "A huge west of coast and goldfields",
+  "history": [
+   {
+    "when": "1616",
+    "text": "Dutch sailor Dirk Hartog landed on the west coast and left an inscribed pewter plate."
+   },
+   {
+    "when": "1829",
+    "text": "The British founded the Swan River Colony, with Perth as its centre, on Noongar country."
+   },
+   {
+    "when": "1893",
+    "text": "Gold found at Kalgoorlie added to a rush that transformed the colony."
+   },
+   {
+    "when": "1933",
+    "text": "Voters chose to leave the Australian federation by about two to one, but the split never happened."
+   }
+  ],
+  "wildlife": "Quokkas, small and round-faced marsupials, are well known on Rottnest Island.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/History_of_Western_Australia",
+   "https://exhibitions.slwa.wa.gov.au/s/federation/page/gold",
+   "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/western-australian-secession-referendum",
+   "https://www.ifaw.org/au/journal/top-10-most-fascinating-animals-australia"
+  ]
+ },
+ {
+  "id": "au-south-australia",
+  "country": "AU",
+  "name": "South Australia",
+  "states": [
+   "South Australia"
+  ],
+  "tagline": "Desert country, vineyards and islands",
+  "history": [
+   {
+    "when": "1836",
+    "text": "Governor Hindmarsh proclaimed the colony of South Australia, on lands of many Aboriginal peoples."
+   },
+   {
+    "when": "1894-1895",
+    "text": "South Australia passed a law giving women the vote, the first Australian colony to do so."
+   },
+   {
+    "when": "1956",
+    "text": "Britain began major nuclear tests at Maralinga. Aboriginal people were moved from or exposed on their lands."
+   },
+   {
+    "when": "1981",
+    "text": "A land rights law recognised Anangu Pitjantjatjara Yankunytjatjara ownership of large areas of the northwest."
+   }
+  ],
+  "wildlife": "Kangaroo Island is a place to look for the glossy black cockatoo among its many birds.",
+  "sources": [
+   "https://www.wikipedia.org/wiki/Timeline_of_South_Australian_history",
+   "https://www.nma.gov.au/defining-moments/resources/womens-suffrage",
+   "https://www.nma.gov.au/defining-moments/resources/maralinga",
+   "https://www.legislation.sa.gov.au/__legislation/lz/c/a/anangu%20pitjantjatjara%20yankunytjatjara%20land%20rights%20act%201981/2020.12.31/1981.20.auth.pdf",
+   "https://www.australia.com/en/things-to-do/wildlife/birdwatching-guide-to-australia.html"
+  ]
+ },
+ {
+  "id": "au-northern-territory",
+  "country": "AU",
+  "name": "Northern Territory",
+  "states": [
+   "Northern Territory"
+  ],
+  "tagline": "Red centre and tropical wetlands",
+  "history": [
+   {
+    "when": "50,000+ years ago",
+    "text": "People lived at Madjedbebe rock shelter in the north. One study dates this to about 65,000 years ago, though experts still debate the age."
+   },
+   {
+    "when": "1942",
+    "text": "Japanese aircraft bombed Darwin on 19 February, in the largest attack ever on Australia by a foreign power."
+   },
+   {
+    "when": "1966",
+    "text": "Gurindji workers and families walked off Wave Hill station, a strike that grew into a land rights campaign."
+   },
+   {
+    "when": "1985",
+    "text": "Title to Uluru was handed back to the Anangu Traditional Owners."
+   }
+  ],
+  "wildlife": "Kakadu's wetlands and woodlands hold about a third of Australia's bird species.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Madjedbebe",
+   "https://www.livescience.com/archaeology/human-evolution/neanderthal-dna-may-refute-65-000-year-old-date-for-human-occupation-in-australia-but-not-all-experts-are-convinced",
+   "https://www.wikipedia.com/wiki/Northern_Territory",
+   "https://anzacportal.dva.gov.au/node/4534",
+   "https://www.nma.gov.au/__data/assets/pdf_file/0013/540121/NMA-100-defining-moments-print-version.pdf",
+   "https://www.nma.gov.au/defining-moments/resources/uluru-handback-anangu",
+   "https://www.australia.com/en/things-to-do/wildlife/birdwatching-guide-to-australia.html"
+  ]
+ },
+ {
+  "id": "au-tasmania",
+  "country": "AU",
+  "name": "Tasmania",
+  "states": [
+   "Tasmania",
+   "Macquarie Island"
+  ],
+  "tagline": "Wild forests at the bottom of the map",
+  "history": [
+   {
+    "when": "30,000+ years ago",
+    "text": "Aboriginal people were already living in Tasmania; rising seas later cut it off from the mainland."
+   },
+   {
+    "when": "1804",
+    "text": "The British settlement that became Hobart was established."
+   },
+   {
+    "when": "1820s-1832",
+    "text": "The Black War between colonists and Aboriginal Tasmanians caused great loss of life, above all among Aboriginal people."
+   },
+   {
+    "when": "1983",
+    "text": "The High Court ruling in the Tasmanian Dam case stopped a dam on the Franklin River."
+   }
+  ],
+  "wildlife": "The Tasmanian devil, an endangered marsupial with a startling screech, is found in the wild mainly on the island of Tasmania.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Black_War",
+   "https://en.wikipedia.com/wiki/History_of_Tasmania",
+   "https://apiphp.historyworld.net/timeline.php?id=152",
+   "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/high-court-rules-on-the-franklin-dam-case",
+   "https://www.ifaw.org/au/journal/top-10-most-fascinating-animals-australia"
+  ]
+ },
+ {
+  "id": "cn-yellow-river",
+  "country": "CN",
+  "name": "North China & the Yellow River",
+  "states": [
+   "Beijing",
+   "Tianjin",
+   "Hebei",
+   "Henan",
+   "Shandong",
+   "Shanxi",
+   "Shaanxi"
+  ],
+  "tagline": "Oracle bones, old capitals and wide plains",
+  "history": [
+   {
+    "when": "Stone Age",
+    "text": "Peking Man, an early human relative, left fossils in caves at Zhoukoudian near today's Beijing hundreds of thousands of years ago."
+   },
+   {
+    "when": "c. 1250 BCE",
+    "text": "Late Shang kings ruled from Yin, at today's Anyang, where oracle bones carry the earliest known Chinese writing."
+   },
+   {
+    "when": "221 BCE",
+    "text": "The state of Qin, based in the Wei valley of today's Shaanxi, finished conquering its rivals and created a unified empire."
+   },
+   {
+    "when": "1420",
+    "text": "Beijing's Forbidden City became the palace of Ming emperors, and later of Qing emperors, for about five centuries."
+   },
+   {
+    "when": "1949",
+    "text": "Mao Zedong proclaimed the People's Republic of China in Tiananmen Square, Beijing, on 1 October."
+   }
+  ],
+  "wildlife": "Pere David's deer, or milu, is a Chinese deer of wet river lowlands. It once vanished from the wild and has since been reintroduced.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Peking_Man",
+   "https://en.wikipedia.org/wiki/Yinxu",
+   "https://en.wikipedia.org/wiki/Qin%27s_wars_of_unification",
+   "https://en.wikipedia.org/wiki/Forbidden_City",
+   "https://en.wikipedia.org/wiki/Proclamation_of_the_People%27s_Republic_of_China",
+   "https://en.wikipedia.org/wiki/P%C3%A8re_David%27s_deer"
+  ]
+ },
+ {
+  "id": "cn-yangtze",
+  "country": "CN",
+  "name": "The Yangtze Lands",
+  "states": [
+   "Shanghai",
+   "Jiangsu",
+   "Zhejiang",
+   "Anhui",
+   "Jiangxi",
+   "Hubei",
+   "Hunan"
+  ],
+  "tagline": "Rice, jade, canals and river cities",
+  "history": [
+   {
+    "when": "c. 5000 BCE",
+    "text": "People of the Hemudu culture in today's Zhejiang were among the early growers of rice."
+   },
+   {
+    "when": "3300-2300 BCE",
+    "text": "The Liangzhu culture of the Yangtze delta built a layered society known for finely worked jade."
+   },
+   {
+    "when": "609",
+    "text": "The Sui emperor Yang completed a Grand Canal network linking the rich lands south of the Yangtze with the north."
+   },
+   {
+    "when": "1842",
+    "text": "The Treaty of Nanking, signed after war with Britain, opened ports including Shanghai and Ningbo to foreign trade."
+   },
+   {
+    "when": "1911",
+    "text": "An uprising at Wuchang, now part of Wuhan, began the revolution that ended China's last imperial dynasty."
+   }
+  ],
+  "wildlife": "The rare Chinese alligator lives in fresh water in only a small area, mainly in Anhui.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hemudu_culture",
+   "https://en.wikipedia.org/wiki/Liangzhu_culture",
+   "https://en.wikipedia.org/wiki/Grand_Canal_(China)",
+   "https://en.wikipedia.org/wiki/Treaty_of_Nanking",
+   "https://en.wikipedia.org/wiki/Wuchang_Uprising",
+   "https://en.wikipedia.org/wiki/Chinese_alligator"
+  ]
+ },
+ {
+  "id": "cn-south",
+  "country": "CN",
+  "name": "The Southern Coast",
+  "states": [
+   "Fujian",
+   "Guangdong",
+   "Guangxi",
+   "Hainan"
+  ],
+  "tagline": "Sea roads, harbours and island hills",
+  "history": [
+   {
+    "when": "204-111 BCE",
+    "text": "The kingdom of Nanyue, founded by Zhao Tuo, ruled much of the far south until Han armies conquered it."
+   },
+   {
+    "when": "Song-Yuan era",
+    "text": "Quanzhou in Fujian grew into one of the great ports of the sea trade that linked China with distant lands."
+   },
+   {
+    "when": "1757-1842",
+    "text": "Under the Canton System, Western sea trade with China was confined to the port of Guangzhou."
+   },
+   {
+    "when": "c. 1980",
+    "text": "Shenzhen, grown from a largely rural area, became one of China's first special economic zones and then a huge city."
+   },
+   {
+    "when": "Today",
+    "text": "The Hlai, or Li, people of southern Hainan are the island's largest minority group, with their own languages and traditions."
+   }
+  ],
+  "wildlife": "Chinese white dolphins, a form of humpback dolphin, visit the brackish waters of the Pearl River estuary.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nanyue",
+   "https://en.wikipedia.org/wiki/Quanzhou",
+   "https://en.wikipedia.org/wiki/Canton_System",
+   "https://en.wikipedia.org/wiki/Shenzhen",
+   "https://en.wikipedia.org/wiki/Hlai_people",
+   "https://en.wikipedia.org/wiki/Chinese_white_dolphin"
+  ]
+ },
+ {
+  "id": "cn-southwest",
+  "country": "CN",
+  "name": "The Southwest",
+  "states": [
+   "Sichuan",
+   "Chongqing",
+   "Yunnan",
+   "Guizhou"
+  ],
+  "tagline": "Bronze masks, deep valleys, many peoples",
+  "history": [
+   {
+    "when": "c. 1200-1000 BCE",
+    "text": "A striking bronze-making culture at Sanxingdui in Sichuan buried masks and other treasures, rediscovered in the 20th century."
+   },
+   {
+    "when": "c. 256 BCE",
+    "text": "The state of Qin built the Dujiangyan waterworks to control floods and water fields. It is still in use."
+   },
+   {
+    "when": "738-902",
+    "text": "The kingdom of Nanzhao, with capitals around Dali in today's Yunnan, was a major power of the region."
+   },
+   {
+    "when": "1937-1945",
+    "text": "During the war with Japan, Chongqing served as the wartime capital of the Republic of China."
+   }
+  ],
+  "wildlife": "Most wild giant pandas live in the mountain forests of Sichuan.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sanxingdui",
+   "https://en.wikipedia.org/wiki/Dujiangyan",
+   "https://en.wikipedia.org/wiki/Nanzhao",
+   "https://en.wikipedia.org/wiki/Chongqing",
+   "https://en.wikipedia.org/wiki/Giant_panda"
+  ]
+ },
+ {
+  "id": "cn-northeast",
+  "country": "CN",
+  "name": "The Northeast",
+  "states": [
+   "Heilongjiang",
+   "Jilin",
+   "Liaoning"
+  ],
+  "tagline": "Forests, frontier kingdoms and Manchu roots",
+  "history": [
+   {
+    "when": "698-926",
+    "text": "Balhae (Bohai), a kingdom of several peoples, ruled lands that include parts of today's northeast China."
+   },
+   {
+    "when": "1625",
+    "text": "The Manchu leader Nurhaci moved his capital to Mukden, now Shenyang. His successors went on to rule China as the Qing."
+   },
+   {
+    "when": "1932-1945",
+    "text": "Japan, having invaded Manchuria, ran it as the puppet state of Manchukuo until the end of the Second World War."
+   },
+   {
+    "when": "1959",
+    "text": "The large Daqing oil field was discovered in Heilongjiang, and became central to China's oil supply."
+   }
+  ],
+  "wildlife": "The Siberian, or Amur, tiger still roams forests of northeast China and the neighbouring Russian Far East.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Balhae",
+   "https://en.wikipedia.org/wiki/Qing_dynasty",
+   "https://en.wikipedia.org/wiki/Manchukuo",
+   "https://en.wikipedia.org/wiki/Daqing_Oil_Field",
+   "https://en.wikipedia.org/wiki/Siberian_tiger"
+  ]
+ },
+ {
+  "id": "cn-northwest",
+  "country": "CN",
+  "name": "Silk Road & Steppe",
+  "states": [
+   "Inner Mongol",
+   "Ningxia",
+   "Gansu",
+   "Xinjiang"
+  ],
+  "tagline": "Caravans, painted caves and grasslands",
+  "history": [
+   {
+    "when": "c. 114 BCE",
+    "text": "Han dynasty expansion into Central Asia helped open the Silk Road trade routes across these lands."
+   },
+   {
+    "when": "366",
+    "text": "The first of the Mogao Caves near Dunhuang were dug. Over centuries they filled with Buddhist art."
+   },
+   {
+    "when": "1038-1227",
+    "text": "The Western Xia, an empire led by the Tangut people, ruled much of the northwest until the Mongol conquest."
+   },
+   {
+    "when": "13th century",
+    "text": "Kublai Khan, grandson of Genghis Khan, held summer court at Shangdu (Xanadu) in today's Inner Mongolia."
+   },
+   {
+    "when": "1955",
+    "text": "Xinjiang, home to Uyghurs, Han, Kazakhs, Hui, Mongols and others, was made an autonomous region."
+   }
+  ],
+  "wildlife": "Wild Bactrian camels, with two humps, survive in harsh desert country including parts of the Gobi.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Silk_Road",
+   "https://en.wikipedia.org/wiki/Mogao_Caves",
+   "https://en.wikipedia.org/wiki/Western_Xia",
+   "https://en.wikipedia.org/wiki/Xanadu",
+   "https://en.wikipedia.org/wiki/Xinjiang",
+   "https://en.wikipedia.org/wiki/Bactrian_camel"
+  ]
+ },
+ {
+  "id": "cn-plateau",
+  "country": "CN",
+  "name": "The Tibetan Plateau",
+  "states": [
+   "Xizang",
+   "Qinghai"
+  ],
+  "tagline": "High country under a big sky",
+  "history": [
+   {
+    "when": "7th century",
+    "text": "Under Songtsen Gampo the Tibetan Empire arose, and it went on to become a major power in Asia."
+   },
+   {
+    "when": "1645",
+    "text": "Building of today's Potala Palace in Lhasa began on the order of the 5th Dalai Lama."
+   },
+   {
+    "when": "1950-1951",
+    "text": "Chinese troops entered eastern Tibet, and Tibetan delegates signed the Seventeen Point Agreement in Beijing. Its validity is disputed."
+   },
+   {
+    "when": "1959",
+    "text": "A Tibetan uprising was suppressed with heavy loss of life, and the Dalai Lama escaped to India."
+   },
+   {
+    "when": "2006",
+    "text": "The railway from Golmud in Qinghai to Lhasa opened, the first rail line into the Tibet Autonomous Region."
+   }
+  ],
+  "wildlife": "The Tibetan antelope, or chiru, lives almost entirely on the high plateau of Tibet, Qinghai and southern Xinjiang.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tibetan_Empire",
+   "https://en.wikipedia.org/wiki/Potala_Palace",
+   "https://en.wikipedia.org/wiki/Seventeen_Point_Agreement",
+   "https://en.wikipedia.org/wiki/1959_Tibetan_uprising",
+   "https://en.wikipedia.org/wiki/Qinghai%E2%80%93Tibet_railway",
+   "https://en.wikipedia.org/wiki/Tibetan_antelope"
+  ]
+ },
+ {
+  "id": "jp-hokkaido",
+  "country": "JP",
+  "name": "Hokkaido",
+  "states": [
+   "Hokkaidō"
+  ],
+  "tagline": "Ainu homeland in the snowy north",
+  "history": [
+   {
+    "when": "Long ago",
+    "text": "Hokkaido is the homeland of the Ainu, an Indigenous people with their own language and traditions."
+   },
+   {
+    "when": "1457-1458",
+    "text": "Ainu led by Koshamain fought Japanese settlers on the Oshima Peninsula in the south of the island."
+   },
+   {
+    "when": "1869",
+    "text": "Japan's new Meiji government annexed and colonised the island and named it Hokkaido, with lasting harm to Ainu life."
+   },
+   {
+    "when": "2019",
+    "text": "Japan passed a law recognising the Ainu as an Indigenous people."
+   }
+  ],
+  "wildlife": "Red-crowned cranes live year-round in the wetlands of eastern Hokkaido.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hokkaido",
+   "https://en.wikipedia.org/wiki/Ainu_people",
+   "https://en.wikipedia.org/wiki/Koshamain%27s_War",
+   "https://en.wikipedia.org/wiki/Red-crowned_crane"
+  ]
+ },
+ {
+  "id": "jp-tohoku",
+  "country": "JP",
+  "name": "Tohoku",
+  "states": [
+   "Aomori",
+   "Iwate",
+   "Miyagi",
+   "Akita",
+   "Yamagata",
+   "Fukushima"
+  ],
+  "tagline": "Ancient villages and northern mountains",
+  "history": [
+   {
+    "when": "c. 3900-2200 BCE",
+    "text": "A large Jomon village of pit houses thrived at Sannai-Maruyama in today's Aomori."
+   },
+   {
+    "when": "12th century",
+    "text": "The Northern Fujiwara family ruled the northeast from Hiraizumi almost as their own realm."
+   },
+   {
+    "when": "1600",
+    "text": "The warlord Date Masamune founded the modern city of Sendai."
+   },
+   {
+    "when": "2011",
+    "text": "A huge earthquake and tsunami struck the Pacific coast and led to the Fukushima Daiichi nuclear disaster."
+   }
+  ],
+  "wildlife": "The Japanese serow, a shaggy goat-antelope, lives in dense woodland, mainly in northern and central Honshu.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sannai-Maruyama_Site",
+   "https://en.wikipedia.org/wiki/Northern_Fujiwara",
+   "https://en.wikipedia.org/wiki/Hiraizumi",
+   "https://en.wikipedia.org/wiki/Sendai",
+   "https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami",
+   "https://en.wikipedia.org/wiki/Japanese_serow"
+  ]
+ },
+ {
+  "id": "jp-kanto",
+  "country": "JP",
+  "name": "Kanto",
+  "states": [
+   "Tokyo",
+   "Kanagawa",
+   "Saitama",
+   "Chiba",
+   "Ibaraki",
+   "Tochigi",
+   "Gunma"
+  ],
+  "tagline": "From samurai capital to Tokyo",
+  "history": [
+   {
+    "when": "1185-1333",
+    "text": "The Kamakura shogunate, a warrior government founded by Minamoto no Yoritomo, was based at Kamakura."
+   },
+   {
+    "when": "1603",
+    "text": "The Tokugawa shoguns began ruling from Edo, which grew into a great city."
+   },
+   {
+    "when": "1868",
+    "text": "After the Meiji Restoration, Edo was renamed Tokyo and soon became the emperor's capital."
+   },
+   {
+    "when": "1872",
+    "text": "The government opened the Tomioka Silk Mill in Gunma to spread modern machine silk-making."
+   },
+   {
+    "when": "1923",
+    "text": "The Great Kanto earthquake struck on 1 September, devastating Tokyo and Yokohama."
+   }
+  ],
+  "wildlife": "Japan's sika deer and Japanese macaques are both found on Honshu, including wooded hill country.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kamakura_shogunate",
+   "https://en.wikipedia.org/wiki/Edo",
+   "https://en.wikipedia.org/wiki/Meiji_Restoration",
+   "https://en.wikipedia.org/wiki/Tomioka_Silk_Mill",
+   "https://en.wikipedia.org/wiki/1923_Great_Kant%C5%8D_earthquake",
+   "https://en.wikipedia.org/wiki/Japanese_macaque",
+   "https://en.wikipedia.org/wiki/Sika_deer"
+  ]
+ },
+ {
+  "id": "jp-chubu",
+  "country": "JP",
+  "name": "Chubu",
+  "states": [
+   "Niigata",
+   "Toyama",
+   "Ishikawa",
+   "Fukui",
+   "Yamanashi",
+   "Nagano",
+   "Gifu",
+   "Shizuoka",
+   "Aichi"
+  ],
+  "tagline": "Mount Fuji, the Alps and old castles",
+  "history": [
+   {
+    "when": "1590s",
+    "text": "Matsumoto Castle's great keep rose in this period in the mountain lands of today's Nagano."
+   },
+   {
+    "when": "1600",
+    "text": "The Battle of Sekigahara in today's Gifu opened the way for Tokugawa Ieyasu to rule Japan."
+   },
+   {
+    "when": "1707-1708",
+    "text": "Mount Fuji erupted. It was the mountain's most recent eruption."
+   },
+   {
+    "when": "1964",
+    "text": "The first Shinkansen bullet train line opened, running between Tokyo and Osaka by way of Nagoya."
+   }
+  ],
+  "wildlife": "The rock ptarmigan, called raicho or thunder bird, is a high-mountain bird honoured by Nagano, Gifu and Toyama.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Matsumoto_Castle",
+   "https://en.wikipedia.org/wiki/Battle_of_Sekigahara",
+   "https://en.wikipedia.org/wiki/Mount_Fuji",
+   "https://en.wikipedia.org/wiki/Shinkansen",
+   "https://en.wikipedia.org/wiki/Rock_ptarmigan"
+  ]
+ },
+ {
+  "id": "jp-kansai",
+  "country": "JP",
+  "name": "Kansai",
+  "states": [
+   "Mie",
+   "Shiga",
+   "Kyōto",
+   "Ōsaka",
+   "Hyōgo",
+   "Nara",
+   "Wakayama"
+  ],
+  "tagline": "Old capitals, temples and busy ports",
+  "history": [
+   {
+    "when": "710",
+    "text": "Heijo-kyo, today's Nara, became Japan's capital for most of the 8th century."
+   },
+   {
+    "when": "794",
+    "text": "Emperor Kanmu established Heian-kyo, now Kyoto, which remained the seat of the court for about a thousand years."
+   },
+   {
+    "when": "1583",
+    "text": "Toyotomi Hideyoshi began building Osaka Castle."
+   },
+   {
+    "when": "1995",
+    "text": "The Great Hanshin earthquake struck southern Hyogo, badly damaging the city of Kobe."
+   }
+  ],
+  "wildlife": "The sika deer of Nara are a famous sight, wandering close to people.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Heij%C5%8D-ky%C5%8D",
+   "https://en.wikipedia.org/wiki/Heian-ky%C5%8D",
+   "https://en.wikipedia.org/wiki/Osaka_Castle",
+   "https://en.wikipedia.org/wiki/Great_Hanshin_earthquake",
+   "https://en.wikipedia.org/wiki/Sika_deer"
+  ]
+ },
+ {
+  "id": "jp-chugoku-shikoku",
+  "country": "JP",
+  "name": "Chugoku & Shikoku",
+  "states": [
+   "Tottori",
+   "Shimane",
+   "Okayama",
+   "Hiroshima",
+   "Yamaguchi",
+   "Tokushima",
+   "Kagawa",
+   "Ehime",
+   "Kōchi"
+  ],
+  "tagline": "Shrines, pilgrim paths and the Inland Sea",
+  "history": [
+   {
+    "when": "Ancient times",
+    "text": "Izumo Grand Shrine in Shimane is widely regarded as one of Japan's very oldest Shinto shrines."
+   },
+   {
+    "when": "12th century",
+    "text": "The powerful noble Taira no Kiyomori gave great support to Itsukushima Shrine, known for standing by the sea."
+   },
+   {
+    "when": "Centuries old",
+    "text": "Pilgrims on Shikoku visit 88 temples linked with the Buddhist monk Kukai, who lived around the year 800."
+   },
+   {
+    "when": "1945",
+    "text": "The United States dropped an atomic bomb on Hiroshima on 6 August, killing many tens of thousands of people."
+   },
+   {
+    "when": "1988",
+    "text": "The Great Seto Bridge was completed, linking Honshu and Shikoku across small islands."
+   }
+  ],
+  "wildlife": "The Japanese giant salamander lives in clear streams of western Honshu, with smaller numbers on Shikoku.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Izumo-taisha",
+   "https://en.wikipedia.org/wiki/Itsukushima_Shrine",
+   "https://en.wikipedia.org/wiki/Shikoku_pilgrimage",
+   "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
+   "https://en.wikipedia.org/wiki/Great_Seto_Bridge",
+   "https://en.wikipedia.org/wiki/Japanese_giant_salamander"
+  ]
+ },
+ {
+  "id": "jp-kyushu",
+  "country": "JP",
+  "name": "Kyushu",
+  "states": [
+   "Fukuoka",
+   "Saga",
+   "Nagasaki",
+   "Kumamoto",
+   "Ōita",
+   "Miyazaki",
+   "Kagoshima"
+  ],
+  "tagline": "Japan's southern gateway",
+  "history": [
+   {
+    "when": "Yayoi period",
+    "text": "A large settlement at Yoshinogari in today's Saga shows the farming societies of early Japan."
+   },
+   {
+    "when": "1274 and 1281",
+    "text": "Fleets sent by the Mongol ruler Kublai Khan attacked, and both invasions failed."
+   },
+   {
+    "when": "1641-1858",
+    "text": "Dutch traders on Dejima, a small island at Nagasaki, were a main window on Europe while Japan limited foreign contact."
+   },
+   {
+    "when": "1945",
+    "text": "The United States dropped an atomic bomb on Nagasaki on 9 August, killing many tens of thousands of people."
+   }
+  ],
+  "wildlife": "The island of Tsushima has its own rare wild cat, the Tsushima leopard cat.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Yoshinogari_site",
+   "https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan",
+   "https://en.wikipedia.org/wiki/Dejima",
+   "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
+   "https://en.wikipedia.org/wiki/Tsushima_leopard_cat"
+  ]
+ },
+ {
+  "id": "jp-okinawa",
+  "country": "JP",
+  "name": "Okinawa",
+  "states": [
+   "Okinawa"
+  ],
+  "tagline": "Islands of the Ryukyu Kingdom",
+  "history": [
+   {
+    "when": "1429",
+    "text": "Rulers unified Okinawa Island, beginning the Ryukyu Kingdom, a lively centre of sea trade."
+   },
+   {
+    "when": "1609",
+    "text": "The Satsuma domain of southern Japan invaded. The kingdom kept its kings but became Satsuma's vassal."
+   },
+   {
+    "when": "1879",
+    "text": "Japan abolished the Ryukyu Kingdom and made the islands Okinawa Prefecture."
+   },
+   {
+    "when": "1945",
+    "text": "The Battle of Okinawa was among the fiercest of the Pacific War, and a great many islanders died."
+   },
+   {
+    "when": "1972",
+    "text": "After years of United States administration, Okinawa was returned to Japan."
+   }
+  ],
+  "wildlife": "The Okinawa rail, a shy bird that rarely flies, lives only in the Yanbaru forests in the north of Okinawa Island.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ryukyu_Kingdom",
+   "https://en.wikipedia.org/wiki/Battle_of_Okinawa",
+   "https://en.wikipedia.org/wiki/1971_Okinawa_Reversion_Agreement",
+   "https://en.wikipedia.org/wiki/Okinawa_rail"
+  ]
+ },
+ {
+  "id": "gb-scotland",
+  "country": "GB",
+  "name": "Scotland",
+  "states": [
+   "Aberdeen",
+   "Aberdeenshire",
+   "Angus",
+   "Argyll and Bute",
+   "Clackmannanshire",
+   "Dumfries and Galloway",
+   "Dundee",
+   "East Ayrshire",
+   "East Dunbartonshire",
+   "East Lothian",
+   "East Renfrewshire",
+   "Edinburgh",
+   "Eilean Siar",
+   "Falkirk",
+   "Fife",
+   "Glasgow",
+   "Highland",
+   "Inverclyde",
+   "Midlothian",
+   "Moray",
+   "North Ayshire",
+   "North Lanarkshire",
+   "Orkney",
+   "Perthshire and Kinross",
+   "Renfrewshire",
+   "Scottish Borders",
+   "Shetland Islands",
+   "South Ayrshire",
+   "South Lanarkshire",
+   "Stirling",
+   "West Dunbartonshire",
+   "West Lothian"
+  ],
+  "tagline": "Stone villages, clans and lochs",
+  "history": [
+   {
+    "when": "c. 3000 BCE",
+    "text": "Farming families lived in stone houses at Skara Brae in Orkney, still remarkably well preserved."
+   },
+   {
+    "when": "142",
+    "text": "Romans began the Antonine Wall across central Scotland, later giving it up."
+   },
+   {
+    "when": "c. 900",
+    "text": "The kingdom of Alba, the forerunner of the Scottish kingdom, took shape."
+   },
+   {
+    "when": "1314",
+    "text": "Robert the Bruce's army defeated Edward II of England at Bannockburn."
+   },
+   {
+    "when": "1707 & 1999",
+    "text": "The 1707 union with England created Great Britain. A Scottish Parliament met again in 1999."
+   }
+  ],
+  "wildlife": "Scotland is an important home for Britain's red squirrels, where conservation work helps them hold on.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Skara_Brae",
+   "https://en.wikipedia.org/wiki/Antonine_Wall",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Alba",
+   "https://en.wikipedia.org/wiki/Battle_of_Bannockburn",
+   "https://en.wikipedia.org/wiki/Acts_of_Union_1707",
+   "https://en.wikipedia.org/wiki/Scottish_Parliament",
+   "https://en.wikipedia.org/wiki/Red_squirrel"
+  ]
+ },
+ {
+  "id": "gb-wales",
+  "country": "GB",
+  "name": "Wales",
+  "states": [
+   "Anglesey",
+   "Blaenau Gwent",
+   "Bridgend",
+   "Caerphilly",
+   "Cardiff",
+   "Carmarthenshire",
+   "Ceredigion",
+   "Conwy",
+   "Denbighshire",
+   "Flintshire",
+   "Gwynedd",
+   "Merthyr Tydfil",
+   "Monmouthshire",
+   "Neath Port Talbot",
+   "Newport",
+   "Pembrokeshire",
+   "Powys",
+   "Rhondda, Cynon, Taff",
+   "Swansea",
+   "Torfaen",
+   "Vale of Glamorgan",
+   "Wrexham"
+  ],
+  "tagline": "Mountains, song and an ancient language",
+  "history": [
+   {
+    "when": "c. 33,000 years ago",
+    "text": "A person was buried with red ochre in Paviland cave on the Gower coast; the remains were found in 1823."
+   },
+   {
+    "when": "8th century",
+    "text": "Offa's Dyke, a long earthwork near today's border, is traditionally credited to King Offa of Mercia."
+   },
+   {
+    "when": "1282-1283",
+    "text": "Edward I of England's campaign completed the conquest of Wales."
+   },
+   {
+    "when": "19th century",
+    "text": "Coal and iron from the south Wales valleys helped power industry far and wide."
+   },
+   {
+    "when": "1999",
+    "text": "A National Assembly for Wales, now called the Senedd, first sat, working in Welsh and English."
+   }
+  ],
+  "wildlife": "The red kite, with its forked tail, is a much-loved bird of Wales.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Red_Lady_of_Paviland",
+   "https://en.wikipedia.org/wiki/Offa%27s_Dyke",
+   "https://en.wikipedia.org/wiki/Conquest_of_Wales_by_Edward_I",
+   "https://en.wikipedia.org/wiki/South_Wales_Coalfield",
+   "https://en.wikipedia.org/wiki/Senedd",
+   "https://en.wikipedia.org/wiki/Red_kite"
+  ]
+ },
+ {
+  "id": "gb-northern-ireland",
+  "country": "GB",
+  "name": "Northern Ireland",
+  "states": [
+   "Antrim",
+   "Ards",
+   "Armagh",
+   "Ballymena",
+   "Ballymoney",
+   "Banbridge",
+   "Belfast",
+   "Carrickfergus",
+   "Castlereagh",
+   "Coleraine",
+   "Craigavon",
+   "Derry",
+   "Down",
+   "Dungannon",
+   "Fermanagh",
+   "Larne",
+   "Limavady",
+   "Lisburn",
+   "Magherafelt",
+   "Mid Ulster",
+   "Moyle",
+   "Newry and Mourne",
+   "Newtownabbey",
+   "North Down",
+   "Omagh",
+   "Strabane"
+  ],
+  "tagline": "Green glens and a long, layered story",
+  "history": [
+   {
+    "when": "c. 8000-7000 BCE",
+    "text": "Hunter-gatherers lived at Mount Sandel by the River Bann, catching salmon and gathering hazelnuts."
+   },
+   {
+    "when": "1609",
+    "text": "The official Plantation of Ulster began, settling people from Britain on land taken from Gaelic lords."
+   },
+   {
+    "when": "1921",
+    "text": "Ireland was partitioned, and Northern Ireland was formed as part of the United Kingdom."
+   },
+   {
+    "when": "1998",
+    "text": "The Good Friday Agreement ended most of the violence of the conflict known as the Troubles."
+   }
+  ],
+  "wildlife": "Red kites have been brought back to Northern Ireland, helped by young birds from Wales.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mount_Sandel_Mesolithic_site",
+   "https://en.wikipedia.org/wiki/Plantation_of_Ulster",
+   "https://en.wikipedia.org/wiki/Partition_of_Ireland",
+   "https://en.wikipedia.org/wiki/Good_Friday_Agreement",
+   "https://en.wikipedia.org/wiki/Red_kite"
+  ]
+ },
+ {
+  "id": "gb-north-england",
+  "country": "GB",
+  "name": "Northern England",
+  "states": [
+   "Barnsley",
+   "Blackburn with Darwen",
+   "Blackpool",
+   "Bolton",
+   "Bradford",
+   "Bury",
+   "Calderdale",
+   "Cheshire East",
+   "Cheshire West and Chester",
+   "Cumbria",
+   "Darlington",
+   "Doncaster",
+   "Durham",
+   "East Riding of Yorkshire",
+   "Gateshead",
+   "Halton",
+   "Hartlepool",
+   "Kingston upon Hull",
+   "Kirklees",
+   "Knowsley",
+   "Lancashire",
+   "Leeds",
+   "Liverpool",
+   "Manchester",
+   "Merseyside",
+   "Middlesbrough",
+   "Newcastle upon Tyne",
+   "North East Lincolnshire",
+   "North Lincolnshire",
+   "North Tyneside",
+   "North Yorkshire",
+   "Northumberland",
+   "Oldham",
+   "Redcar and Cleveland",
+   "Rochdale",
+   "Rotherham",
+   "Salford",
+   "Sefton",
+   "Sheffield",
+   "South Tyneside",
+   "Stockport",
+   "Stockton-on-Tees",
+   "Sunderland",
+   "Tameside",
+   "Trafford",
+   "Wakefield",
+   "Warrington",
+   "Wigan",
+   "York"
+  ],
+  "tagline": "Roman walls, Vikings and early railways",
+  "history": [
+   {
+    "when": "122",
+    "text": "Romans began Hadrian's Wall, stretching coast to coast from the River Tyne to the Solway."
+   },
+   {
+    "when": "866",
+    "text": "A Viking army captured York, which became an important Norse town known as Jorvik."
+   },
+   {
+    "when": "1825",
+    "text": "The Stockton and Darlington Railway opened, a pioneering public line using steam locomotives."
+   },
+   {
+    "when": "1830",
+    "text": "The Liverpool and Manchester Railway opened, often called the world's first inter-city railway."
+   }
+  ],
+  "wildlife": "Puffins nest on the Farne Islands off the Northumberland coast.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
+   "https://en.wikipedia.org/wiki/Jorvik",
+   "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+   "https://en.wikipedia.org/wiki/Liverpool_and_Manchester_Railway",
+   "https://en.wikipedia.org/wiki/Puffin"
+  ]
+ },
+ {
+  "id": "gb-midlands-east",
+  "country": "GB",
+  "name": "Midlands & East of England",
+  "states": [
+   "Bedford",
+   "Birmingham",
+   "Cambridgeshire",
+   "Central Bedfordshire",
+   "Coventry",
+   "Derby",
+   "Derbyshire",
+   "Dudley",
+   "Essex",
+   "Herefordshire",
+   "Hertfordshire",
+   "Leicester",
+   "Leicestershire",
+   "Lincolnshire",
+   "Luton",
+   "Norfolk",
+   "Northamptonshire",
+   "Nottingham",
+   "Nottinghamshire",
+   "Peterborough",
+   "Rutland",
+   "Sandwell",
+   "Shropshire",
+   "Solihull",
+   "Southend-on-Sea",
+   "Staffordshire",
+   "Stoke-on-Trent",
+   "Suffolk",
+   "Telford and Wrekin",
+   "Thurrock",
+   "Walsall",
+   "Warwickshire",
+   "Wolverhampton",
+   "Worcestershire"
+  ],
+  "tagline": "Buried ships, scholars and iron bridges",
+  "history": [
+   {
+    "when": "6th-7th century",
+    "text": "Anglo-Saxons buried their dead at Sutton Hoo in Suffolk, including a ship burial rich in treasures."
+   },
+   {
+    "when": "1086",
+    "text": "William the Conqueror's great survey of land and property was recorded in Domesday Book."
+   },
+   {
+    "when": "1209",
+    "text": "The University of Cambridge was founded."
+   },
+   {
+    "when": "1779",
+    "text": "The world's first major bridge of cast iron was built across the River Severn at Ironbridge."
+   }
+  ],
+  "wildlife": "The bittern, a well-camouflaged heron with a booming call, is one of the UK's rarer reedbed birds.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sutton_Hoo",
+   "https://en.wikipedia.org/wiki/Domesday_Book",
+   "https://en.wikipedia.org/wiki/University_of_Cambridge",
+   "https://en.wikipedia.org/wiki/Ironbridge_Gorge",
+   "https://en.wikipedia.org/wiki/Eurasian_bittern"
+  ]
+ },
+ {
+  "id": "gb-london-south-east",
+  "country": "GB",
+  "name": "London & the South East",
+  "states": [
+   "Barking and Dagenham",
+   "Barnet",
+   "Bexley",
+   "Bracknell Forest",
+   "Brent",
+   "Brighton and Hove",
+   "Bromley",
+   "Buckinghamshire",
+   "Camden",
+   "City",
+   "Croydon",
+   "Ealing",
+   "East Sussex",
+   "Enfield",
+   "Greenwich",
+   "Hackney",
+   "Hammersmith and Fulham",
+   "Hampshire",
+   "Haringey",
+   "Harrow",
+   "Havering",
+   "Hillingdon",
+   "Hounslow",
+   "Isle of Wight",
+   "Islington",
+   "Kensington and Chelsea",
+   "Kent",
+   "Kingston upon Thames",
+   "Lambeth",
+   "Lewisham",
+   "Medway",
+   "Merton",
+   "Milton Keynes",
+   "Newham",
+   "Oxfordshire",
+   "Portsmouth",
+   "Reading",
+   "Redbridge",
+   "Richmond upon Thames",
+   "Royal Borough of Windsor and Maidenhead",
+   "Slough",
+   "Southampton",
+   "Southwark",
+   "Surrey",
+   "Sutton",
+   "Tower Hamlets",
+   "Waltham Forest",
+   "Wandsworth",
+   "West Berkshire",
+   "West Sussex",
+   "Westminster",
+   "Wokingham"
+  ],
+  "tagline": "The Thames, chalk hills and a great city",
+  "history": [
+   {
+    "when": "c. 47-50",
+    "text": "Soon after their invasion, Romans founded Londinium where the City of London stands today."
+   },
+   {
+    "when": "1066",
+    "text": "William, Duke of Normandy, defeated King Harold at the Battle of Hastings."
+   },
+   {
+    "when": "1666",
+    "text": "The Great Fire of London gutted the old walled city."
+   },
+   {
+    "when": "1863",
+    "text": "The Metropolitan Railway opened in London, the world's first underground passenger railway."
+   }
+  ],
+  "wildlife": "The New Forest in Hampshire, once a royal hunting ground, is still known for its deer.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Londinium",
+   "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+   "https://en.wikipedia.org/wiki/Great_Fire_of_London",
+   "https://en.wikipedia.org/wiki/London_Underground",
+   "https://en.wikipedia.org/wiki/New_Forest"
+  ]
+ },
+ {
+  "id": "gb-south-west",
+  "country": "GB",
+  "name": "South West England",
+  "states": [
+   "Bath and North East Somerset",
+   "Bournemouth",
+   "Bristol",
+   "Cornwall",
+   "Devon",
+   "Dorset",
+   "Gloucestershire",
+   "Isles of Scilly",
+   "North Somerset",
+   "Plymouth",
+   "Poole",
+   "Somerset",
+   "South Gloucestershire",
+   "Swindon",
+   "Torbay",
+   "Wiltshire"
+  ],
+  "tagline": "Standing stones, hot springs and harbours",
+  "history": [
+   {
+    "when": "c. 3000-2000 BCE",
+    "text": "People raised and reshaped Stonehenge on Salisbury Plain over many generations."
+   },
+   {
+    "when": "c. 60-70",
+    "text": "Romans built a temple by the hot springs at Bath, where a bathing town grew."
+   },
+   {
+    "when": "1843",
+    "text": "The SS Great Britain, then the largest ship afloat, was launched at Bristol."
+   },
+   {
+    "when": "20th-21st century",
+    "text": "Otters, once surviving in England mainly in places like the West Country, spread back across the country."
+   }
+  ],
+  "wildlife": "The West Country stayed a stronghold for European otters when they vanished from much of England.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Stonehenge",
+   "https://en.wikipedia.org/wiki/Roman_Baths_(Bath)",
+   "https://en.wikipedia.org/wiki/SS_Great_Britain",
+   "https://en.wikipedia.org/wiki/European_otter"
+  ]
+ },
+ {
+  "id": "es-north",
+  "country": "ES",
+  "name": "Green Spain & the Pyrenean West",
+  "states": [
+   "La Coruña",
+   "Lugo",
+   "Orense",
+   "Pontevedra",
+   "Asturias",
+   "Cantabria",
+   "Bizkaia",
+   "Gipuzkoa",
+   "Álava",
+   "Navarra",
+   "La Rioja"
+  ],
+  "tagline": "Cave art, pilgrims and misty mountains",
+  "history": [
+   {
+    "when": "c. 36,000 years ago",
+    "text": "Ice Age artists began painting in the Cave of Altamira in Cantabria."
+   },
+   {
+    "when": "c. 718",
+    "text": "Pelagius led a revolt in Asturias and founded a Christian kingdom after the Umayyad conquest of Iberia."
+   },
+   {
+    "when": "9th century",
+    "text": "Pilgrimage to Santiago de Compostela began; the Way of St James still draws walkers."
+   },
+   {
+    "when": "1937",
+    "text": "During the Spanish Civil War, German and Italian aircraft bombed the Basque town of Guernica."
+   }
+  ],
+  "wildlife": "Brown bears still live in the Cantabrian Mountains.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cave_of_Altamira",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Asturias",
+   "https://en.wikipedia.org/wiki/Camino_de_Santiago",
+   "https://en.wikipedia.org/wiki/Guernica",
+   "https://en.wikipedia.org/wiki/Cantabrian_brown_bear"
+  ]
+ },
+ {
+  "id": "es-meseta",
+  "country": "ES",
+  "name": "Castile, Madrid & Extremadura",
+  "states": [
+   "Ávila",
+   "Burgos",
+   "León",
+   "Palencia",
+   "Salamanca",
+   "Segovia",
+   "Soria",
+   "Valladolid",
+   "Zamora",
+   "Madrid",
+   "Albacete",
+   "Ciudad Real",
+   "Cuenca",
+   "Guadalajara",
+   "Toledo",
+   "Badajoz",
+   "Cáceres"
+  ],
+  "tagline": "High plains, castles and old cities",
+  "history": [
+   {
+    "when": "Over 1 million years ago",
+    "text": "The Atapuerca hills near Burgos preserve some of Europe's oldest human fossils."
+   },
+   {
+    "when": "1085",
+    "text": "Christian forces took Toledo, a major city, and it stayed in their hands."
+   },
+   {
+    "when": "1218",
+    "text": "King Alfonso IX founded the University of Salamanca."
+   },
+   {
+    "when": "1561",
+    "text": "Madrid became the seat of the royal court."
+   },
+   {
+    "when": "1605",
+    "text": "Cervantes published the first part of Don Quixote, a tale set off across the plains of La Mancha."
+   }
+  ],
+  "wildlife": "The Spanish imperial eagle lives in central and south-west Spain, especially in open oak woodland.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Atapuerca_Mountains",
+   "https://en.wikipedia.org/wiki/Reconquista",
+   "https://en.wikipedia.org/wiki/University_of_Salamanca",
+   "https://en.wikipedia.org/wiki/Madrid",
+   "https://en.wikipedia.org/wiki/Don_Quixote",
+   "https://en.wikipedia.org/wiki/Spanish_imperial_eagle"
+  ]
+ },
+ {
+  "id": "es-east",
+  "country": "ES",
+  "name": "Aragon, the East & Balearics",
+  "states": [
+   "Huesca",
+   "Teruel",
+   "Zaragoza",
+   "Barcelona",
+   "Gerona",
+   "Lérida",
+   "Tarragona",
+   "Castellón",
+   "Valencia",
+   "Alicante",
+   "Baleares"
+  ],
+  "tagline": "Sea traders, island towers and Gaudi",
+  "history": [
+   {
+    "when": "c. 1000 BCE onward",
+    "text": "On Mallorca and Menorca, the Talaiotic culture built stone towers and settlements."
+   },
+   {
+    "when": "Roman era",
+    "text": "Tarraco, today's Tarragona, became capital of a large Roman province in Hispania."
+   },
+   {
+    "when": "1137",
+    "text": "A marriage agreement linked the Kingdom of Aragon and the County of Barcelona, forming the Crown of Aragon."
+   },
+   {
+    "when": "1229-1238",
+    "text": "James I of Aragon conquered Mallorca, then Valencia, from Muslim rulers."
+   },
+   {
+    "when": "1882",
+    "text": "Building began on Barcelona's Sagrada Familia, soon taken over by the architect Antoni Gaudi."
+   }
+  ],
+  "wildlife": "The Pyrenean chamois, a nimble goat-antelope, lives in the high Pyrenees.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Talaiotic_culture",
+   "https://en.wikipedia.org/wiki/Tarraco",
+   "https://en.wikipedia.org/wiki/Crown_of_Aragon",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Majorca",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Valencia",
+   "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+   "https://en.wikipedia.org/wiki/Pyrenean_chamois"
+  ]
+ },
+ {
+  "id": "es-south",
+  "country": "ES",
+  "name": "Andalusia & Murcia",
+  "states": [
+   "Almería",
+   "Cádiz",
+   "Córdoba",
+   "Granada",
+   "Huelva",
+   "Jaén",
+   "Málaga",
+   "Sevilla",
+   "Murcia"
+  ],
+  "tagline": "Phoenician ports and Moorish palaces",
+  "history": [
+   {
+    "when": "Ancient times",
+    "text": "Phoenician traders founded Gadir, today's Cadiz, one of western Europe's oldest lived-in cities."
+   },
+   {
+    "when": "929",
+    "text": "The Umayyad ruler at Cordoba declared a caliphate, and the city shone as a centre of learning and culture."
+   },
+   {
+    "when": "1238",
+    "text": "The first Nasrid ruler began the Alhambra palace complex in Granada."
+   },
+   {
+    "when": "1492",
+    "text": "Granada surrendered to Castile and Aragon, and Columbus sailed west from Palos in Huelva."
+   }
+  ],
+  "wildlife": "The Iberian lynx, a spotted cat with tufted ears, lives in Andalusia's Sierra Morena and Donana.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/C%C3%A1diz",
+   "https://en.wikipedia.org/wiki/Umayyad_state_of_C%C3%B3rdoba",
+   "https://en.wikipedia.org/wiki/Alhambra",
+   "https://en.wikipedia.org/wiki/Emirate_of_Granada",
+   "https://en.wikipedia.org/wiki/Palos_de_la_Frontera",
+   "https://en.wikipedia.org/wiki/Iberian_lynx"
+  ]
+ },
+ {
+  "id": "es-canarias",
+  "country": "ES",
+  "name": "Canary Islands",
+  "states": [
+   "Las Palmas",
+   "Santa Cruz de Tenerife"
+  ],
+  "tagline": "Volcano islands in the Atlantic",
+  "history": [
+   {
+    "when": "Before 1400",
+    "text": "The Guanches and other Indigenous islanders, linked to North African Berber peoples, lived here."
+   },
+   {
+    "when": "1402-1496",
+    "text": "Castile conquered the islands in stages, against Indigenous resistance."
+   },
+   {
+    "when": "1492",
+    "text": "Columbus stopped in the Canaries before crossing the Atlantic."
+   },
+   {
+    "when": "2007",
+    "text": "Teide National Park, around Spain's highest peak, became a UNESCO World Heritage Site."
+   }
+  ],
+  "wildlife": "Blue chaffinches are special birds of Tenerife and Gran Canaria, with each island having its own species.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Guanches",
+   "https://en.wikipedia.org/wiki/Conquest_of_the_Canary_Islands",
+   "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus",
+   "https://en.wikipedia.org/wiki/Teide",
+   "https://en.wikipedia.org/wiki/Gran_Canaria_blue_chaffinch"
+  ]
+ },
+ {
+  "id": "fr-paris-north",
+  "country": "FR",
+  "name": "Paris, Normandy & the North",
+  "states": [
+   "Paris",
+   "Seien-et-Marne",
+   "Yvelines",
+   "Essonne",
+   "Hauts-de-Seine",
+   "Seine-Saint-Denis",
+   "Val-de-Marne",
+   "Val-d'Oise",
+   "Nord",
+   "Pas-de-Calais",
+   "Somme",
+   "Aisne",
+   "Oise",
+   "Calvados",
+   "Eure",
+   "Manche",
+   "Orne",
+   "Seine-Maritime"
+  ],
+  "tagline": "Kings, revolution and Channel shores",
+  "history": [
+   {
+    "when": "1066",
+    "text": "Duke William of Normandy conquered England, a story stitched into the Bayeux Tapestry."
+   },
+   {
+    "when": "1682",
+    "text": "Louis XIV's court and government settled at the Palace of Versailles."
+   },
+   {
+    "when": "1789",
+    "text": "The French Revolution began, transforming government and society."
+   },
+   {
+    "when": "1889",
+    "text": "Gustave Eiffel's company completed the iron tower that became a symbol of Paris."
+   },
+   {
+    "when": "1944",
+    "text": "On D-Day, 6 June, Allied forces landed in Normandy to free German-occupied western Europe."
+   }
+  ],
+  "wildlife": "White storks, long-legged birds with red bills, are among the big birds that can be seen in France.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bayeux_Tapestry",
+   "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+   "https://en.wikipedia.org/wiki/French_Revolution",
+   "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "https://en.wikipedia.org/wiki/Operation_Overlord",
+   "https://en.wikipedia.org/wiki/White_stork"
+  ]
+ },
+ {
+  "id": "fr-west",
+  "country": "FR",
+  "name": "Brittany & the Loire",
+  "states": [
+   "Côtes-d'Armor",
+   "Finistère",
+   "Ille-et-Vilaine",
+   "Morbihan",
+   "Loire-Atlantique",
+   "Maine-et-Loire",
+   "Mayenne",
+   "Sarthe",
+   "Vendée",
+   "Cher",
+   "Eure-et-Loir",
+   "Indre",
+   "Indre-et-Loire",
+   "Loir-et-Cher",
+   "Loiret"
+  ],
+  "tagline": "Standing stones and river castles",
+  "history": [
+   {
+    "when": "c. 4500-3300 BCE",
+    "text": "Neolithic people set up thousands of standing stones around Carnac in Brittany."
+   },
+   {
+    "when": "1429",
+    "text": "Joan of Arc helped lift the English siege of Orleans during the Hundred Years' War."
+   },
+   {
+    "when": "1519",
+    "text": "Work began on the Chateau de Chambord for King Francis I; it is the largest castle of the Loire Valley."
+   },
+   {
+    "when": "1532",
+    "text": "An edict of union brought the Duchy of Brittany into the French crown."
+   }
+  ],
+  "wildlife": "White storks, with red bills and legs, are among the large birds seen in French wetlands and fields.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Carnac_stones",
+   "https://en.wikipedia.org/wiki/Siege_of_Orl%C3%A9ans",
+   "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chambord",
+   "https://en.wikipedia.org/wiki/Union_of_Brittany_and_France",
+   "https://en.wikipedia.org/wiki/White_stork"
+  ]
+ },
+ {
+  "id": "fr-east",
+  "country": "FR",
+  "name": "Alsace, Champagne & Burgundy",
+  "states": [
+   "Ardennes",
+   "Aube",
+   "Marne",
+   "Haute-Marne",
+   "Meurthe-et-Moselle",
+   "Meuse",
+   "Moselle",
+   "Vosges",
+   "Bas-Rhin",
+   "Haute-Rhin",
+   "Côte-d'Or",
+   "Doubs",
+   "Jura",
+   "Nièvre",
+   "Haute-Saône",
+   "Saône-et-Loire",
+   "Yonne",
+   "Territoire de Belfort"
+  ],
+  "tagline": "Abbeys, coronations and borderlands",
+  "history": [
+   {
+    "when": "910",
+    "text": "Duke William I of Aquitaine founded the abbey of Cluny in Burgundy, which became hugely influential."
+   },
+   {
+    "when": "Middle Ages on",
+    "text": "Reims Cathedral was the traditional place where French kings were crowned."
+   },
+   {
+    "when": "1871-1918",
+    "text": "After war between France and Prussia, Alsace became part of Germany until the end of the First World War."
+   },
+   {
+    "when": "1916",
+    "text": "The Battle of Verdun, from February to December, was one of the longest and bloodiest battles of the First World War."
+   }
+  ],
+  "wildlife": "The European hamster, a plump burrower of farmland, reaches its western edge around Alsace.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cluny_Abbey",
+   "https://en.wikipedia.org/wiki/Reims_Cathedral",
+   "https://en.wikipedia.org/wiki/Alsace",
+   "https://en.wikipedia.org/wiki/Battle_of_Verdun",
+   "https://en.wikipedia.org/wiki/European_hamster"
+  ]
+ },
+ {
+  "id": "fr-southwest",
+  "country": "FR",
+  "name": "The Southwest",
+  "states": [
+   "Charente",
+   "Charente-Maritime",
+   "Corrèze",
+   "Creuse",
+   "Dordogne",
+   "Gironde",
+   "Landes",
+   "Lot-et-Garonne",
+   "Pyrénées-Atlantiques",
+   "Deux-Sèvres",
+   "Vienne",
+   "Haute-Vienne",
+   "Ariège",
+   "Aude",
+   "Aveyron",
+   "Gard",
+   "Gers",
+   "Haute-Garonne",
+   "Hautes-Pyrénées",
+   "Hérault",
+   "Lot",
+   "Lozère",
+   "Pyrénées-Orientales",
+   "Tarn",
+   "Tarn-et-Garonne"
+  ],
+  "tagline": "Painted caves, aqueducts and vineyards",
+  "history": [
+   {
+    "when": "At least 17,000 years ago",
+    "text": "Ice Age artists painted animals on the walls of Lascaux cave in the Dordogne."
+   },
+   {
+    "when": "1st century",
+    "text": "Romans built the Pont du Gard aqueduct bridge to carry water to the city of Nimes."
+   },
+   {
+    "when": "1152-1154",
+    "text": "Eleanor of Aquitaine's new marriage, to the future Henry II, tied her duchy to the English crown."
+   },
+   {
+    "when": "1681",
+    "text": "The Canal du Midi was completed, a great waterway across the south."
+   }
+  ],
+  "wildlife": "The Pyrenean chamois climbs the steep slopes of the Pyrenees.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lascaux",
+   "https://archeologie.culture.gouv.fr/lascaux/en/dating-figures-lascaux",
+   "https://en.wikipedia.org/wiki/Pont_du_Gard",
+   "https://en.wikipedia.org/wiki/Aquitaine",
+   "https://en.wikipedia.org/wiki/Canal_du_Midi",
+   "https://en.wikipedia.org/wiki/Pyrenean_chamois"
+  ]
+ },
+ {
+  "id": "fr-southeast",
+  "country": "FR",
+  "name": "Alps, Rhone & Mediterranean",
+  "states": [
+   "Ain",
+   "Allier",
+   "Ardèche",
+   "Cantal",
+   "Drôme",
+   "Isère",
+   "Loire",
+   "Haute-Loire",
+   "Puy-de-Dôme",
+   "Rhône",
+   "Savoie",
+   "Haute-Savoie",
+   "Alpes-de-Haute-Provence",
+   "Hautes-Alpes",
+   "Alpes-Maritimes",
+   "Bouches-du-Rhône",
+   "Var",
+   "Vaucluse",
+   "Corse-du-Sud",
+   "Haute-Corse"
+  ],
+  "tagline": "Cave lions, Greek ports and high peaks",
+  "history": [
+   {
+    "when": "30,000+ years ago",
+    "text": "Artists drew lions, horses and other animals in Chauvet Cave in the Ardeche."
+   },
+   {
+    "when": "c. 600 BCE",
+    "text": "Greeks from Phocaea founded Massalia, today's Marseille."
+   },
+   {
+    "when": "43 BCE",
+    "text": "Romans founded Lugdunum, now Lyon, which became a leading city of Gaul."
+   },
+   {
+    "when": "1309-1376",
+    "text": "Seven popes in turn lived at Avignon instead of Rome."
+   },
+   {
+    "when": "1768 & 1860",
+    "text": "Genoa ceded its claim to Corsica to France in 1768; Savoy and Nice joined France by treaty in 1860."
+   }
+  ],
+  "wildlife": "Greater flamingos feed in the salty lagoons of the Camargue, at the mouth of the Rhone.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chauvet_Cave",
+   "https://en.wikipedia.org/wiki/Massalia",
+   "https://en.wikipedia.org/wiki/Lugdunum",
+   "https://en.wikipedia.org/wiki/Avignon_Papacy",
+   "https://en.wikipedia.org/wiki/Corsica",
+   "https://en.wikipedia.org/wiki/Treaty_of_Turin_(1860)",
+   "https://en.wikipedia.org/wiki/Greater_flamingo"
+  ]
+ },
+ {
+  "id": "it-northwest",
+  "country": "IT",
+  "name": "The Northwest",
+  "states": [
+   "Turin",
+   "Cuneo",
+   "Asti",
+   "Alessandria",
+   "Biella",
+   "Vercelli",
+   "Novara",
+   "Verbano-Cusio-Ossola",
+   "Aoste",
+   "Genova",
+   "Imperia",
+   "Savona",
+   "La Spezia",
+   "Milano",
+   "Monza e Brianza",
+   "Bergamo",
+   "Brescia",
+   "Como",
+   "Cremona",
+   "Lecco",
+   "Lodi",
+   "Mantova",
+   "Pavia",
+   "Sondrio",
+   "Varese"
+  ],
+  "tagline": "Rock carvings, free cities and Alps",
+  "history": [
+   {
+    "when": "Prehistory",
+    "text": "Over thousands of years people carved a vast number of figures into the rocks of Valcamonica."
+   },
+   {
+    "when": "1099-1797",
+    "text": "The Republic of Genoa was a seafaring and trading power on the Ligurian coast."
+   },
+   {
+    "when": "1167",
+    "text": "Northern cities formed the Lombard League to resist the control of the Holy Roman emperors."
+   },
+   {
+    "when": "1861",
+    "text": "The Kingdom of Italy was proclaimed, led from Turin by the House of Savoy."
+   }
+  ],
+  "wildlife": "The Alpine ibex, nearly wiped out, survived in the Gran Paradiso mountains and has since spread again.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rock_Drawings_in_Valcamonica",
+   "https://en.wikipedia.org/wiki/Republic_of_Genoa",
+   "https://en.wikipedia.org/wiki/Lombard_League",
+   "https://en.wikipedia.org/wiki/Unification_of_Italy",
+   "https://en.wikipedia.org/wiki/Alpine_ibex"
+  ]
+ },
+ {
+  "id": "it-northeast",
+  "country": "IT",
+  "name": "The Northeast & Emilia-Romagna",
+  "states": [
+   "Venezia",
+   "Verona",
+   "Vicenza",
+   "Padova",
+   "Treviso",
+   "Rovigo",
+   "Belluno",
+   "Trento",
+   "Bozen",
+   "Udine",
+   "Pordenone",
+   "Gorizia",
+   "Trieste",
+   "Bologna",
+   "Ferrara",
+   "Forlì-Cesena",
+   "Modena",
+   "Parma",
+   "Piacenza",
+   "Ravenna",
+   "Reggio Emilia",
+   "Rimini"
+  ],
+  "tagline": "An Iceman, mosaics and Venice",
+  "history": [
+   {
+    "when": "c. 3250 BCE",
+    "text": "Otzi the Iceman lived and died in the Alps; his frozen body was found in 1991."
+   },
+   {
+    "when": "181 BCE",
+    "text": "Romans founded Aquileia, which grew into one of the great cities of their Italy."
+   },
+   {
+    "when": "402",
+    "text": "The western Roman court moved to Ravenna, later famous for its mosaics."
+   },
+   {
+    "when": "c. 1088",
+    "text": "Teaching began at Bologna, seen as the world's oldest university in continuous operation."
+   },
+   {
+    "when": "1797",
+    "text": "The centuries-old Republic of Venice came to an end as Napoleon's forces advanced."
+   }
+  ],
+  "wildlife": "Alpine ibex can be found in parts of the Alps, climbing steep rocky slopes with ease.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/%C3%96tzi",
+   "https://en.wikipedia.org/wiki/Aquileia",
+   "https://en.wikipedia.org/wiki/Ravenna",
+   "https://en.wikipedia.org/wiki/University_of_Bologna",
+   "https://en.wikipedia.org/wiki/Republic_of_Venice",
+   "https://en.wikipedia.org/wiki/Alpine_ibex"
+  ]
+ },
+ {
+  "id": "it-central",
+  "country": "IT",
+  "name": "Central Italy",
+  "states": [
+   "Firenze",
+   "Arezzo",
+   "Grosseto",
+   "Livorno",
+   "Lucca",
+   "Massa-Carrara",
+   "Pisa",
+   "Pistoia",
+   "Prato",
+   "Siena",
+   "Perugia",
+   "Terni",
+   "Ancona",
+   "Ascoli Piceno",
+   "Fermo",
+   "Macerata",
+   "Pesaro e Urbino",
+   "Roma",
+   "Frosinone",
+   "Latina",
+   "Rieti",
+   "Viterbo"
+  ],
+  "tagline": "Etruscans, Rome and the Renaissance",
+  "history": [
+   {
+    "when": "c. 900 BCE",
+    "text": "The first clear signs of Etruscan culture appear; their cities flourished before Rome's rise."
+   },
+   {
+    "when": "753 BCE",
+    "text": "The traditional date Romans gave for the founding of their city."
+   },
+   {
+    "when": "27 BCE-476",
+    "text": "Rome was the heart of an empire ruling lands around the Mediterranean, until the western empire fell."
+   },
+   {
+    "when": "14th-16th century",
+    "text": "The Renaissance, a great flowering of art and learning, took off first in Florence."
+   },
+   {
+    "when": "1871",
+    "text": "Rome became the capital of the Kingdom of Italy."
+   }
+  ],
+  "wildlife": "The Italian, or Apennine, wolf lives along the Apennine Mountains.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Etruscan_civilization",
+   "https://en.wikipedia.org/wiki/Founding_of_Rome",
+   "https://en.wikipedia.org/wiki/Rome",
+   "https://en.wikipedia.org/wiki/Renaissance",
+   "https://en.wikipedia.org/wiki/Italian_wolf"
+  ]
+ },
+ {
+  "id": "it-south",
+  "country": "IT",
+  "name": "The South",
+  "states": [
+   "L'Aquila",
+   "Chieti",
+   "Pescara",
+   "Teramo",
+   "Campobasso",
+   "Isernia",
+   "Napoli",
+   "Avellino",
+   "Benevento",
+   "Caserta",
+   "Salerno",
+   "Bari",
+   "Barletta-Andria Trani",
+   "Brindisi",
+   "Foggia",
+   "Lecce",
+   "Taranto",
+   "Potenza",
+   "Matera",
+   "Catanzaro",
+   "Cosenza",
+   "Crotene",
+   "Reggio Calabria",
+   "Vibo Valentia"
+  ],
+  "tagline": "Greek colonies, Pompeii and cave homes",
+  "history": [
+   {
+    "when": "8th century BCE",
+    "text": "Greek settlers began founding coastal cities, in lands later called Magna Graecia."
+   },
+   {
+    "when": "79",
+    "text": "Mount Vesuvius erupted and buried Pompeii in ash and pumice, preserving a snapshot of Roman life."
+   },
+   {
+    "when": "1282",
+    "text": "Revolt and war split the old Sicilian realm, leaving a separate kingdom centred on Naples."
+   },
+   {
+    "when": "1980",
+    "text": "The Irpinia earthquake on 23 November caused great loss of life in the southern mountains."
+   },
+   {
+    "when": "1993",
+    "text": "Matera's ancient cave dwellings and rock churches became a UNESCO World Heritage Site."
+   }
+  ],
+  "wildlife": "The rare Marsican brown bear lives in and around the Abruzzo, Lazio and Molise National Park.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Magna_Graecia",
+   "https://en.wikipedia.org/wiki/Pompeii",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Naples",
+   "https://en.wikipedia.org/wiki/1980_Irpinia_earthquake",
+   "https://en.wikipedia.org/wiki/Matera",
+   "https://en.wikipedia.org/wiki/Marsican_brown_bear"
+  ]
+ },
+ {
+  "id": "it-islands",
+  "country": "IT",
+  "name": "Sicily & Sardinia",
+  "states": [
+   "Agrigento",
+   "Caltanissetta",
+   "Catania",
+   "Enna",
+   "Messina",
+   "Palermo",
+   "Ragusa",
+   "Siracusa",
+   "Trapani",
+   "Cagliari",
+   "Carbonia-Iglesias",
+   "Medio Campidano",
+   "Nuoro",
+   "Ogliastra",
+   "Olbia-Tempio",
+   "Oristrano",
+   "Sassari"
+  ],
+  "tagline": "Stone towers and island crossroads",
+  "history": [
+   {
+    "when": "c. 1700 BCE onward",
+    "text": "In Sardinia the Nuragic people built thousands of stone towers called nuraghi."
+   },
+   {
+    "when": "c. 733 BCE",
+    "text": "Corinthians founded Syracuse, which became one of the great cities of the Greek world."
+   },
+   {
+    "when": "1130",
+    "text": "Roger II founded the Kingdom of Sicily, a realm where several cultures met."
+   },
+   {
+    "when": "1860",
+    "text": "Garibaldi's volunteers landed at Marsala, a turning point in the unification of Italy."
+   }
+  ],
+  "wildlife": "The mouflon, a wild sheep with curling horns in the males, lives in the hills of Sardinia.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nuragic_civilization",
+   "https://en.wikipedia.org/wiki/Syracuse,_Sicily",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Sicily",
+   "https://en.wikipedia.org/wiki/Expedition_of_the_Thousand",
+   "https://en.wikipedia.org/wiki/Mouflon"
+  ]
+ },
+ {
+  "id": "de-north",
+  "country": "DE",
+  "name": "The North & Coasts",
+  "states": [
+   "Schleswig-Holstein",
+   "Hamburg",
+   "Bremen",
+   "Niedersachsen",
+   "Mecklenburg-Vorpommern"
+  ],
+  "tagline": "Viking traders and Hanse harbours",
+  "history": [
+   {
+    "when": "8th-11th century",
+    "text": "Haithabu (Hedeby), near today's Schleswig, was a major Viking Age trading town."
+   },
+   {
+    "when": "Late 12th century",
+    "text": "The Hanseatic League began to grow from Lubeck and nearby towns into a vast trading network."
+   },
+   {
+    "when": "1962",
+    "text": "A great North Sea storm flood hit the coast, especially Hamburg, in February."
+   },
+   {
+    "when": "2017",
+    "text": "Hamburg's Elbphilharmonie concert hall opened on top of an old harbour warehouse."
+   }
+  ],
+  "wildlife": "Harbour seals and grey seals rest and feed in the tidal Wadden Sea.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hedeby",
+   "https://en.wikipedia.org/wiki/Hanseatic_League",
+   "https://en.wikipedia.org/wiki/North_Sea_flood_of_1962",
+   "https://en.wikipedia.org/wiki/Elbphilharmonie",
+   "https://en.wikipedia.org/wiki/Wadden_Sea"
+  ]
+ },
+ {
+  "id": "de-west",
+  "country": "DE",
+  "name": "Rhine & Central West",
+  "states": [
+   "Nordrhein-Westfalen",
+   "Rheinland-Pfalz",
+   "Saarland",
+   "Hessen"
+  ],
+  "tagline": "Roman gates, printing and river towns",
+  "history": [
+   {
+    "when": "1856",
+    "text": "Bones about 40,000 years old, found in the Neander Valley, gave Neanderthals their name."
+   },
+   {
+    "when": "After 170",
+    "text": "Romans built the Porta Nigra, the great sandstone gate that still stands in Trier."
+   },
+   {
+    "when": "814",
+    "text": "Charlemagne, ruler of a wide European empire, died and was buried at Aachen."
+   },
+   {
+    "when": "1450s",
+    "text": "In Mainz, Johannes Gutenberg printed his Bible using movable type, a landmark for books."
+   },
+   {
+    "when": "1949-1990",
+    "text": "Bonn was the capital of West Germany."
+   }
+  ],
+  "wildlife": "The shy European wildcat lives in forested hills west of the Rhine such as the Eifel and Hunsruck.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Neanderthal_1",
+   "https://en.wikipedia.org/wiki/Porta_Nigra",
+   "https://en.wikipedia.org/wiki/Charlemagne",
+   "https://en.wikipedia.org/wiki/Gutenberg_Bible",
+   "https://en.wikipedia.org/wiki/Bonn",
+   "https://en.wikipedia.org/wiki/European_wildcat"
+  ]
+ },
+ {
+  "id": "de-east",
+  "country": "DE",
+  "name": "The East",
+  "states": [
+   "Berlin",
+   "Brandenburg",
+   "Sachsen",
+   "Sachsen-Anhalt",
+   "Thüringen"
+  ],
+  "tagline": "A sky disc, new ideas and a fallen wall",
+  "history": [
+   {
+    "when": "c. 1800-1600 BCE",
+    "text": "Bronze Age people owned the Nebra sky disc, an early picture of the heavens, later found buried near Nebra."
+   },
+   {
+    "when": "1517",
+    "text": "Martin Luther's Ninety-five Theses, linked with Wittenberg, set off the Protestant Reformation."
+   },
+   {
+    "when": "1919",
+    "text": "The Bauhaus school of art and design opened in Weimar."
+   },
+   {
+    "when": "1961",
+    "text": "East Germany began building the Berlin Wall, dividing the city."
+   },
+   {
+    "when": "1990",
+    "text": "After the Wall opened in 1989, East and West Germany reunited on 3 October 1990."
+   }
+  ],
+  "wildlife": "White-tailed eagles, with huge broad wings, breed in northeastern Germany near lakes and water.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nebra_sky_disc",
+   "https://en.wikipedia.org/wiki/Reformation",
+   "https://en.wikipedia.org/wiki/Bauhaus",
+   "https://en.wikipedia.org/wiki/Berlin_Wall",
+   "https://en.wikipedia.org/wiki/German_reunification",
+   "https://en.wikipedia.org/wiki/White-tailed_eagle"
+  ]
+ },
+ {
+  "id": "de-south",
+  "country": "DE",
+  "name": "The South",
+  "states": [
+   "Bayern",
+   "Baden-Württemberg"
+  ],
+  "tagline": "Ice Age carvings, forests and the Alps",
+  "history": [
+   {
+    "when": "35,000-40,000 years ago",
+    "text": "Someone carved the Venus of Hohle Fels, one of the oldest known human figures, found in a Swabian cave."
+   },
+   {
+    "when": "1386",
+    "text": "Heidelberg University, Germany's oldest, was founded."
+   },
+   {
+    "when": "1806",
+    "text": "Bavaria became a kingdom, which lasted until 1918."
+   },
+   {
+    "when": "1886",
+    "text": "Carl Benz patented his three-wheeled motor car, built in Mannheim."
+   },
+   {
+    "when": "1952",
+    "text": "Three south-western states merged to form Baden-Wurttemberg."
+   }
+  ],
+  "wildlife": "The eagle owl, one of the largest owls, lives in Europe including central and southern Germany.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hohle_Fels",
+   "https://en.wikipedia.org/wiki/Heidelberg_University",
+   "https://en.wikipedia.org/wiki/Kingdom_of_Bavaria",
+   "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+   "https://en.wikipedia.org/wiki/Baden-W%C3%BCrttemberg",
+   "https://en.wikipedia.org/wiki/Eurasian_eagle-owl"
+  ]
+ },
+ {
+  "id": "za-cape",
+  "country": "ZA",
+  "name": "Western & Northern Cape",
+  "states": [
+   "Western Cape",
+   "Northern Cape"
+  ],
+  "tagline": "Ancient shores, deserts and diamonds",
+  "history": [
+   {
+    "when": "100,000-70,000 years ago",
+    "text": "People at Blombos Cave on the south coast left tools and early signs of artistic thinking."
+   },
+   {
+    "when": "Long before 1652",
+    "text": "San hunter-gatherers and Khoekhoe herders were the Indigenous peoples of these lands."
+   },
+   {
+    "when": "1652",
+    "text": "The Dutch East India Company set up a supply station at the Cape; colonisation followed, taking Indigenous land."
+   },
+   {
+    "when": "1871",
+    "text": "A diamond find on a small hill led to a rush, the city of Kimberley and the Big Hole mine."
+   }
+  ],
+  "wildlife": "African penguins nest on the mainland at Boulders Beach and Stony Point near Cape Town.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Blombos_Cave",
+   "https://en.wikipedia.org/wiki/San_people",
+   "https://en.wikipedia.org/wiki/Khoekhoe",
+   "https://en.wikipedia.org/wiki/Dutch_Cape_Colony",
+   "https://en.wikipedia.org/wiki/Kimberley,_Northern_Cape",
+   "https://en.wikipedia.org/wiki/African_penguin"
+  ]
+ },
+ {
+  "id": "za-eastern-cape",
+  "country": "ZA",
+  "name": "Eastern Cape",
+  "states": [
+   "Eastern Cape"
+  ],
+  "tagline": "Xhosa homeland of hills and coast",
+  "history": [
+   {
+    "when": "1779-1879",
+    "text": "A century of frontier wars was fought between the Xhosa and Dutch-speaking and British colonists over land."
+   },
+   {
+    "when": "1820",
+    "text": "Groups of British settlers arrived under a colonial scheme and were placed in the frontier region."
+   },
+   {
+    "when": "1918",
+    "text": "Nelson Mandela was born on 18 July in the village of Mvezo."
+   },
+   {
+    "when": "1994",
+    "text": "Mandela became president after the first election in which South Africans of all races could vote."
+   }
+  ],
+  "wildlife": "The forests of the Amathole mountains are a stronghold of the rare Cape parrot.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Xhosa_Wars",
+   "https://en.wikipedia.org/wiki/1820_Settlers",
+   "https://en.wikipedia.org/wiki/Nelson_Mandela",
+   "https://en.wikipedia.org/wiki/1994_South_African_general_election",
+   "https://en.wikipedia.org/wiki/Cape_parrot",
+   "https://datazone.birdlife.org/species/factsheet/cape-parrot-poicephalus-robustus/text"
+  ]
+ },
+ {
+  "id": "za-kwazulu-natal",
+  "country": "ZA",
+  "name": "KwaZulu-Natal",
+  "states": [
+   "KwaZulu-Natal"
+  ],
+  "tagline": "Zulu kingdom between peaks and ocean",
+  "history": [
+   {
+    "when": "Deep past",
+    "text": "Border Cave, in the Lebombo Mountains, holds traces of human life reaching back around 200,000 years."
+   },
+   {
+    "when": "1810s",
+    "text": "Shaka built a strong army and joined many clans into a powerful Zulu kingdom."
+   },
+   {
+    "when": "1860",
+    "text": "Ships began bringing workers from India; their descendants are an important part of the region."
+   },
+   {
+    "when": "1879",
+    "text": "Britain invaded the Zulu Kingdom. The Zulu won at Isandlwana, but Britain won the war."
+   }
+  ],
+  "wildlife": "Southern white rhinos, broad-mouthed grazers, live in South African savannah and grassland reserves.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Border_Cave",
+   "https://en.wikipedia.org/wiki/Zulu_Kingdom",
+   "https://en.wikipedia.org/wiki/Indian_South_Africans",
+   "https://en.wikipedia.org/wiki/Anglo-Zulu_War",
+   "https://en.wikipedia.org/wiki/Southern_white_rhinoceros"
+  ]
+ },
+ {
+  "id": "za-highveld",
+  "country": "ZA",
+  "name": "The Highveld",
+  "states": [
+   "Gauteng",
+   "Free State",
+   "North West"
+  ],
+  "tagline": "Fossils, gold and the road to freedom",
+  "history": [
+   {
+    "when": "Millions of years ago",
+    "text": "Caves in the Cradle of Humankind preserve a remarkably rich record of early human relatives."
+   },
+   {
+    "when": "1886",
+    "text": "A gold rush on the Witwatersrand led to the founding of Johannesburg."
+   },
+   {
+    "when": "1960",
+    "text": "At Sharpeville, police opened fire on a crowd protesting apartheid pass laws, killing many people."
+   },
+   {
+    "when": "1976",
+    "text": "Soweto schoolchildren marched on 16 June against enforced Afrikaans teaching and were met with deadly force."
+   },
+   {
+    "when": "1994",
+    "text": "On 27 April South Africans of all races voted together, ending apartheid rule."
+   }
+  ],
+  "wildlife": "The Cape vulture, a large cliff-nesting bird of southern Africa, breeds in the Magaliesberg hills.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cradle_of_Humankind",
+   "https://en.wikipedia.org/wiki/Witwatersrand_Gold_Rush",
+   "https://en.wikipedia.org/wiki/Sharpeville_massacre",
+   "https://en.wikipedia.org/wiki/Soweto_uprising",
+   "https://en.wikipedia.org/wiki/1994_South_African_general_election",
+   "https://en.wikipedia.org/wiki/Cape_vulture"
+  ]
+ },
+ {
+  "id": "za-limpopo-mpumalanga",
+  "country": "ZA",
+  "name": "Limpopo & Mpumalanga",
+  "states": [
+   "Limpopo",
+   "Mpumalanga"
+  ],
+  "tagline": "Golden kingdom and big game country",
+  "history": [
+   {
+    "when": "13th century",
+    "text": "Mapungubwe, near the Limpopo River, was the capital of a kingdom that traded far afield."
+   },
+   {
+    "when": "c. 1500-1800s",
+    "text": "The Bokoni people farmed stone-built terraces on the hills of today's Mpumalanga."
+   },
+   {
+    "when": "1898",
+    "text": "The government of the South African Republic protected a wildlife area that became the core of Kruger."
+   },
+   {
+    "when": "1926",
+    "text": "Kruger became South Africa's first national park. Its creation also affected people who lived on that land."
+   }
+  ],
+  "wildlife": "Kruger National Park is one of Africa's great wildlife areas, home to elephants, lions, rhinos and many birds.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kingdom_of_Mapungubwe",
+   "https://en.wikipedia.org/wiki/Bokoni",
+   "https://en.wikipedia.org/wiki/Kruger_National_Park"
+  ]
  }
 ]

@@ -178,6 +178,13 @@ final class GameLogicTests: XCTestCase {
         XCTAssertEqual(region.span, 2)
     }
 
+    func testCountryStoriesDecodeByCode() {
+        let data = Data(#"""
+        {"countries":{"AR":{"tagline":"t","history":[{"when":"then","text":"x"}],"wildlife":"w","sources":[]}}}
+        """#.utf8)
+        XCTAssertEqual(CountryStory.decode(data)["AR"]?.history.first?.when, "then")
+    }
+
     #if os(iOS)
     func testGlobePageShipsWithTheApp() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "world", withExtension: "html"))

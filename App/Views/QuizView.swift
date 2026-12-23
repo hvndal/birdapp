@@ -45,7 +45,7 @@ struct QuizView: View {
             }
             .padding()
         }
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .safeAreaInset(edge: .bottom) {
             if picked != nil {
                 nextButton
@@ -66,12 +66,12 @@ struct QuizView: View {
             PipView(mood: mood(for: round), size: 110)
             Text(message(for: round, picked: picked))
                 .font(.display(22))
-                .foregroundStyle(Color.ink)
+                .foregroundStyle(Color.onSky)
                 .multilineTextAlignment(.center)
             if played > 0 {
                 Text(L("play.quiz.score", guessed, played))
                     .font(.cozy(15, relativeTo: .subheadline))
-                    .foregroundStyle(Color.ink)
+                    .foregroundStyle(Color.onSky)
             }
         }
         .frame(maxWidth: .infinity)
@@ -89,19 +89,19 @@ struct QuizView: View {
                     .font(.system(size: playSize * 0.4))
                     .foregroundStyle(Color.plum)
                     .frame(width: playSize, height: playSize)
-                    .background(Color.sky, in: Circle())
+                    .gameFace(Color.sky, in: Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(label)
 
             if isSounding(round.answer) {
-                WaveView(colors: [.sky, .moss, .plum], amplitude: 8)
+                WaveView(colors: [.sky, .moss, .peach], amplitude: 8)
                     .frame(height: 36)
             }
             if failed {
                 Text(L("play.quiz.loadFailed"))
                     .font(.cozy(15, relativeTo: .subheadline))
-                    .foregroundStyle(Color.ink)
+                    .foregroundStyle(Color.onSky)
                     .multilineTextAlignment(.center)
                 if picked == nil {
                     Button { nextRound() } label: {
@@ -184,14 +184,12 @@ struct QuizView: View {
                 .font(.display(20))
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .padding(.vertical, 6)
-                .foregroundStyle(Color.plum)
-                .background(Color.sunrise, in: Capsule())
-                .contentShape(Capsule())
+                .gameFace(in: Capsule())
         }
         .buttonStyle(.plain)
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .background(Color.cream)
+        .background(Color.nightBottom)
     }
 
     private func mood(for round: QuizRound) -> PipMood {

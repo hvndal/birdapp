@@ -44,8 +44,7 @@ struct MapListView: View {
             if search.isEmpty { elsewhere }
         }
         .scrollContentBackground(.hidden)
-        .background(Color.cream.ignoresSafeArea())
-        .foregroundStyle(Color.ink)
+        .nightSky()
         .overlay {
             if rows.isEmpty && !search.isEmpty {
                 ContentUnavailableView.search(text: search)
@@ -64,13 +63,16 @@ struct MapListView: View {
     @ViewBuilder
     private func section(_ continent: Continent, rows: [Entry]) -> some View {
         if !rows.isEmpty {
-            Section(continent.title) {
+            Section {
                 ForEach(rows) { entry in
                     NavigationLink(value: MapPlace.country(entry.id)) {
                         row(entry)
                     }
-                    .listRowBackground(Color.paper)
+                    .gameRow()
                 }
+            } header: {
+                Text(continent.title)
+                    .foregroundStyle(Color.onSky)
             }
         }
     }
@@ -99,20 +101,23 @@ struct MapListView: View {
     private var elsewhere: some View {
         let revealed = Exploration.dreamlandRevealed(book: game.book)
         let hasSea = library.sounds.contains { MapPlace.isAtSea($0) }
-        return Section(L("map.list.elsewhere")) {
+        return Section {
             if hasSea {
                 NavigationLink(value: MapPlace.sea) {
                     Label(L("map.sea.title"), systemImage: "water.waves")
                         .frame(minHeight: 44)
                 }
-                .listRowBackground(Color.paper)
+                .gameRow()
             }
             NavigationLink(value: MapPlace.dreamland) {
                 Label(revealed ? L("map.dreamland.title") : L("map.dreamland.mystery"),
                       systemImage: revealed ? "moon.stars.fill" : "cloud.fog.fill")
                     .frame(minHeight: 44)
             }
-            .listRowBackground(Color.paper)
+            .gameRow()
+        } header: {
+            Text(L("map.list.elsewhere"))
+                .foregroundStyle(Color.onSky)
         }
     }
 }

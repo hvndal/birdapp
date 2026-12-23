@@ -34,7 +34,7 @@ struct MixerScreen: View {
             }
             .padding()
         }
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .navigationTitle(L("radio.mix.title"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { if mixName.isEmpty { mixName = mixer.mix.name } }
@@ -59,7 +59,7 @@ struct MixerScreen: View {
     private var content: some View {
         Text(L("radio.mix.intro", Mix.maxTracks))
             .font(.cozy(16))
-            .foregroundStyle(Color.ink)
+            .foregroundStyle(Color.onSky)
             .multilineTextAlignment(.center)
 
         ForEach(tracks) { item in
@@ -118,10 +118,8 @@ struct MixerScreen: View {
         } label: {
             Image(systemName: mixer.isPlaying ? "pause.fill" : "play.fill")
                 .font(.system(size: playSize * 0.4, weight: .bold))
-                .foregroundStyle(Color.plum)
                 .frame(width: playSize, height: playSize)
-                .background(Color.sunrise, in: Circle())
-                .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
+                .gameFace(in: Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(mixer.isPlaying ? L("radio.pause") : L("radio.play"))
@@ -139,9 +137,8 @@ struct MixerScreen: View {
             Button { save() } label: {
                 Text(L("radio.mix.save"))
                     .font(.cozy(17, relativeTo: .headline).weight(.bold))
-                    .foregroundStyle(Color.plum)
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(Color.sunrise, in: Capsule())
+                    .gameFace(in: Capsule())
             }
             .buttonStyle(.plain)
         }
@@ -153,7 +150,7 @@ struct MixerScreen: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(L("radio.mix.saved"))
                 .font(.display(22, relativeTo: .title2))
-                .foregroundStyle(Color.ink)
+                .foregroundStyle(Color.onSky)
                 .accessibilityAddTraits(.isHeader)
             ForEach(game.mixes) { mix in
                 savedRow(mix)
@@ -313,14 +310,17 @@ private struct MixPicker: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(L("radio.mix.count", mixer.mix.tracks.count, Mix.maxTracks)) {
+                Section {
                     ForEach(matches) { item in
                         row(item)
                     }
+                } header: {
+                    Text(L("radio.mix.count", mixer.mix.tracks.count, Mix.maxTracks))
+                        .foregroundStyle(Color.onSky)
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Color.cream.ignoresSafeArea())
+            .nightSky()
             .searchable(text: $query)
             .navigationTitle(L("radio.mix.add"))
             .navigationBarTitleDisplayMode(.inline)
@@ -330,6 +330,7 @@ private struct MixPicker: View {
                 }
             }
         }
+        .gameScreen()
     }
 
     private func row(_ item: SoundItem) -> some View {
@@ -358,7 +359,7 @@ private struct MixPicker: View {
             .contentShape(Rectangle())
         }
         .disabled(!isAdded && mixer.mix.isFull)
-        .listRowBackground(Color.paper)
+        .gameRow()
         .accessibilityAddTraits(isAdded ? .isSelected : [])
     }
 }

@@ -8,6 +8,7 @@ struct LockedBadge: View {
             .foregroundStyle(Color.plum)
             .padding(6)
             .background(Color.sunrise, in: Circle())
+            .overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.5) }
             .accessibilityLabel(L("collect.locked"))
     }
 }
@@ -41,8 +42,7 @@ struct PaywallView: View {
                 }
                 .padding()
             }
-            .background(Color.cream.ignoresSafeArea())
-            .foregroundStyle(Color.ink)
+            .nightSky()
             .overlay {
                 if purchases.isBusy {
                     ProgressView()
@@ -59,6 +59,7 @@ struct PaywallView: View {
                 }
             }
         }
+        .gameScreen()
         .task { await purchases.loadProducts() }
         // An alert on the root view cannot appear over this sheet, so store messages are shown here.
         .onChange(of: purchases.messageKey) { _, key in
@@ -235,8 +236,7 @@ struct PaywallView: View {
                 .multilineTextAlignment(.center)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, minHeight: 48)
-                .foregroundStyle(Color.plum)
-                .background(Color.sunrise, in: Capsule())
+                .gameFace(in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(purchases.isBusy)

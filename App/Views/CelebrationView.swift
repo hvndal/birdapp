@@ -16,7 +16,7 @@ struct CelebrationView: View {
 
     var body: some View {
         ZStack {
-            Color.plum.opacity(0.75)
+            Color.nightTop.opacity(0.88)
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
 
@@ -60,8 +60,7 @@ struct CelebrationView: View {
                     .font(.cozy(18, relativeTo: .headline).weight(.bold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .foregroundStyle(Color.plum)
-                    .background(Color.sunrise, in: Capsule())
+                    .gameFace(in: Capsule())
             }
             .buttonStyle(.plain)
         }

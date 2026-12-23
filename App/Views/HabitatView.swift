@@ -38,7 +38,7 @@ struct HabitatView: View {
             }
             .padding()
         }
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .navigationTitle(category.habitat)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $selected) { CritterCardScreen(item: $0) }

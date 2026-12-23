@@ -34,7 +34,7 @@ struct CritterCardScreen: View {
             CritterCardView(item: item)
                 .padding()
         }
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             openedOverRadio = radio.isOnAir && radio.current?.id == item.id && player.isPlaying
@@ -108,8 +108,9 @@ struct CritterCardView: View {
         .paperCard()
         .overlay {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .inset(by: 3)
                 .strokeBorder(level == .friend ? Color.sunrise : item.category.colors[1].opacity(richness),
-                              lineWidth: level == .friend ? 4 : 2)
+                              lineWidth: level == .friend ? 4 : 3)
                 .allowsHitTesting(false)
         }
         .foregroundStyle(Color.ink)
@@ -236,10 +237,8 @@ struct CritterCardView: View {
         } label: {
             Image(systemName: isActive ? "pause.fill" : "play.fill")
                 .font(.system(size: playSize * 0.4, weight: .bold))
-                .foregroundStyle(Color.plum)
                 .frame(width: playSize, height: playSize)
-                .background(Color.sunrise, in: Circle())
-                .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
+                .gameFace(in: Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(playLabel)
@@ -257,11 +256,10 @@ struct CritterCardView: View {
         } label: {
             Label(L("collect.card.unlock"), systemImage: "lock.fill")
                 .font(.cozy(18, relativeTo: .headline).weight(.bold))
-                .foregroundStyle(Color.plum)
                 .padding(.horizontal, 28)
                 .padding(.vertical, 12)
                 .frame(minHeight: 48)
-                .background(Color.sunrise, in: Capsule())
+                .gameFace(in: Capsule())
         }
         .buttonStyle(.plain)
     }

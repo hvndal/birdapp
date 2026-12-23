@@ -53,7 +53,7 @@ struct MapScreen: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbarContent }
                 // The globe is dark; keep the bars readable over it.
-                .toolbarBackground(Color.paper, for: .navigationBar, .tabBar)
+                .toolbarBackground(Color.nightTop, for: .navigationBar, .tabBar)
                 .toolbarBackground(.visible, for: .navigationBar, .tabBar)
         }
         .onAppear { appear() }
@@ -136,7 +136,7 @@ struct MapScreen: View {
                             .foregroundStyle(isHere ? Color.plum : Color.ink)
                             .padding(.horizontal, 12)
                             .frame(minHeight: 44)
-                            .background(isHere ? Color.sunrise : Color.paper, in: Capsule())
+                            .gameFace(isHere ? Color.sunrise : Color.paper, in: Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(isHere ? .isSelected : [])
@@ -160,7 +160,7 @@ struct MapScreen: View {
                 } label: {
                     Image(systemName: "globe")
                         .frame(width: 44, height: 44)
-                        .background(Color.paper, in: Circle())
+                        .gameFace(Color.paper, in: Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(L("map.jump")))
@@ -175,7 +175,7 @@ struct MapScreen: View {
                             .foregroundStyle(isHere ? Color.plum : Color.ink)
                             .padding(.horizontal, 12)
                             .frame(minHeight: 44)
-                            .background(isHere ? Color.sunrise : Color.paper, in: Capsule())
+                            .gameFace(isHere ? Color.sunrise : Color.paper, in: Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(isHere ? .isSelected : [])
@@ -265,8 +265,7 @@ struct MapScreen: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .frame(minHeight: 48)
-                .background(Color.sunrise, in: Capsule())
-                .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
+                .gameFace(in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(critterCountries.isEmpty)
@@ -284,8 +283,7 @@ struct MapScreen: View {
             Image(systemName: symbol)
                 .font(.system(size: 20, weight: .bold))
                 .frame(width: 48, height: 48)
-                .background(Color.paper, in: Circle())
-                .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
+                .gameFace(Color.paper, in: Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)

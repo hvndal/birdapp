@@ -40,7 +40,7 @@ struct OnboardingView: View {
                 Spacer()
                 Button(L("shell.onboard.skip"), action: onDone)
                     .font(.cozy())
-                    .foregroundStyle(Color.ink)
+                    .foregroundStyle(Color.onSky)
                     .frame(minWidth: 44, minHeight: 44)
                     .opacity(isLast ? 0 : 1)
                     .disabled(isLast)
@@ -60,7 +60,7 @@ struct OnboardingView: View {
             nextButton
         }
         .padding()
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .sheet(isPresented: $showingPicker) { pickerSheet }
     }
 
@@ -76,8 +76,7 @@ struct OnboardingView: View {
                 .font(.display(22))
                 .frame(maxWidth: .infinity)
                 .padding()
-                .foregroundStyle(Color.plum)
-                .background(Color.sunrise, in: Capsule())
+                .gameFace(in: Capsule())
         }
         .buttonStyle(.plain)
     }
@@ -117,7 +116,7 @@ struct OnboardingView: View {
                 .font(.cozy(19))
                 .multilineTextAlignment(.center)
         }
-        .foregroundStyle(Color.ink)
+        .foregroundStyle(Color.onSky)
         .frame(maxWidth: .infinity)
     }
 
@@ -148,5 +147,6 @@ struct OnboardingView: View {
                 }
             }
         }
+        .gameScreen()
     }
 }

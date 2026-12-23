@@ -30,7 +30,7 @@ struct HomeView: View {
                 }
                 .padding()
             }
-            .background(Color.cream.ignoresSafeArea())
+            .nightSky()
             .navigationTitle(L("shell.app.name"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -139,8 +139,8 @@ struct HomeView: View {
             WaveView(colors: [.sunrise, .peach, .sky], amplitude: 10, speed: 0.8)
                 .frame(height: 48)
         }
-        .background(Color.paper)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .paperCard(radius: 28)
     }
 }
 

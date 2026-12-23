@@ -6,6 +6,8 @@ final class Library: ObservableObject {
     let sounds: [SoundItem]
     let map: WorldMap
     let regions: [Region]
+    /// Keyed by country code.
+    let stories: [String: CountryStory]
     private let byID: [String: SoundItem]
     private let byCategory: [SoundCategory: [SoundItem]]
     private let byCountry: [String: [SoundItem]]
@@ -14,6 +16,7 @@ final class Library: ObservableObject {
         self.sounds = sounds
         self.map = map
         self.regions = regions
+        stories = CountryStory.load()
         byID = Dictionary(sounds.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         byCategory = Dictionary(grouping: sounds, by: \.category)
         byCountry = Dictionary(grouping: sounds.filter { $0.country != nil }, by: { $0.country! })
@@ -42,6 +45,7 @@ struct WildEarApp: App {
 
     init() {
         Fonts.register()
+        GameChrome.apply()
         let player = AudioPlayer()
         _player = StateObject(wrappedValue: player)
         _radio = StateObject(wrappedValue: RadioController(player: player))
@@ -57,12 +61,16 @@ struct WildEarApp: App {
                 .environmentObject(game)
                 .environmentObject(purchases)
                 .font(.cozy())
-                .tint(Color.terracotta)
+                .tint(Color.sunrise)
+                .gameScreen()
                 .onAppear(perform: wire)
                 .fullScreenCover(isPresented: Binding(get: { !hasOnboarded }, set: { hasOnboarded = !$0 })) {
                     OnboardingView { hasOnboarded = true }
                         .environmentObject(library)
                         .environmentObject(game)
+                        .font(.cozy())
+                        .tint(Color.sunrise)
+                        .gameScreen()
                 }
         }
     }

@@ -55,18 +55,19 @@ struct CreditsView: View {
             } else if shown.isEmpty {
                 Text(L("collect.credits.noMatches"))
                     .font(.cozy(15, relativeTo: .footnote))
-                    .listRowBackground(Color.paper)
+                    .gameRow()
             }
 
             ForEach(shown) { group in
                 Section {
                     ForEach(group.items) { item in
                         row(item)
+                            .gameRow()
                     }
                 } header: {
                     Text(L("collect.credits.section", group.category.habitat, group.category.title))
+                        .foregroundStyle(Color.onSky)
                 }
-                .listRowBackground(Color.paper)
             }
 
             if query.isEmpty {
@@ -74,21 +75,21 @@ struct CreditsView: View {
                 fontsSection
             }
         }
-        .foregroundStyle(Color.ink)
         .scrollContentBackground(.hidden)
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .navigationTitle(L("collect.credits.title"))
         .searchable(text: $query, prompt: Text(L("collect.credits.search")))
     }
 
     private var introSection: some View {
         Section {
-            Text(L("collect.credits.intro"))
-                .font(.cozy(15, relativeTo: .footnote))
-            Text(L("collect.credits.mystery"))
-                .font(.cozy(15, relativeTo: .footnote))
+            Group {
+                Text(L("collect.credits.intro"))
+                Text(L("collect.credits.mystery"))
+            }
+            .font(.cozy(15, relativeTo: .footnote))
+            .gameRow()
         }
-        .listRowBackground(Color.paper)
     }
 
     private func row(_ item: SoundItem) -> some View {
@@ -141,14 +142,16 @@ struct CreditsView: View {
         Section {
             Text(L("collect.credits.map.text"))
                 .font(.cozy(15, relativeTo: .footnote))
+                .gameRow()
         } header: {
             Text(L("collect.credits.map"))
+                .foregroundStyle(Color.onSky)
         }
-        .listRowBackground(Color.paper)
     }
 
     private var fontsSection: some View {
         Section {
+            Group {
             Text(L("collect.credits.fonts.text"))
                 .font(.cozy(15, relativeTo: .footnote))
             NavigationLink(L("collect.credits.fontLicence", "Sniglet")) {
@@ -157,10 +160,12 @@ struct CreditsView: View {
             NavigationLink(L("collect.credits.fontLicence", "Quicksand")) {
                 FontLicenseView(title: "Quicksand", resource: "OFL-Quicksand")
             }
+            }
+            .gameRow()
         } header: {
             Text(L("collect.credits.fonts"))
+                .foregroundStyle(Color.onSky)
         }
-        .listRowBackground(Color.paper)
     }
 }
 
@@ -203,12 +208,11 @@ private struct FontLicenseView: View {
         ScrollView {
             Text(text)
                 .font(.cozy(14, relativeTo: .footnote))
-                .foregroundStyle(Color.ink)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
         }
-        .background(Color.cream.ignoresSafeArea())
+        .nightSky()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }

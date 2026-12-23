@@ -25,6 +25,7 @@ struct MapSheetFrame<Content: View>: View {
                 CelebrationView(item: found) { game.newlyCollected = nil }
             }
         }
+        .gameScreen()
         .onAppear { game.isCardSheetOpen = true }
     }
 }
@@ -79,8 +80,7 @@ struct MapPlaceView: View {
             }
             .padding()
         }
-        .background(Color.cream.ignoresSafeArea())
-        .foregroundStyle(Color.ink)
+        .nightSky()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $paywallItem) { item in
@@ -96,7 +96,12 @@ struct MapPlaceView: View {
         let items = place.sounds(in: library)
         header(items)
         if let country = mapCountry { fogCard(country) }
-        if case .region(let region) = place { historyCard(region) }
+        if case .region(let region) = place {
+            historyCard(tagline: region.tagline, history: region.history, wildlife: region.wildlife)
+        }
+        if let code = countryCode, let story = library.stories[code] {
+            historyCard(tagline: story.tagline, history: story.history, wildlife: story.wildlife)
+        }
         if items.isEmpty {
             Text(L("map.noCritters"))
                 .font(.cozy())
@@ -147,11 +152,11 @@ struct MapPlaceView: View {
     // MARK: - History
 
     /// Written in English for now, and marked so VoiceOver reads it that way.
-    private func historyCard(_ region: Region) -> some View {
+    private func historyCard(tagline: String, history: [Region.Moment], wildlife: String) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(verbatim: region.tagline)
+            Text(verbatim: tagline)
                 .font(.display(20, relativeTo: .title3))
-            ForEach(region.history, id: \.self) { moment in
+            ForEach(history, id: \.self) { moment in
                 HStack(alignment: .top, spacing: 12) {
                     RoundedRectangle(cornerRadius: 2)
                         .fill(Color.terracotta)
@@ -168,7 +173,7 @@ struct MapPlaceView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityElement(children: .combine)
             }
-            Text(verbatim: region.wildlife)
+            Text(verbatim: wildlife)
                 .font(.cozy(15, relativeTo: .subheadline))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -216,11 +221,10 @@ struct MapPlaceView: View {
         } label: {
             Label(L("map.light"), systemImage: "flame.fill")
                 .font(.cozy(16, relativeTo: .headline).weight(.bold))
-                .foregroundStyle(Color.plum)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 8)
                 .frame(minHeight: 48)
-                .background(Color.sunrise, in: Capsule())
+                .gameFace(in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(lanterns == 0)

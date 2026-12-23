@@ -133,14 +133,14 @@ void main(){vec3 n,w;if(!surface(n,w))discard;vec3 drift=vec3(uTime*.012,0.,uTim
  float edge=smoothstep(.08,.45,pick)*(1.-smoothstep(.55,.92,pick));
  col=mix(col,vec3(1.,.83,.38),clamp(edge*2.+pick*.5,0.,1.));
  gl_FragColor=vec4(col,max(a,max(min(1.,edge*1.6),pick*(.13+.07*sin(uTime*4.)))));}`;
-const CRTFS=`precision highp float;uniform sampler2D uTex;uniform vec2 uRes;uniform float uTime,uPx,uK,uLive;
+const CRTFS=`precision highp float;uniform sampler2D uTex;uniform vec2 uRes;uniform float uTime,uPx,uK,uLive,uRows;
 void main(){vec2 uv=gl_FragCoord.xy/uRes,c=uv-.5,w=.5+c*(1.+uK*dot(c,c));
  if(w.x<0.||w.x>1.||w.y<0.||w.y>1.){gl_FragColor=vec4(.01,.01,.02,1.);return;}
  vec2 split=vec2(c.x*dot(c,c)*.006,0.);
  vec3 col=vec3(texture2D(uTex,w+split).r,texture2D(uTex,w).g,texture2D(uTex,w-split).b);
  vec3 near=(texture2D(uTex,w+vec2(1./uRes.x,0.)).rgb+texture2D(uTex,w-vec2(1./uRes.x,0.)).rgb)*.5;
  col+=(col-near)*.45;
- float row=mod(floor(gl_FragCoord.y),3.);col*=row<.5?.82:1.06;
+ float row=mod(floor(gl_FragCoord.y),3.);col*=mix(1.,row<.5?.82:1.06,uRows);
  float m=mod(floor(gl_FragCoord.x),3.);col*=m<.5?vec3(1.05,.975,.975):m<1.5?vec3(.975,1.05,.975):vec3(.975,.975,1.06);
  float band=fract(uv.y*.5+uTime*.16*uLive);col+=vec3(.015,.035,.045)*smoothstep(.96,1.,band)*uLive;
  col*=(1.-.32*dot(c,c))*1.03;
@@ -220,7 +220,7 @@ function screen(){
   if(!crt)return;
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.BLEND);gl.useProgram(tube.p);
   gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(tube.a.a);gl.vertexAttribPointer(tube.a.a,2,gl.FLOAT,false,0,0);
-  gl.bindTexture(gl.TEXTURE_2D,fboTex);gl.uniform2f(tube.u.uRes,W,H);gl.uniform1f(tube.u.uTime,time%100);gl.uniform1f(tube.u.uPx,DPR);gl.uniform1f(tube.u.uK,CURVE);gl.uniform1f(tube.u.uLive,still?0:1);
+  gl.bindTexture(gl.TEXTURE_2D,fboTex);gl.uniform2f(tube.u.uRes,W,H);gl.uniform1f(tube.u.uTime,time%100);gl.uniform1f(tube.u.uPx,DPR);gl.uniform1f(tube.u.uK,CURVE);gl.uniform1f(tube.u.uLive,still?0:1);gl.uniform1f(tube.u.uRows,native?0:1);
   gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(tube.a.a);
 }
 function readout(){

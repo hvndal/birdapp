@@ -51,3 +51,23 @@ enum Regions {
         }
     }
 }
+
+/// A country's short story, shown on its sheet.
+struct CountryStory: Codable, Hashable, Sendable {
+    let tagline: String
+    let history: [Region.Moment]
+    let wildlife: String
+    let sources: [String]
+
+    private struct File: Codable { let countries: [String: CountryStory] }
+
+    static func decode(_ data: Data) -> [String: CountryStory] {
+        (try? JSONDecoder().decode(File.self, from: data))?.countries ?? [:]
+    }
+
+    static func load(bundle: Bundle = .main) -> [String: CountryStory] {
+        guard let url = bundle.url(forResource: "countries", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return [:] }
+        return decode(data)
+    }
+}
