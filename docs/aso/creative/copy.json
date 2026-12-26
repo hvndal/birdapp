@@ -1,0 +1,128 @@
+{
+ "en-US": {
+  "search": "Real animal sounds",
+  "line": "Spin the globe, listen and collect voices",
+  "hero": "The wild is singing",
+  "note": "Some voices cost extra"
+ },
+ "en-GB": {
+  "search": "Real wildlife sounds",
+  "line": "Spin the globe, listen and fill your book",
+  "hero": "The wild is calling",
+  "note": "Some voices cost extra"
+ },
+ "en-AU": {
+  "search": "Hear real animals",
+  "line": "Roam the globe and collect their voices",
+  "hero": "Listen to the wild",
+  "note": "Some voices cost extra"
+ },
+ "en-CA": {
+  "search": "Real animal sounds",
+  "line": "Explore the globe, one voice at a time",
+  "hero": "The wild has a voice",
+  "note": "Some voices cost extra"
+ },
+ "es-ES": {
+  "search": "Sonidos reales de animales",
+  "line": "Gira el globo, escucha y colecciona voces",
+  "hero": "La naturaleza canta",
+  "note": "Algunas voces son de pago"
+ },
+ "es-MX": {
+  "search": "Voces reales de animales",
+  "line": "Recorre el mundo y colecciona voces",
+  "hero": "La naturaleza te llama",
+  "note": "Algunas voces tienen costo adicional"
+ },
+ "fr-FR": {
+  "search": "De vrais cris d’animaux",
+  "line": "Tournez le globe, écoutez, collectionnez",
+  "hero": "La nature chante",
+  "note": "Certaines voix sont payantes"
+ },
+ "fr-CA": {
+  "search": "De vrais sons d’animaux",
+  "line": "Explorez le globe et collectionnez des voix",
+  "hero": "La nature vous parle",
+  "note": "Des voix sont payantes"
+ },
+ "de-DE": {
+  "search": "Echte Tierstimmen",
+  "line": "Dreh den Globus, hör zu und sammle",
+  "hero": "Die Wildnis singt",
+  "note": "Manche Stimmen kosten extra"
+ },
+ "it": {
+  "search": "Veri versi di animali",
+  "line": "Gira il globo, ascolta e colleziona voci",
+  "hero": "La natura canta",
+  "note": "Alcune voci sono a pagamento"
+ },
+ "ja": {
+  "search": "本物のいきものの声",
+  "line": "地球を回して、聴いて、集めよう",
+  "hero": "世界は鳴き声でいっぱい",
+  "note": "一部の声は有料"
+ },
+ "ko": {
+  "search": "진짜 동물 소리",
+  "line": "지구본을 돌려 듣고, 모아 보세요",
+  "hero": "자연이 노래해요",
+  "note": "일부 목소리는 유료"
+ },
+ "zh-Hans": {
+  "search": "真实的动物声音",
+  "line": "转动地球，聆听并收集",
+  "hero": "大自然在歌唱",
+  "note": "部分声音需额外购买"
+ },
+ "zh-Hant": {
+  "search": "真實的動物聲音",
+  "line": "轉動地球，聆聽並收集",
+  "hero": "大自然在歌唱",
+  "note": "部分聲音需額外購買"
+ },
+ "pt-BR": {
+  "search": "Sons reais de animais",
+  "line": "Gire o globo, ouça e colecione vozes",
+  "hero": "A natureza está cantando",
+  "note": "Algumas vozes são pagas"
+ },
+ "nl-NL": {
+  "search": "Echte dierengeluiden",
+  "line": "Draai de wereldbol, luister en verzamel",
+  "hero": "De natuur zingt",
+  "note": "Deels tegen betaling"
+ },
+ "sv": {
+  "search": "Riktiga djurläten",
+  "line": "Snurra jordgloben, lyssna och samla",
+  "hero": "Naturen sjunger",
+  "note": "Vissa röster kostar extra"
+ },
+ "no": {
+  "search": "Ekte dyrelyder",
+  "line": "Snurr på globusen, lytt og samle",
+  "hero": "Naturen synger",
+  "note": "Noen stemmer koster ekstra"
+ },
+ "da": {
+  "search": "Ægte dyrelyde",
+  "line": "Drej globussen, lyt og saml",
+  "hero": "Naturen synger",
+  "note": "Nogle stemmer koster ekstra"
+ },
+ "fi": {
+  "search": "Aidot eläinten äänet",
+  "line": "Pyöritä maapalloa, kuuntele ja kerää",
+  "hero": "Luonto laulaa",
+  "note": "Osa äänistä on maksullisia"
+ },
+ "he": {
+  "search": "קולות אמיתיים של חיות",
+  "line": "מסובבים את הגלובוס, מקשיבים ואוספים",
+  "hero": "הטבע שר",
+  "note": "חלק מהקולות בתשלום"
+ }
+}
