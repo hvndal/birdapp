@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
@@ -80,57 +80,13 @@ jobs:
         with:
           name: screens
           path: screens
-      - name: Annotate errors
-        if: failure()
-        run: |
-          [ -f xcodebuild.log ] || exit 0
-          python3 - <<'PY'
-          import os, re
-          root = os.environ["GITHUB_WORKSPACE"] + "/"
-          def esc(s):
-              return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-          seen = []
-          for line in open("xcodebuild.log", errors="replace"):
-              line = line.rstrip()
-              m = re.match(r"(/[^:]+):(\d+):(?:(\d+):)? (?:fatal )?error: (.*)", line)
-              if m:
-                  path = m[1].removeprefix(root)
-                  col = f",col={m[3]}" if m[3] else ""
-                  out = f"::error file={path},line={m[2]}{col}::{esc(m[4])}"
-              elif re.match(r"(?:xcodebuild: |ld: |clang: )?error: |.*: error: ", line):
-                  out = f"::error::{esc(line)}"
-              else:
-                  continue
-              if out not in seen:
-                  seen.append(out)
-                  print(out)
-          PY
-      - name: Upload build log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: xcodebuild-log
-          path: xcodebuild.log
-          if-no-files-found: ignore
-
-  testflight:
-    if: inputs.testflight
-    needs: build-and-test
-    # Apple only accepts uploads built with Xcode 26 or later. The macos-15 image has it, and its
-    # machines were available when macos-26 ones were not.
-    runs-on: macos-15
-    timeout-minutes: 45
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install XcodeGen
-        run: brew install xcodegen
-      - name: Generate Xcode project
-        run: xcodegen generate
+      # The upload runs on the same machine as the tests, so it needs no second Mac from the queue.
+      # Apple only accepts uploads built with Xcode 26 or later, hence DEVELOPER_DIR.
       # Built unsigned, so this step proves the release build works even before any Apple keys exist.
-      - name: Archive
+      - name: Archive for TestFlight
+        if: inputs.testflight
         env:
+          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -o pipefail
@@ -144,7 +100,9 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM_ID" \
             CODE_SIGNING_ALLOWED=NO | tee archive.log | grep -E "error|warning: .*deprecat|ARCHIVE" || { tail -40 archive.log; exit 1; }
       - name: Sign and upload
+        if: inputs.testflight
         env:
+          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -181,3 +139,35 @@ jobs:
             -authenticationKeyPath "$KEY" \
             -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER_ID"
+      - name: Annotate errors
+        if: failure()
+        run: |
+          [ -f xcodebuild.log ] || exit 0
+          python3 - <<'PY'
+          import os, re
+          root = os.environ["GITHUB_WORKSPACE"] + "/"
+          def esc(s):
+              return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          seen = []
+          for line in open("xcodebuild.log", errors="replace"):
+              line = line.rstrip()
+              m = re.match(r"(/[^:]+):(\d+):(?:(\d+):)? (?:fatal )?error: (.*)", line)
+              if m:
+                  path = m[1].removeprefix(root)
+                  col = f",col={m[3]}" if m[3] else ""
+                  out = f"::error file={path},line={m[2]}{col}::{esc(m[4])}"
+              elif re.match(r"(?:xcodebuild: |ld: |clang: )?error: |.*: error: ", line):
+                  out = f"::error::{esc(line)}"
+              else:
+                  continue
+              if out not in seen:
+                  seen.append(out)
+                  print(out)
+          PY
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
+          if-no-files-found: ignore
