@@ -116,9 +116,12 @@ jobs:
   testflight:
     if: inputs.testflight
     needs: build-and-test
-    # Apple only accepts uploads built with Xcode 26 or later.
-    runs-on: macos-26
+    # Apple only accepts uploads built with Xcode 26 or later. The macos-15 image has it, and its
+    # machines were available when macos-26 ones were not.
+    runs-on: macos-15
     timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
