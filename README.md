@@ -22,6 +22,10 @@ It does **not** identify sounds with the microphone. No ads, no subscription, no
 
 ## What's in it
 
+![The app on the iPhone simulator: Explore, Habitats, Radio, Play, Book and the welcome screen](docs/screens.jpg)
+
+Simulator screenshots from the iOS build workflow.
+
 | Tab | What you do |
 |---|---|
 | **Explore** | Spin and zoom a storybook globe. Pink mist covers lands you haven't heard yet, and a Dreamland is hidden on it. Swipe land cards to travel, flick to spin, double-tap to zoom. The lighting follows your clock |
