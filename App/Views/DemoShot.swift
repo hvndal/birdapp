@@ -18,7 +18,7 @@ enum DemoShot: String {
     }
 
     /// Birds whose photos need no credit on a store page (CC0 or public domain), striking ones first.
-    static func birds(in library: Library) -> [SoundItem] {
+    @MainActor static func birds(in library: Library) -> [SoundItem] {
         let free = library.sounds(in: .birds).filter {
             guard let license = $0.photo?.license else { return false }
             return $0.tier == .free && (license == "CC0" || license == "Public domain")
