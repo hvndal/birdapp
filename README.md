@@ -44,6 +44,16 @@ Simulator screenshots from the iOS build workflow.
 Needs iOS 17 or later. iPhone only (it still installs on iPad). Portrait only. The recordings and
 photos stream, so a network connection is needed to hear and see them; the Dreamland sounds are built in.
 
+## Interactions
+
+Buttons press in with a tap you can feel, the tab pill slides, numbers roll, habitat cards expand and
+re-sort, cards flip and can be turned back mid-flight, the big round buttons lean towards your finger,
+mixer voices drag into order, and removals can be undone. Reduce Motion calms all of it. On the map,
+trees stay small as you zoom, finer detail appears close up, long jumps rise and dive, and a scale bar
+shows distances. These have not been tried on a phone.
+
+The store listing audit is in [docs/aso/AUDIT.md](docs/aso/AUDIT.md).
+
 ## Status
 
 - The app builds, passes its unit tests and shows its main screens on the iPhone simulator in GitHub
@@ -92,7 +102,7 @@ The signing and upload step has not run successfully yet, because the keys do no
 
 ## Test
 
-The game logic in `App/Core` also builds on Linux (21 tests):
+The game logic in `App/Core` also builds on Linux (24 tests):
 
 ```bash
 swift test
@@ -151,6 +161,7 @@ SwiftUI, Swift 5 language mode, no third-party Swift packages.
 | `fastlane/metadata` | Store listing text for 21 locales |
 | `docs/aso` | Listing rules, purchase names, screenshot captions, keyword notes, store artwork |
 | `docs/brand` | Brand board, concept mockups and the source of the globe |
+| `.claude/skills/micro-interactions` | A reusable skill for the app's motion and interaction rules |
 | `.github/workflows` | `ios.yml` (build, test, TestFlight) and `catalog.yml` (rebuild the sound catalog) |
 
 The globe: `docs/brand/world/tpl.html` is the source, and `docs/brand/world/build.py` writes the app's
