@@ -33,7 +33,7 @@ node docs/aso/creative/compose.js
 
 `shots.js` frames real simulator screens with the captions in `docs/aso/screenshots/`, into
 `fastlane/screenshots/<locale>/` at 1206 x 2622. Run the iOS build workflow with **shots** ticked,
-download its `screens` artifact, then:
+download its `screens-1` to `screens-4` artifacts into one folder, then:
 
 ```bash
 node docs/aso/creative/shots.js path/to/screens
