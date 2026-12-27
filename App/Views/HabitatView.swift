@@ -11,6 +11,10 @@ struct HabitatView: View {
     @EnvironmentObject private var purchases: PurchaseStore
     @State private var selected: SoundItem?
     @State private var lockedItem: SoundItem?
+    @State private var expandedID: String?
+    @State private var sort = HabitatSort.playable
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var sortPill
 
     private var loadFailed: Bool { player.failed && player.current?.category == category }
 
@@ -19,7 +23,49 @@ struct HabitatView: View {
         let all: [SoundItem] = library.sounds(in: category)
         let open = all.filter { purchases.entitlements.isUnlocked($0) }
         let locked = all.filter { !purchases.entitlements.isUnlocked($0) }
-        return open + locked
+        switch sort {
+        case .playable:
+            return open + locked
+        case .name:
+            // Critters not met yet keep their secret, so they stay after the named ones.
+            let met = all.filter { game.book.has($0.id) }
+                .sorted { library.name($0).localizedStandardCompare(library.name($1)) == .orderedAscending }
+            return met + (open + locked).filter { !game.book.has($0.id) }
+        case .met:
+            let met = all.filter { game.book.has($0.id) }
+            return met + (open + locked).filter { !game.book.has($0.id) }
+        }
+    }
+
+    private var sortChips: some View {
+        HStack(spacing: 4) {
+            ForEach(HabitatSort.allCases) { choice in
+                let isOn = sort == choice
+                Button {
+                    withAnimation(reduceMotion ? nil : .move) { sort = choice }
+                } label: {
+                    Text(choice.title)
+                        .font(.cozy(14, relativeTo: .subheadline).weight(.bold))
+                        .foregroundStyle(isOn ? Color.plum : Color.onSky)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background {
+                            if isOn {
+                                Capsule().fill(Color.sunrise).matchedGeometryEffect(id: "sort", in: sortPill)
+                            }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.game)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+        .padding(4)
+        .background(Color.white.opacity(0.08), in: Capsule())
+        .sensoryFeedback(.selection, trigger: sort)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(L("motion.sort"))
     }
 
     var body: some View {
@@ -31,8 +77,10 @@ struct HabitatView: View {
                 if residents.isEmpty {
                     emptyState
                 } else {
+                    sortChips
                     ForEach(residents) { item in
                         row(for: item)
+                            .riseOnScroll()
                     }
                 }
             }
@@ -75,6 +123,12 @@ struct HabitatView: View {
                           name: name,
                           level: level,
                           isLocked: !purchases.entitlements.isUnlocked(item),
+                          isExpanded: expandedID == item.id,
+                          toggle: {
+                              withAnimation(reduceMotion ? nil : .move) {
+                                  expandedID = expandedID == item.id ? nil : item.id
+                              }
+                          },
                           open: { selected = item },
                           unlock: { lockedItem = item })
     }
@@ -118,11 +172,27 @@ struct HabitatView: View {
     }
 }
 
+private enum HabitatSort: String, CaseIterable, Identifiable {
+    case playable, name, met
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .playable: L("motion.sort.default")
+        case .name: L("motion.sort.name")
+        case .met: L("motion.sort.met")
+        }
+    }
+}
+
 private struct HabitatRow: View {
     let item: SoundItem
     let name: String
     let level: FriendLevel
     let isLocked: Bool
+    let isExpanded: Bool
+    let toggle: () -> Void
     let open: () -> Void
     let unlock: () -> Void
 
@@ -131,12 +201,18 @@ private struct HabitatRow: View {
     private var isPlaying: Bool { player.current?.id == item.id && player.isPlaying }
 
     var body: some View {
-        HStack(spacing: 12) {
-            if isLocked {
-                lockedButton
-            } else {
-                cardButton
-                playButton
+        VStack(spacing: 10) {
+            HStack(spacing: 12) {
+                if isLocked {
+                    lockedButton
+                } else {
+                    cardButton
+                    playButton
+                }
+            }
+            if isExpanded && !isLocked {
+                details
+                    .transition(.opacity.combined(with: .scale(scale: 0.92, anchor: .top)))
             }
         }
         .padding(14)
@@ -164,13 +240,39 @@ private struct HabitatRow: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(L("shell.locked.a11y", name))
         .accessibilityHint(L("shell.locked.hint"))
     }
 
+    /// What the card grows to show: a big picture, where it was recorded and the way to its full card.
+    private var details: some View {
+        VStack(spacing: 8) {
+            Color.clear
+                .frame(height: 180)
+                .overlay {
+                    CritterPhoto(item: item, revealed: level != .unmet)
+                        .allowsHitTesting(false)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .spotlight(radius: 16)
+            if let place = item.country.map({ countryName($0) }) ?? item.continent?.title {
+                Label(place, systemImage: "mappin.and.ellipse")
+                    .font(.cozy(15, relativeTo: .subheadline))
+                    .foregroundStyle(Color.ink)
+            }
+            Button(action: open) {
+                Text(L("radio.openCard"))
+                    .font(.cozy(16, relativeTo: .headline).weight(.bold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .gameFace(in: Capsule())
+            }
+            .buttonStyle(.game)
+        }
+    }
+
     private var cardButton: some View {
-        Button(action: open) {
+        Button(action: toggle) {
             HStack(spacing: 12) {
                 thumbnail
                 VStack(alignment: .leading, spacing: 4) {
@@ -185,9 +287,9 @@ private struct HabitatRow: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(L("shell.row.a11y", name, level.title))
-        .accessibilityHint(L("shell.card.hint"))
+        .accessibilityAddTraits(isExpanded ? .isSelected : [])
     }
 
     private var playButton: some View {
@@ -197,11 +299,12 @@ private struct HabitatRow: View {
             else { player.toggle(item) }
         } label: {
             Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                .contentTransition(.symbolEffect(.replace))
                 .font(.system(size: 42))
                 .foregroundStyle(Color.paper, item.category.foreground)
                 .frame(minWidth: 48, minHeight: 48)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(isPlaying ? L("shell.pause.a11y", name) : L("shell.play.a11y", name))
         .sensoryFeedback(.selection, trigger: isPlaying)
     }

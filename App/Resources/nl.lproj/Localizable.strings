@@ -225,7 +225,6 @@
 "radio.section.countries" = "Landen";
 "radio.close" = "Sluiten";
 "radio.done" = "Gereed";
-"radio.cancel" = "Annuleer";
 "radio.dial" = "Afstemknop";
 "radio.dial.hint" = "Opent de zenderlijst";
 "radio.mood" = "Sfeer";
@@ -264,9 +263,7 @@
 "radio.mix.save" = "Mix bewaren";
 "radio.mix.saved" = "Bewaarde mixen";
 "radio.mix.load.hint" = "Laadt deze mix en speelt hem af";
-"radio.mix.delete" = "Verwijder";
 "radio.mix.delete.named" = "Verwijder de mix %@";
-"radio.mix.deleteTitle" = "Deze mix verwijderen?";
 "radio.mix.empty.title" = "Nog niemand om uit te nodigen";
 "radio.mix.empty.body" = "Luister helemaal tot het eind naar een stem. Dan mag die meedoen in jouw nacht.";
 
@@ -418,3 +415,14 @@
 "collect.credits.fonts.text" = "Sniglet en Quicksand worden gebruikt onder de SIL Open Font License.";
 "collect.credits.fontLicence" = "Licentie van %@";
 "collect.credits.fontMissing" = "De licentietekst kon niet worden geopend. De SIL Open Font License staat ook op openfontlicense.org.";
+
+/* Micro-interactions */
+"motion.undo" = "Herstel";
+"motion.removed" = "%@ verwijderd";
+"motion.sort" = "Sorteren";
+"motion.sort.default" = "Beschikbaar";
+"motion.sort.name" = "A tot Z";
+"motion.sort.met" = "Ontmoet eerst";
+"motion.moveUp" = "Omhoog";
+"motion.moveDown" = "Omlaag";
+"shell.settings.rate" = "Beoordeel WildEar";

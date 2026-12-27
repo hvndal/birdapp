@@ -11,8 +11,10 @@ struct MixerScreen: View {
     @State private var mixName = ""
     @State private var pickerSounds: [SoundItem] = []
     @State private var picking = false
-    @State private var pendingDelete: Mix?
+    @State private var undo: UndoAction?
+    @State private var naming = false
     @State private var saves = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @ScaledMetric(relativeTo: .title) private var playSize: CGFloat = 84
 
@@ -41,18 +43,8 @@ struct MixerScreen: View {
         .sheet(isPresented: $picking) {
             MixPicker(sounds: pickerSounds)
         }
-        .confirmationDialog(L("radio.mix.deleteTitle"), isPresented: deleting,
-                            titleVisibility: .visible, presenting: pendingDelete) { mix in
-            Button(L("radio.mix.delete"), role: .destructive) { game.deleteMix(mix.id) }
-            Button(L("radio.cancel"), role: .cancel) {}
-        } message: { mix in
-            Text(mix.name)
-        }
+        .undoToast($undo)
         .sensoryFeedback(.success, trigger: saves)
-    }
-
-    private var deleting: Binding<Bool> {
-        Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } })
     }
 
     @ViewBuilder
@@ -62,8 +54,15 @@ struct MixerScreen: View {
             .foregroundStyle(Color.onSky)
             .multilineTextAlignment(.center)
 
-        ForEach(tracks) { item in
-            MixTrackRow(item: item, volume: volume(of: item.id)) { mixer.remove(item.id) }
+        ForEach(Array(tracks.enumerated()), id: \.element.id) { index, item in
+            MixTrackRow(item: item, volume: volume(of: item.id),
+                        previous: index > 0 ? tracks[index - 1].id : nil,
+                        next: index + 1 < tracks.count ? tracks[index + 1].id : nil,
+                        move: { dragged, target in
+                            withAnimation(reduceMotion ? nil : .move) { mixer.move(dragged, to: target) }
+                        },
+                        remove: { take(out: item) })
+                .transition(reduceMotion ? .opacity : .move(edge: .trailing).combined(with: .opacity))
         }
 
         if !mixer.mix.isFull { addButton }
@@ -109,7 +108,7 @@ struct MixerScreen: View {
                 .frame(maxWidth: .infinity, minHeight: 56)
                 .paperCard(radius: 20)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private var playButton: some View {
@@ -121,12 +120,14 @@ struct MixerScreen: View {
                 .frame(width: playSize, height: playSize)
                 .gameFace(in: Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(mixer.isPlaying ? L("radio.pause") : L("radio.play"))
     }
 
+    /// A small button that grows into the name field when tapped.
     private var saveBox: some View {
         VStack(spacing: 10) {
+            if naming {
             TextField(L("radio.mix.name"), text: $mixName)
                 .font(.cozy(17))
                 .foregroundStyle(Color.ink)
@@ -134,15 +135,21 @@ struct MixerScreen: View {
                 .padding(.horizontal, 14)
                 .frame(minHeight: 48)
                 .background(Color.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            Button { save() } label: {
+                .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .bottom)))
+            }
+            Button {
+                if naming { save() }
+                withAnimation(reduceMotion ? nil : .move) { naming.toggle() }
+            } label: {
                 Text(L("radio.mix.save"))
                     .font(.cozy(17, relativeTo: .headline).weight(.bold))
                     .frame(maxWidth: .infinity, minHeight: 48)
                     .gameFace(in: Capsule())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
         }
         .padding(14)
+        .frame(maxWidth: naming ? .infinity : 240)
         .paperCard(radius: 20)
     }
 
@@ -179,16 +186,16 @@ struct MixerScreen: View {
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
             .accessibilityHint(L("radio.mix.load.hint"))
 
-            Button { pendingDelete = mix } label: {
+            Button { delete(mix) } label: {
                 Image(systemName: "trash")
                     .foregroundStyle(Color.ink)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
             .accessibilityLabel(L("radio.mix.delete.named", mix.name))
         }
         .padding(12)
@@ -196,6 +203,29 @@ struct MixerScreen: View {
     }
 
     // MARK: - Actions
+
+    private func take(out item: SoundItem) {
+        let ids = tracks.map(\.id)
+        guard let index = ids.firstIndex(of: item.id) else { return }
+        let next = index + 1 < ids.count ? ids[index + 1] : nil
+        let volume = mixer.mix.tracks[index].volume
+        let wasPlaying = mixer.isPlaying
+        withAnimation(reduceMotion ? nil : .move) { mixer.remove(item.id) }
+        undo = UndoAction(message: L("motion.removed", library.name(item))) {
+            withAnimation(reduceMotion ? nil : .move) {
+                mixer.restore(item, volume: volume, before: next)
+                if wasPlaying && !mixer.isPlaying { mixer.play() }
+            }
+        }
+    }
+
+    private func delete(_ mix: Mix) {
+        guard let index = game.mixes.firstIndex(where: { $0.id == mix.id }) else { return }
+        withAnimation(reduceMotion ? nil : .move) { game.deleteMix(mix.id) }
+        undo = UndoAction(message: L("motion.removed", mix.name)) {
+            withAnimation(reduceMotion ? nil : .move) { game.restoreMix(mix, at: index) }
+        }
+    }
 
     private func volume(of soundID: String) -> Binding<Double> {
         Binding(get: { mixer.mix.tracks.first { $0.soundID == soundID }?.volume ?? 0 },
@@ -244,19 +274,37 @@ struct MixerScreen: View {
 private struct MixTrackRow: View {
     let item: SoundItem
     let volume: Binding<Double>
+    /// The voices above and below, for moving without dragging.
+    let previous: String?
+    let next: String?
+    let move: (String, String) -> Void
     let remove: () -> Void
 
     @EnvironmentObject private var library: Library
+    @State private var isTarget = false
 
     var body: some View {
         VStack(spacing: 8) {
             HStack(spacing: 8) {
-                CritterPhoto(item: item)
-                    .frame(width: 52, height: 52)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                Text(library.name(item))
-                    .font(.display(18, relativeTo: .headline))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: 8) {
+                    Image(systemName: "line.3.horizontal")
+                        .foregroundStyle(Color.ink.opacity(0.4))
+                        .accessibilityHidden(true)
+                    CritterPhoto(item: item)
+                        .frame(width: 52, height: 52)
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    Text(library.name(item))
+                        .font(.display(18, relativeTo: .headline))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .contentShape(Rectangle())
+                // Hold and drag one voice onto another to change the order.
+                .draggable(item.id)
+                .accessibilityElement(children: .combine)
+                .accessibilityActions {
+                    if let previous { Button(L("motion.moveUp")) { move(item.id, previous) } }
+                    if let next { Button(L("motion.moveDown")) { move(item.id, next) } }
+                }
                 // The card carries the recording and photo credits.
                 NavigationLink {
                     CritterCardScreen(item: item)
@@ -266,7 +314,7 @@ private struct MixTrackRow: View {
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
                 .accessibilityLabel(L("radio.mix.card", library.name(item)))
                 Button(action: remove) {
                     Image(systemName: "xmark.circle")
@@ -274,7 +322,7 @@ private struct MixTrackRow: View {
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
                 .accessibilityLabel(L("radio.mix.remove", library.name(item)))
             }
             HStack(spacing: 10) {
@@ -290,6 +338,13 @@ private struct MixTrackRow: View {
         .foregroundStyle(Color.ink)
         .padding(12)
         .paperCard(radius: 20)
+        .scaleEffect(isTarget ? 1.03 : 1)
+        .animation(.tap, value: isTarget)
+        .dropDestination(for: String.self) { dropped, _ in
+            guard let id = dropped.first, id != item.id else { return false }
+            move(id, item.id)
+            return true
+        } isTargeted: { isTarget = $0 }
     }
 }
 
@@ -350,10 +405,9 @@ private struct MixPicker: View {
                 }
                 .foregroundStyle(Color.ink)
                 Spacer()
-                if isAdded {
-                    Image(systemName: "checkmark.circle.fill")
-                        .accessibilityHidden(true)
-                }
+                Image(systemName: isAdded ? "checkmark.circle.fill" : "plus.circle")
+                    .contentTransition(.symbolEffect(.replace))
+                    .accessibilityHidden(true)
             }
             .frame(minHeight: 48)
             .contentShape(Rectangle())

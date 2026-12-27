@@ -223,7 +223,6 @@
 "radio.section.countries" = "Länder";
 "radio.close" = "Stäng";
 "radio.done" = "Klar";
-"radio.cancel" = "Avbryt";
 "radio.dial" = "Kanalratt";
 "radio.dial.hint" = "Öppnar kanallistan";
 "radio.mood" = "Stämning";
@@ -262,9 +261,7 @@
 "radio.mix.save" = "Spara mixen";
 "radio.mix.saved" = "Sparade mixar";
 "radio.mix.load.hint" = "Öppnar och spelar upp mixen";
-"radio.mix.delete" = "Radera";
 "radio.mix.delete.named" = "Radera mixen %@";
-"radio.mix.deleteTitle" = "Radera den här mixen?";
 "radio.mix.empty.title" = "Ingen att bjuda in än";
 "radio.mix.empty.body" = "Lyssna på en röst ända till slutet. Sedan kan den få vara med i din natt.";
 
@@ -416,3 +413,14 @@
 "collect.credits.fonts.text" = "Sniglet och Quicksand används enligt SIL Open Font License.";
 "collect.credits.fontLicence" = "Licens för %@";
 "collect.credits.fontMissing" = "Licenstexten kunde inte öppnas. SIL Open Font License finns också på openfontlicense.org.";
+
+/* Micro-interactions */
+"motion.undo" = "Ångra";
+"motion.removed" = "%@ togs bort";
+"motion.sort" = "Sortera";
+"motion.sort.default" = "Klara först";
+"motion.sort.name" = "A till Ö";
+"motion.sort.met" = "Mötta först";
+"motion.moveUp" = "Flytta upp";
+"motion.moveDown" = "Flytta ned";
+"shell.settings.rate" = "Betygsätt WildEar";

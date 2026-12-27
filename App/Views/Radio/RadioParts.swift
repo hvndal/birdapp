@@ -190,7 +190,7 @@ struct RadioChip: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .gameFace(isOn ? Color.sunrise : Color.paper, in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

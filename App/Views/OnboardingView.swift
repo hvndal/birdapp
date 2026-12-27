@@ -78,7 +78,7 @@ struct OnboardingView: View {
                 .padding()
                 .gameFace(in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private func introPage(_ item: Page) -> some View {
@@ -132,7 +132,7 @@ struct OnboardingView: View {
                 .frame(minHeight: 44)
                 .paperCard()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityHint(L("shell.onboard.home.hint"))
     }
 

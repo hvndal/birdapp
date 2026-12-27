@@ -83,6 +83,7 @@ struct CritterCardView: View {
     var body: some View {
         VStack(spacing: 14) {
             portrait
+                .spotlight(radius: 18)
             if isMet, let photo = item.photo {
                 photoCredit(photo)
             }
@@ -236,11 +237,12 @@ struct CritterCardView: View {
             if hasFailed { player.play(item) } else { player.toggle(item) }
         } label: {
             Image(systemName: isActive ? "pause.fill" : "play.fill")
+                .contentTransition(.symbolEffect(.replace))
                 .font(.system(size: playSize * 0.4, weight: .bold))
                 .frame(width: playSize, height: playSize)
                 .gameFace(in: Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(playLabel)
         .accessibilityHint(isMet ? "" : L("collect.card.playHint"))
     }
@@ -261,7 +263,7 @@ struct CritterCardView: View {
                 .frame(minHeight: 48)
                 .gameFace(in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private var hint: some View {

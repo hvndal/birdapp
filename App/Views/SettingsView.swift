@@ -127,6 +127,14 @@ struct SettingsView: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Nil until project.yml has the number App Store Connect gives the app.
+    private static var reviewURL: URL? {
+        guard let id = Bundle.main.object(forInfoDictionaryKey: "AppStoreID") as? String, !id.isEmpty else {
+            return nil
+        }
+        return URL(string: "https://apps.apple.com/app/id\(id)?action=write-review")
+    }
+
     private var aboutSection: some View {
         Section {
             Group {
@@ -147,6 +155,12 @@ struct SettingsView: View {
                 Label(L("map.crt"), systemImage: "tv.fill")
             }
             .frame(minHeight: 44)
+            if let url = Self.reviewURL {
+                Link(destination: url) {
+                    Label(L("shell.settings.rate"), systemImage: "star.fill")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+            }
             }
             .gameRow()
         } header: {

@@ -163,7 +163,7 @@ struct PaywallView: View {
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
             .disabled(purchases.isBusy)
             Text(L("collect.paywall.footnote"))
                 .font(.cozy(13, relativeTo: .footnote))
@@ -238,7 +238,7 @@ struct PaywallView: View {
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .gameFace(in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .disabled(purchases.isBusy)
         .accessibilityLabel(spoken)
     }

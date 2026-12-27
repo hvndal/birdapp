@@ -53,8 +53,8 @@ struct MapScreen: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbarContent }
                 // The globe is dark; keep the bars readable over it.
-                .toolbarBackground(Color.nightTop, for: .navigationBar, .tabBar)
-                .toolbarBackground(.visible, for: .navigationBar, .tabBar)
+                .toolbarBackground(Color.nightTop, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
         }
         .onAppear { appear() }
         .onDisappear {
@@ -119,6 +119,8 @@ struct MapScreen: View {
         }
         .padding(.bottom, 10)
         .foregroundStyle(Color.ink)
+        .animation(reduceMotion ? nil : .move, value: focus)
+        .animation(reduceMotion ? nil : .move, value: radio.isOnAir)
     }
 
     private var tour: [MapCountry] { library.map.tour(of: critterCountries) }
@@ -138,7 +140,7 @@ struct MapScreen: View {
                             .frame(minHeight: 44)
                             .gameFace(isHere ? Color.sunrise : Color.paper, in: Capsule())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.game)
                     .accessibilityAddTraits(isHere ? .isSelected : [])
                 }
             }
@@ -162,7 +164,7 @@ struct MapScreen: View {
                         .frame(width: 44, height: 44)
                         .gameFace(Color.paper, in: Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
                 .accessibilityLabel(Text(L("map.jump")))
 
                 ForEach(regionsHere) { region in
@@ -177,7 +179,7 @@ struct MapScreen: View {
                             .frame(minHeight: 44)
                             .gameFace(isHere ? Color.sunrise : Color.paper, in: Capsule())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.game)
                     .accessibilityAddTraits(isHere ? .isSelected : [])
                 }
             }
@@ -240,7 +242,7 @@ struct MapScreen: View {
                     Text(countryName(country.code))
                         .font(.cozy(17, relativeTo: .headline).weight(.bold))
                         .lineLimit(1)
-                    Text(verbatim: "\(progress.collected) / \(progress.total)")
+                    CountUp(value: progress.collected) { "\($0) / \(progress.total)" }
                         .font(.cozy(14, relativeTo: .subheadline))
                     ProgressView(value: Double(progress.collected), total: Double(max(progress.total, 1)))
                         .tint(Color.terracotta)
@@ -254,7 +256,7 @@ struct MapScreen: View {
                     .strokeBorder(focus == country.code ? Color.sunrise : .clear, lineWidth: 3)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private var surpriseButton: some View {
@@ -267,7 +269,8 @@ struct MapScreen: View {
                 .frame(minHeight: 48)
                 .gameFace(in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
+        .magnetic()
         .disabled(critterCountries.isEmpty)
     }
 
@@ -281,12 +284,13 @@ struct MapScreen: View {
     private func roundButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
+                .contentTransition(.symbolEffect(.replace))
                 .font(.system(size: 20, weight: .bold))
                 .frame(width: 48, height: 48)
                 .gameFace(Color.paper, in: Circle())
                 .contentShape(Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(Text(label))
     }
 

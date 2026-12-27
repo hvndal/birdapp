@@ -64,7 +64,7 @@ struct SoundBookView: View {
         return VStack(spacing: 10) {
             ZStack {
                 ProgressRing(value: value, color: Color.terracotta, lineWidth: 12)
-                Text(verbatim: "\(progress.collected)/\(progress.total)")
+                CountUp(value: progress.collected) { "\($0)/\(progress.total)" }
                     .font(.display(28))
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
@@ -212,6 +212,7 @@ struct SoundBookView: View {
                 if expanded.contains(category) {
                     ForEach(items) { item in
                         tile(for: item)
+                            .riseOnScroll()
                     }
                 }
             } header: {
@@ -224,7 +225,7 @@ struct SoundBookView: View {
         let progress = game.book.progress(in: items)
         let isOpen = expanded.contains(category)
         return Button {
-            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+            withAnimation(reduceMotion ? nil : .move) {
                 expanded.formSymmetricDifference([category])
             }
         } label: {
@@ -238,14 +239,15 @@ struct SoundBookView: View {
                 Spacer()
                 Text(verbatim: "\(progress.collected)/\(progress.total)")
                     .font(.cozy(15, relativeTo: .subheadline))
-                Image(systemName: isOpen ? "chevron.up" : "chevron.down")
+                Image(systemName: "chevron.down")
+                    .rotationEffect(.degrees(isOpen ? 180 : 0))
                     .font(.cozy(15, relativeTo: .subheadline).weight(.bold))
             }
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 44)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(L("collect.book.progress", category.habitat, progress.collected, progress.total))
         .accessibilityValue(isOpen ? L("collect.book.expanded") : L("collect.book.collapsed"))
         .accessibilityAddTraits(.isHeader)
@@ -285,7 +287,7 @@ struct SoundBookView: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(L("collect.book.tile", name, level.title))
         .accessibilityValue(isLocked ? L("collect.locked") : "")
         .accessibilityHint(isLocked ? L("collect.book.unlockHint") : L("collect.book.openHint"))

@@ -82,6 +82,21 @@ final class GameStore: ObservableObject {
         save()
     }
 
+    /// Undoes a delete, putting the mix back in its old place.
+    func restoreMix(_ mix: Mix, at index: Int) {
+        guard !state.mixes.contains(where: { $0.id == mix.id }) else { return }
+        state.mixes.insert(mix, at: min(max(index, 0), state.mixes.count))
+        save()
+    }
+
+    /// True when now is a good moment to ask for a rating. Asking is recorded.
+    func takeReviewPrompt() -> Bool {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        guard state.reviews.takePrompt(version: version) else { return false }
+        save()
+        return true
+    }
+
     private func save() {
         if let data = try? JSONEncoder().encode(state) { defaults.set(data, forKey: key) }
     }

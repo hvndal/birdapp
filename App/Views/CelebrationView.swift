@@ -62,7 +62,7 @@ struct CelebrationView: View {
                     .padding(.vertical, 14)
                     .gameFace(in: Capsule())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
         }
         .foregroundStyle(Color.ink)
         .padding(24)

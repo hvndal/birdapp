@@ -9,6 +9,7 @@ struct PlayScreen: View {
             ScrollView {
                 VStack(spacing: 16) {
                     PipView(mood: .happy, size: 120)
+                        .pokeable()
                     Text(L("play.hub.intro"))
                         .font(.display(24, relativeTo: .title2))
                         .multilineTextAlignment(.center)
@@ -32,7 +33,7 @@ struct PlayScreen: View {
             GameChoice(title: L("play.quiz.title"), subtitle: L("play.quiz.subtitle"),
                        symbol: "questionmark.bubble.fill", tint: Color.sunrise)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private var cardsLink: some View {
@@ -42,7 +43,7 @@ struct PlayScreen: View {
             GameChoice(title: L("play.cards.title"), subtitle: L("play.cards.subtitle"),
                        symbol: "rectangle.on.rectangle.angled", tint: Color.sky)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private var hintBalance: some View {
@@ -52,7 +53,7 @@ struct PlayScreen: View {
                 .foregroundStyle(Color.terracotta)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(L("play.hints.balance", game.wallet.hints))
+                CountUp(value: game.wallet.hints) { L("play.hints.balance", $0) }
                     .font(.cozy(17).weight(.bold))
                 Text(L("play.hints.earn", Wallet.rightAnswersPerHint))
                     .font(.cozy(14, relativeTo: .footnote))

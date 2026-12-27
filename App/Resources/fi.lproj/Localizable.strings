@@ -223,7 +223,6 @@
 "radio.section.countries" = "Maat";
 "radio.close" = "Sulje";
 "radio.done" = "Valmis";
-"radio.cancel" = "Kumoa";
 "radio.dial" = "Viritysasteikko";
 "radio.dial.hint" = "Avaa asemaluettelon";
 "radio.mood" = "Tunnelma";
@@ -262,9 +261,7 @@
 "radio.mix.save" = "Tallenna miksaus";
 "radio.mix.saved" = "Tallennetut miksaukset";
 "radio.mix.load.hint" = "Lataa miksauksen ja toistaa sen";
-"radio.mix.delete" = "Poista";
 "radio.mix.delete.named" = "Poista miksaus %@";
-"radio.mix.deleteTitle" = "Poistetaanko tämä miksaus?";
 "radio.mix.empty.title" = "Ei vielä ketään kutsuttavaa";
 "radio.mix.empty.body" = "Kuuntele jokin ääni aivan loppuun. Sitten se pääsee mukaan yöhösi.";
 
@@ -416,3 +413,14 @@
 "collect.credits.fonts.text" = "Sniglet- ja Quicksand-fontteja käytetään SIL Open Font License -lisenssillä.";
 "collect.credits.fontLicence" = "Lisenssi: %@";
 "collect.credits.fontMissing" = "Lisenssitekstiä ei voitu avata. SIL Open Font License on luettavissa myös osoitteessa openfontlicense.org.";
+
+/* Micro-interactions */
+"motion.undo" = "Kumoa";
+"motion.removed" = "%@ poistettu";
+"motion.sort" = "Järjestä";
+"motion.sort.default" = "Kuunneltavat";
+"motion.sort.name" = "A–Ö";
+"motion.sort.met" = "Tutut ensin";
+"motion.moveUp" = "Siirrä ylös";
+"motion.moveDown" = "Siirrä alas";
+"shell.settings.rate" = "Arvioi WildEar";

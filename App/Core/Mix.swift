@@ -25,6 +25,15 @@ struct Mix: Codable, Equatable, Identifiable, Sendable {
 
     mutating func remove(_ soundID: String) { tracks.removeAll { $0.soundID == soundID } }
 
+    /// Puts one voice where another one is, shifting the rest along.
+    mutating func move(_ soundID: String, to targetID: String) {
+        guard soundID != targetID,
+              let from = tracks.firstIndex(where: { $0.soundID == soundID }),
+              let to = tracks.firstIndex(where: { $0.soundID == targetID }) else { return }
+        let track = tracks.remove(at: from)
+        tracks.insert(track, at: to)
+    }
+
     mutating func setVolume(_ volume: Double, for soundID: String) {
         guard let i = tracks.firstIndex(where: { $0.soundID == soundID }) else { return }
         tracks[i].volume = min(max(volume, 0), 1)

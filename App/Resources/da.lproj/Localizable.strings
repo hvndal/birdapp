@@ -223,7 +223,6 @@
 "radio.section.countries" = "Lande";
 "radio.close" = "Luk";
 "radio.done" = "Færdig";
-"radio.cancel" = "Annuller";
 "radio.dial" = "Stationsvælger";
 "radio.dial.hint" = "Åbner listen over stationer";
 "radio.mood" = "Stemning";
@@ -262,9 +261,7 @@
 "radio.mix.save" = "Gem miks";
 "radio.mix.saved" = "Gemte miks";
 "radio.mix.load.hint" = "Indlæser og afspiller dette miks";
-"radio.mix.delete" = "Slet";
 "radio.mix.delete.named" = "Slet mikset %@";
-"radio.mix.deleteTitle" = "Slet dette miks?";
 "radio.mix.empty.title" = "Ingen at invitere endnu";
 "radio.mix.empty.body" = "Lyt til en stemme helt til ende. Så kan den være med i din nat.";
 
@@ -416,3 +413,14 @@
 "collect.credits.fonts.text" = "Sniglet og Quicksand bruges under SIL Open Font License.";
 "collect.credits.fontLicence" = "Licens for %@";
 "collect.credits.fontMissing" = "Licensteksten kunne ikke åbnes. SIL Open Font License findes også på openfontlicense.org.";
+
+/* Micro-interactions */
+"motion.undo" = "Fortryd";
+"motion.removed" = "%@ er fjernet";
+"motion.sort" = "Sortér";
+"motion.sort.default" = "Klar først";
+"motion.sort.name" = "A til Å";
+"motion.sort.met" = "Mødte først";
+"motion.moveUp" = "Flyt op";
+"motion.moveDown" = "Flyt ned";
+"shell.settings.rate" = "Bedøm WildEar";

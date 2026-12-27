@@ -225,7 +225,6 @@
 "radio.section.countries" = "国";
 "radio.close" = "閉じる";
 "radio.done" = "完了";
-"radio.cancel" = "キャンセル";
 "radio.dial" = "選局ダイヤル";
 "radio.dial.hint" = "局の一覧を開きます";
 "radio.mood" = "ムード";
@@ -264,9 +263,7 @@
 "radio.mix.save" = "ミックスを保存";
 "radio.mix.saved" = "保存したミックス";
 "radio.mix.load.hint" = "このミックスを読み込んで再生します";
-"radio.mix.delete" = "削除";
 "radio.mix.delete.named" = "ミックス「%@」を削除";
-"radio.mix.deleteTitle" = "このミックスを削除しますか？";
 "radio.mix.empty.title" = "招待できる子がまだいません";
 "radio.mix.empty.body" = "声を最後まで聞いてみましょう。その子があなたの夜に参加できるようになります。";
 
@@ -418,3 +415,14 @@
 "collect.credits.fonts.text" = "SnigletとQuicksandは、SIL Open Font Licenseのもとで使用しています。";
 "collect.credits.fontLicence" = "%@のライセンス";
 "collect.credits.fontMissing" = "ライセンス本文を開けませんでした。SIL Open Font Licenseはopenfontlicense.orgでもご覧いただけます。";
+
+/* Micro-interactions */
+"motion.undo" = "元に戻す";
+"motion.removed" = "%@を削除しました";
+"motion.sort" = "並べ替え";
+"motion.sort.default" = "聴ける順";
+"motion.sort.name" = "五十音順";
+"motion.sort.met" = "出会った順";
+"motion.moveUp" = "上へ移動";
+"motion.moveDown" = "下へ移動";
+"shell.settings.rate" = "WildEarを評価";

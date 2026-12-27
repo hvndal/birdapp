@@ -25,6 +25,7 @@ struct HomeView: View {
                     LazyVGrid(columns: columns, spacing: 14) {
                         ForEach(SoundCategory.allCases) { category in
                             habitatLink(category)
+                                .riseOnScroll()
                         }
                     }
                 }
@@ -61,7 +62,7 @@ struct HomeView: View {
             NavigationLink(value: visitor) {
                 VisitorCard(item: visitor, isMet: isMet, name: name, line: line)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
             .accessibilityLabel(L("shell.visitor.a11y", name, line))
             .accessibilityHint(L("shell.card.hint"))
         }
@@ -96,7 +97,7 @@ struct HomeView: View {
             .paperCard()
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private func habitatLink(_ category: SoundCategory) -> some View {
@@ -104,7 +105,7 @@ struct HomeView: View {
         return NavigationLink(value: category) {
             HabitatCard(category: category, collected: progress.collected, total: progress.total)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(L("shell.habitat.a11y", category.habitat, category.title))
         .accessibilityValue(L("shell.progress.collected", progress.collected, progress.total))
     }
@@ -124,6 +125,7 @@ struct HomeView: View {
         return VStack(spacing: 0) {
             layout {
                 PipView(mood: .happy, size: 96)
+                    .pokeable()
                 VStack(alignment: .leading, spacing: 4) {
                     Text(greeting)
                         .font(.display(30, relativeTo: .largeTitle))
@@ -199,7 +201,7 @@ private struct HabitatCard: View {
                 HStack(spacing: 8) {
                     ProgressRing(value: fraction, color: category.foreground, lineWidth: 5)
                         .frame(width: 30, height: 30)
-                    Text(L("shell.progress.of", collected, total))
+                    CountUp(value: collected) { L("shell.progress.of", $0, total) }
                         .font(.cozy(13, relativeTo: .caption))
                 }
             }

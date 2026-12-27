@@ -14,6 +14,8 @@ struct FlashcardsView: View {
     @State private var flipped = false
     @State private var knewCount = 0
     @State private var learningCount = 0
+    /// Which way the last card left: right for "knew it", left for "still learning".
+    @State private var lastKnew = true
 
     @ScaledMetric(relativeTo: .title) private var playSize: CGFloat = 72
 
@@ -77,9 +79,13 @@ struct FlashcardsView: View {
     private func flipCard(_ item: SoundItem) -> some View {
         FlipCard(flipped: flipped, reduceMotion: reduceMotion, front: front(item), back: back(item))
             .contentShape(Rectangle())
+            .spotlight()
             .onTapGesture { flip() }
             // A new card is a new view, so it starts face down without turning back first.
             .id(index)
+            .transition(reduceMotion ? .opacity : .asymmetric(
+                insertion: .scale(scale: 0.9).combined(with: .opacity),
+                removal: .move(edge: lastKnew ? .trailing : .leading).combined(with: .opacity)))
     }
 
     private func front(_ item: SoundItem) -> some View {
@@ -141,11 +147,12 @@ struct FlashcardsView: View {
 
         return Button { player.toggle(item, mode: .secret) } label: {
             Image(systemName: sounding ? "pause.fill" : "play.fill")
+                .contentTransition(.symbolEffect(.replace))
                 .font(.system(size: playSize * 0.4, weight: .bold))
                 .frame(width: playSize, height: playSize)
                 .gameFace(in: Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(label)
     }
 
@@ -198,7 +205,7 @@ struct FlashcardsView: View {
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .gameFace(fill, in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     private var summary: some View {
@@ -237,8 +244,11 @@ struct FlashcardsView: View {
         stopSound()
         game.answerCard(card, knew: knew)
         if knew { knewCount += 1 } else { learningCount += 1 }
-        flipped = false
-        index += 1
+        lastKnew = knew
+        withAnimation(reduceMotion ? nil : .move) {
+            flipped = false
+            index += 1
+        }
     }
 
     /// Stops only this game's own sound.
@@ -256,30 +266,15 @@ private struct FlipCard<Front: View, Back: View>: View {
 
     var body: some View {
         ZStack {
-            front.modifier(CardSide(shown: !flipped, hiddenAngle: 90, reduceMotion: reduceMotion))
-            back.modifier(CardSide(shown: flipped, hiddenAngle: -90, reduceMotion: reduceMotion))
+            if reduceMotion {
+                front.opacity(flipped ? 0 : 1).accessibilityHidden(flipped)
+                back.opacity(flipped ? 1 : 0).accessibilityHidden(!flipped)
+            } else {
+                front.modifier(FlipSide(angle: flipped ? 180 : 0, isBack: false))
+                back.modifier(FlipSide(angle: flipped ? 180 : 0, isBack: true))
+            }
         }
-    }
-}
-
-/// Turning over: the old side swings edge-on, then the new one swings in. With Reduce Motion they crossfade.
-private struct CardSide: ViewModifier {
-    let shown: Bool
-    let hiddenAngle: Double
-    let reduceMotion: Bool
-
-    private var turn: Animation {
-        if reduceMotion { return Animation.easeInOut(duration: 0.25) }
-        if shown { return Animation.easeOut(duration: 0.22).delay(0.22) }
-        return Animation.easeIn(duration: 0.22)
-    }
-
-    func body(content: Content) -> some View {
-        content
-            .rotation3DEffect(.degrees(shown || reduceMotion ? 0 : hiddenAngle), axis: (x: 0, y: 1, z: 0))
-            .opacity(shown ? 1 : 0)
-            .animation(turn, value: shown)
-            .allowsHitTesting(shown)
-            .accessibilityHidden(!shown)
+        .animation(reduceMotion ? .easeInOut(duration: 0.25) : .spring(response: 0.5, dampingFraction: 0.75),
+                   value: flipped)
     }
 }

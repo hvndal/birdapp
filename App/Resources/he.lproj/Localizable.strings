@@ -224,7 +224,6 @@
 "radio.section.countries" = "מדינות";
 "radio.close" = "סגירה";
 "radio.done" = "סיום";
-"radio.cancel" = "ביטול";
 "radio.dial" = "חוגת התחנות";
 "radio.dial.hint" = "פותח את רשימת התחנות";
 "radio.mood" = "אווירה";
@@ -263,9 +262,7 @@
 "radio.mix.save" = "שמירת המיקס";
 "radio.mix.saved" = "מיקסים שמורים";
 "radio.mix.load.hint" = "טוען ומנגן את המיקס הזה";
-"radio.mix.delete" = "מחיקה";
 "radio.mix.delete.named" = "מחיקת המיקס %@";
-"radio.mix.deleteTitle" = "למחוק את המיקס?";
 "radio.mix.empty.title" = "עוד אין את מי להזמין";
 "radio.mix.empty.body" = "הקשיבו לקול עד הסוף. אחר כך הוא יוכל להצטרף ללילה שלכם.";
 
@@ -417,3 +414,14 @@
 "collect.credits.fonts.text" = "השימוש בגופנים Sniglet ו־Quicksand הוא לפי רישיון SIL Open Font License.";
 "collect.credits.fontLicence" = "רישיון %@";
 "collect.credits.fontMissing" = "לא הצלחנו לפתוח את נוסח הרישיון. רישיון SIL Open Font License זמין גם באתר openfontlicense.org.";
+
+/* Micro-interactions */
+"motion.undo" = "ביטול";
+"motion.removed" = "הוסר: %@";
+"motion.sort" = "מיון";
+"motion.sort.default" = "זמינים קודם";
+"motion.sort.name" = "א׳ עד ת׳";
+"motion.sort.met" = "מוכרים קודם";
+"motion.moveUp" = "להזיז למעלה";
+"motion.moveDown" = "להזיז למטה";
+"shell.settings.rate" = "דרגו את WildEar";

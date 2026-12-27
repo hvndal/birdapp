@@ -223,7 +223,6 @@
 "radio.section.countries" = "國家/地區";
 "radio.close" = "關閉";
 "radio.done" = "完成";
-"radio.cancel" = "取消";
 "radio.dial" = "調頻旋鈕";
 "radio.dial.hint" = "打開電台清單";
 "radio.mood" = "時段";
@@ -262,9 +261,7 @@
 "radio.mix.save" = "儲存組合";
 "radio.mix.saved" = "已儲存的組合";
 "radio.mix.load.hint" = "載入並播放這個組合";
-"radio.mix.delete" = "刪除";
 "radio.mix.delete.named" = "刪除組合「%@」";
-"radio.mix.deleteTitle" = "要刪除這個組合嗎？";
 "radio.mix.empty.title" = "還沒有可以邀請的朋友";
 "radio.mix.empty.body" = "先把一個聲音從頭聽到尾，它就能加入你的夜晚了。";
 
@@ -416,3 +413,14 @@
 "collect.credits.fonts.text" = "Sniglet 和 Quicksand 字型依 SIL 開放字型授權使用。";
 "collect.credits.fontLicence" = "%@ 授權條款";
 "collect.credits.fontMissing" = "無法打開授權條款內容。你也可以到 openfontlicense.org 查看 SIL 開放字型授權。";
+
+/* Micro-interactions */
+"motion.undo" = "復原";
+"motion.removed" = "已移除%@";
+"motion.sort" = "排序";
+"motion.sort.default" = "可聽優先";
+"motion.sort.name" = "依名稱";
+"motion.sort.met" = "已認識優先";
+"motion.moveUp" = "上移";
+"motion.moveDown" = "下移";
+"shell.settings.rate" = "為 WildEar 評分";

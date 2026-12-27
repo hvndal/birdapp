@@ -15,6 +15,9 @@ struct QuizView: View {
     @State private var guessed = 0
     @State private var played = 0
     @State private var showPaywall = false
+    @State private var misses = 0
+    /// Counts rounds, so that each new one can slide in from the side.
+    @State private var number = 0
 
     @ScaledMetric(relativeTo: .title) private var playSize: CGFloat = 96
 
@@ -32,12 +35,18 @@ struct QuizView: View {
         ScrollView {
             VStack(spacing: 18) {
                 if let round {
-                    header(for: round)
-                    playButton(for: round)
-                    options(for: round)
-                    if picked == nil {
-                        hintButton(for: round)
+                    VStack(spacing: 18) {
+                        header(for: round)
+                        playButton(for: round)
+                        options(for: round)
+                        if picked == nil {
+                            hintButton(for: round)
+                        }
                     }
+                    .id(number)
+                    .transition(reduceMotion ? .opacity : .asymmetric(
+                        insertion: .move(edge: .trailing).combined(with: .opacity),
+                        removal: .move(edge: .leading).combined(with: .opacity)))
                 } else if missing > 0 {
                     PlayMessageCard(mood: .sleepy, title: L("play.quiz.empty.title"),
                                     text: L("play.quiz.empty.body", missing))
@@ -69,7 +78,7 @@ struct QuizView: View {
                 .foregroundStyle(Color.onSky)
                 .multilineTextAlignment(.center)
             if played > 0 {
-                Text(L("play.quiz.score", guessed, played))
+                CountUp(value: guessed) { L("play.quiz.score", $0, played) }
                     .font(.cozy(15, relativeTo: .subheadline))
                     .foregroundStyle(Color.onSky)
             }
@@ -90,8 +99,10 @@ struct QuizView: View {
                     .foregroundStyle(Color.plum)
                     .frame(width: playSize, height: playSize)
                     .gameFace(Color.sky, in: Circle())
+                    .symbolEffect(.variableColor.iterative, isActive: isSounding(round.answer) && !reduceMotion)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
+            .magnetic()
             .accessibilityLabel(label)
 
             if isSounding(round.answer) {
@@ -152,7 +163,10 @@ struct QuizView: View {
                     .strokeBorder(border, lineWidth: 3)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
+        .shake(isMiss && !reduceMotion ? misses : 0)
+        .scaleEffect(isAnswer && !reduceMotion ? 1.04 : 1)
+        .animation(.tap, value: isAnswer)
         .accessibilityLabel(name)
         .accessibilityValue(value)
     }
@@ -172,7 +186,7 @@ struct QuizView: View {
                 .frame(minHeight: 44)
                 .paperCard(radius: 22)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .disabled(used)
         .opacity(used ? 0.5 : 1)
         .accessibilityHint(L("play.quiz.hintExplained"))
@@ -186,7 +200,7 @@ struct QuizView: View {
                 .padding(.vertical, 6)
                 .gameFace(in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .padding(.horizontal)
         .padding(.vertical, 8)
         .background(Color.nightBottom)
@@ -230,6 +244,8 @@ struct QuizView: View {
         if round.isCorrect(option) {
             guessed += 1
             game.guessedRight(round.answer)
+        } else {
+            withAnimation(.linear(duration: 0.4)) { misses += 1 }
         }
         announce(message(for: round, picked: option))
     }
@@ -256,9 +272,12 @@ struct QuizView: View {
             return
         }
         player.stop()
-        picked = nil
-        removed = []
-        round = new
+        withAnimation(reduceMotion ? nil : .move) {
+            picked = nil
+            removed = []
+            round = new
+            number += 1
+        }
         player.play(new.answer, mode: .secret)
     }
 

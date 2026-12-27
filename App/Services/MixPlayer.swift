@@ -68,6 +68,18 @@ final class MixPlayer: ObservableObject {
         if mix.tracks.isEmpty { pause() }
     }
 
+    /// Reorders without touching what is playing.
+    func move(_ soundID: String, to targetID: String) {
+        mix.move(soundID, to: targetID)
+    }
+
+    /// Puts a removed voice back where it was, at its old volume.
+    func restore(_ item: SoundItem, volume: Double, before targetID: String?) {
+        guard add(item) else { return }
+        setVolume(volume, for: item.id)
+        if let targetID { move(item.id, to: targetID) }
+    }
+
     func setVolume(_ volume: Double, for soundID: String) {
         mix.setVolume(volume, for: soundID)
         voices[soundID]?.player.volume = Float(volume)

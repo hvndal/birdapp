@@ -226,7 +226,7 @@ struct MapPlaceView: View {
                 .frame(minHeight: 48)
                 .gameFace(in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .disabled(lanterns == 0)
         .opacity(lanterns == 0 ? 0.5 : 1)
 
@@ -275,7 +275,7 @@ struct MapPlaceView: View {
             Button { radio.stop() } label: {
                 radioLabel(L("map.radio.stop"), symbol: "stop.fill")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
         } else {
             let hasLocal = local.map { canPlay($0) } ?? false
             let hasWider = wider.map { canPlay($0) } ?? false
@@ -283,14 +283,14 @@ struct MapPlaceView: View {
                 Button { startRadio(local) } label: {
                     radioLabel(L("map.radio.here"), symbol: "dot.radiowaves.left.and.right")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
             }
             if hasWider, let wider, let continent {
                 Button { startRadio(wider) } label: {
                     radioLabel(countryCode == nil ? L("map.radio.here") : L("map.radio.continent", continent.title),
                                symbol: "globe")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
             }
             if !hasLocal && !hasWider {
                 Text(L("map.radio.few"))
@@ -354,7 +354,7 @@ struct MapCritterRow: View {
                 } label: {
                     info
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
                 .accessibilityHint(Text(L("map.open.hint")))
                 playButton
             } else {
@@ -364,7 +364,7 @@ struct MapCritterRow: View {
                         LockedBadge()
                     }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
                 .accessibilityHint(Text(L("map.locked.hint")))
             }
         }
@@ -401,7 +401,7 @@ struct MapCritterRow: View {
                 .foregroundStyle(Color.paper, item.category.foreground)
                 .frame(minWidth: 48, minHeight: 48)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .accessibilityLabel(Text(isPlaying ? L("map.pause", name) : L("map.play", name)))
         .sensoryFeedback(.selection, trigger: isPlaying)
     }

@@ -225,7 +225,6 @@
 "radio.section.countries" = "Países";
 "radio.close" = "Fechar";
 "radio.done" = "OK";
-"radio.cancel" = "Cancelar";
 "radio.dial" = "Botão de sintonia";
 "radio.dial.hint" = "Abre a lista de estações";
 "radio.mood" = "Ambiente";
@@ -264,9 +263,7 @@
 "radio.mix.save" = "Salvar mix";
 "radio.mix.saved" = "Mixes salvos";
 "radio.mix.load.hint" = "Carrega e toca este mix";
-"radio.mix.delete" = "Apagar";
 "radio.mix.delete.named" = "Apagar o mix %@";
-"radio.mix.deleteTitle" = "Apagar este mix?";
 "radio.mix.empty.title" = "Ainda não tem quem convidar";
 "radio.mix.empty.body" = "Ouça uma voz até o finzinho. Depois ela pode participar da sua noite.";
 
@@ -418,3 +415,14 @@
 "collect.credits.fonts.text" = "Sniglet e Quicksand são usadas sob a SIL Open Font License.";
 "collect.credits.fontLicence" = "Licença da %@";
 "collect.credits.fontMissing" = "Não foi possível abrir o texto da licença. A SIL Open Font License também está disponível em openfontlicense.org.";
+
+/* Micro-interactions */
+"motion.undo" = "Desfazer";
+"motion.removed" = "%@ removido";
+"motion.sort" = "Ordenar";
+"motion.sort.default" = "Disponíveis";
+"motion.sort.name" = "A a Z";
+"motion.sort.met" = "Conhecidos";
+"motion.moveUp" = "Mover para cima";
+"motion.moveDown" = "Mover para baixo";
+"shell.settings.rate" = "Avaliar o WildEar";

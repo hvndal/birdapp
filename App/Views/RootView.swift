@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// The five tabs, plus the celebration that floats over everything when a new critter is collected.
@@ -9,6 +10,7 @@ struct RootView: View {
     @EnvironmentObject private var game: GameStore
     @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.requestReview) private var requestReview
     @State private var selection: AppTab = RootView.firstTab
 
     private static var firstTab: AppTab {
@@ -42,11 +44,20 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            tabs
-                .accessibilityHidden(celebrating != nil)
+            VStack(spacing: 0) {
+                tabs
+                GameTabBar(tabs: Self.bar, selected: selection.rawValue) { id in
+                    if let tab = AppTab(rawValue: id) { tabSelection.wrappedValue = tab }
+                }
+            }
+            .ignoresSafeArea(.keyboard)
+            .accessibilityHidden(celebrating != nil)
 
             if let item = celebrating {
-                CelebrationView(item: item) { game.newlyCollected = nil }
+                CelebrationView(item: item) {
+                    game.newlyCollected = nil
+                    askForRating()
+                }
                     .transition(.opacity)
                     .zIndex(1)
             }
@@ -59,26 +70,43 @@ struct RootView: View {
         }
     }
 
+    private static var bar: [GameTab] {
+        [GameTab(id: AppTab.explore.rawValue, title: L("shell.tab.explore"), symbol: "map.fill"),
+         GameTab(id: AppTab.habitats.rawValue, title: L("shell.tab.habitats"), symbol: "leaf.fill"),
+         GameTab(id: AppTab.radio.rawValue, title: L("shell.tab.radio"), symbol: "antenna.radiowaves.left.and.right"),
+         GameTab(id: AppTab.play.rawValue, title: L("shell.tab.play"), symbol: "questionmark.bubble.fill"),
+         GameTab(id: AppTab.book.rawValue, title: L("shell.tab.book"), symbol: "book.fill")]
+    }
+
+    /// Asked only after a new critter has been celebrated, never during the introduction or a purchase.
+    private func askForRating() {
+        guard game.takeReviewPrompt() else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            requestReview()
+        }
+    }
+
     private var tabs: some View {
         TabView(selection: tabSelection) {
             MapScreen()
-                .tabItem { Label(L("shell.tab.explore"), systemImage: "map.fill") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(AppTab.explore)
 
             HomeView()
-                .tabItem { Label(L("shell.tab.habitats"), systemImage: "leaf.fill") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(AppTab.habitats)
 
             RadioScreen()
-                .tabItem { Label(L("shell.tab.radio"), systemImage: "antenna.radiowaves.left.and.right") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(AppTab.radio)
 
             PlayScreen()
-                .tabItem { Label(L("shell.tab.play"), systemImage: "questionmark.bubble.fill") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(AppTab.play)
 
             SoundBookView()
-                .tabItem { Label(L("shell.tab.book"), systemImage: "book.fill") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(AppTab.book)
         }
     }

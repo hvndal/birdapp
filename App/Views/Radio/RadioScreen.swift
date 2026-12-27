@@ -80,7 +80,7 @@ struct RadioScreen: View {
             Button { choosingStation = true } label: {
                 RadioDial(name: station.radioName, position: dialPosition, isOnAir: isAudible)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
             .accessibilityLabel(L("radio.dial"))
             .accessibilityValue(station.radioName)
             .accessibilityHint(L("radio.dial.hint"))
@@ -96,7 +96,7 @@ struct RadioScreen: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
         }
         .padding(16)
         .background(
@@ -143,13 +143,15 @@ struct RadioScreen: View {
 
             Button { playOrPause() } label: {
                 Image(systemName: isAudible ? "pause.fill" : "play.fill")
+                    .contentTransition(.symbolEffect(.replace))
                     .font(.system(size: playSize * 0.4, weight: .bold))
                     .frame(width: playSize, height: playSize)
                     .gameFace(in: Circle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
             .disabled(!isAudible && !isTuned && !hasEnough)
             .opacity(isAudible || isTuned || hasEnough ? 1 : 0.5)
+            .magnetic()
             .accessibilityLabel(isAudible ? L("radio.pause") : L("radio.play"))
 
             stepButton("forward.fill", label: L("radio.next")) { radio.next() }
@@ -165,7 +167,7 @@ struct RadioScreen: View {
                 .frame(width: 56, height: 56)
                 .background(Color(hex: 0xFFF1D8), in: Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.4)
         .accessibilityLabel(label)
@@ -211,7 +213,7 @@ struct RadioScreen: View {
                         .frame(maxWidth: .infinity, minHeight: 48)
                         .gameFace(in: Capsule())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.game)
             }
         }
         .multilineTextAlignment(.center)
@@ -246,7 +248,7 @@ struct RadioScreen: View {
             .frame(maxWidth: .infinity, minHeight: 44)
             .paperCard(radius: 20)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.game)
     }
 
     // MARK: - Actions
@@ -350,7 +352,7 @@ private struct RadioNowPlaying: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.game)
         }
         .foregroundStyle(Color.ink)
         .padding(16)

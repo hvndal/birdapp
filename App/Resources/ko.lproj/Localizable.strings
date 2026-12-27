@@ -226,7 +226,6 @@
 "radio.section.countries" = "국가";
 "radio.close" = "닫기";
 "radio.done" = "완료";
-"radio.cancel" = "취소";
 "radio.dial" = "주파수 다이얼";
 "radio.dial.hint" = "채널 목록이 열려요";
 "radio.mood" = "분위기";
@@ -265,9 +264,7 @@
 "radio.mix.save" = "믹스 저장";
 "radio.mix.saved" = "저장한 믹스";
 "radio.mix.load.hint" = "이 믹스가 재생돼요";
-"radio.mix.delete" = "삭제";
 "radio.mix.delete.named" = "'%@' 믹스 삭제";
-"radio.mix.deleteTitle" = "이 믹스를 삭제할까요?";
 "radio.mix.empty.title" = "아직 초대할 친구가 없어요";
 "radio.mix.empty.body" = "목소리를 끝까지 들어 보세요. 그러면 그 친구도 나의 밤에 함께할 수 있어요.";
 
@@ -419,3 +416,14 @@
 "collect.credits.fonts.text" = "Sniglet과 Quicksand 글꼴은 SIL Open Font License에 따라 사용해요.";
 "collect.credits.fontLicence" = "%@ 라이선스";
 "collect.credits.fontMissing" = "라이선스 본문을 열 수 없었어요. SIL Open Font License는 openfontlicense.org에서도 볼 수 있어요.";
+
+/* Micro-interactions */
+"motion.undo" = "실행 취소";
+"motion.removed" = "%@ 삭제됨";
+"motion.sort" = "정렬";
+"motion.sort.default" = "듣기 가능";
+"motion.sort.name" = "이름순";
+"motion.sort.met" = "만난 친구";
+"motion.moveUp" = "위로 이동";
+"motion.moveDown" = "아래로 이동";
+"shell.settings.rate" = "WildEar 평가하기";
