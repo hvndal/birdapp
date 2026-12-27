@@ -1,128 +1,107 @@
 {
  "en-US": {
-  "search": "Real animal sounds",
-  "line": "Spin the globe, listen and collect voices",
-  "hero": "The wild is singing",
+  "hero": "1,600+ bird sounds",
+  "line": "Listen, then test yourself with flashcards",
   "note": "Some voices cost extra"
  },
  "en-GB": {
-  "search": "Real wildlife sounds",
-  "line": "Spin the globe, listen and fill your book",
-  "hero": "The wild is calling",
+  "hero": "1,600+ bird songs",
+  "line": "Listen, then test yourself with flashcards",
   "note": "Some voices cost extra"
  },
  "en-AU": {
-  "search": "Hear real animals",
-  "line": "Roam the globe and collect their voices",
-  "hero": "Listen to the wild",
+  "hero": "1,600+ bird calls",
+  "line": "Listen, then test yourself with flashcards",
   "note": "Some voices cost extra"
  },
  "en-CA": {
-  "search": "Real animal sounds",
-  "line": "Explore the globe, one voice at a time",
-  "hero": "The wild has a voice",
+  "hero": "1,600+ bird sounds",
+  "line": "Listen, then test yourself with flashcards",
   "note": "Some voices cost extra"
  },
  "es-ES": {
-  "search": "Sonidos reales de animales",
-  "line": "Gira el globo, escucha y colecciona voces",
-  "hero": "La naturaleza canta",
+  "hero": "Más de 1.600 cantos de aves",
+  "line": "Escucha y ponte a prueba con tarjetas",
   "note": "Algunas voces son de pago"
  },
  "es-MX": {
-  "search": "Voces reales de animales",
-  "line": "Recorre el mundo y colecciona voces",
-  "hero": "La naturaleza te llama",
+  "hero": "Más de 1,600 cantos de aves",
+  "line": "Escucha y ponte a prueba con tarjetas",
   "note": "Algunas voces tienen costo adicional"
  },
  "fr-FR": {
-  "search": "De vrais cris d’animaux",
-  "line": "Tournez le globe, écoutez, collectionnez",
-  "hero": "La nature chante",
+  "hero": "Plus de 1 600 chants d’oiseaux",
+  "line": "Écoutez, puis testez-vous avec les cartes",
   "note": "Certaines voix sont payantes"
  },
  "fr-CA": {
-  "search": "De vrais sons d’animaux",
-  "line": "Explorez le globe et collectionnez des voix",
-  "hero": "La nature vous parle",
+  "hero": "Plus de 1 600 chants d’oiseaux",
+  "line": "Écoute, puis teste-toi avec les cartes",
   "note": "Des voix sont payantes"
  },
  "de-DE": {
-  "search": "Echte Tierstimmen",
-  "line": "Dreh den Globus, hör zu und sammle",
-  "hero": "Die Wildnis singt",
+  "hero": "1.600+ Vogelstimmen",
+  "line": "Hinhören, dann mit Lernkarten testen",
   "note": "Manche Stimmen kosten extra"
  },
  "it": {
-  "search": "Veri versi di animali",
-  "line": "Gira il globo, ascolta e colleziona voci",
-  "hero": "La natura canta",
+  "hero": "1.600+ versi di uccelli",
+  "line": "Ascolta, poi mettiti alla prova con le carte",
   "note": "Alcune voci sono a pagamento"
  },
  "ja": {
-  "search": "本物のいきものの声",
-  "line": "地球を回して、聴いて、集めよう",
-  "hero": "世界は鳴き声でいっぱい",
+  "hero": "鳥の鳴き声1600種以上",
+  "line": "聴いて、カードで力だめし",
   "note": "一部の声は有料"
  },
  "ko": {
-  "search": "진짜 동물 소리",
-  "line": "지구본을 돌려 듣고, 모아 보세요",
-  "hero": "자연이 노래해요",
+  "hero": "새 소리 1600종 이상",
+  "line": "듣고, 플래시카드로 확인하세요",
   "note": "일부 목소리는 유료"
  },
  "zh-Hans": {
-  "search": "真实的动物声音",
-  "line": "转动地球，聆听并收集",
-  "hero": "大自然在歌唱",
+  "hero": "1600+种鸟鸣",
+  "line": "先聆听，再用闪卡自测",
   "note": "部分声音需额外购买"
  },
  "zh-Hant": {
-  "search": "真實的動物聲音",
-  "line": "轉動地球，聆聽並收集",
-  "hero": "大自然在歌唱",
+  "hero": "1600+種鳥鳴",
+  "line": "先聆聽，再用閃卡自測",
   "note": "部分聲音需額外購買"
  },
  "pt-BR": {
-  "search": "Sons reais de animais",
-  "line": "Gire o globo, ouça e colecione vozes",
-  "hero": "A natureza está cantando",
+  "hero": "Mais de 1.600 cantos de aves",
+  "line": "Ouça e teste-se com cartões",
   "note": "Algumas vozes são pagas"
  },
  "nl-NL": {
-  "search": "Echte dierengeluiden",
-  "line": "Draai de wereldbol, luister en verzamel",
-  "hero": "De natuur zingt",
+  "hero": "1.600+ vogelgeluiden",
+  "line": "Luister en test jezelf met flashcards",
   "note": "Deels tegen betaling"
  },
  "sv": {
-  "search": "Riktiga djurläten",
-  "line": "Snurra jordgloben, lyssna och samla",
-  "hero": "Naturen sjunger",
+  "hero": "1 600+ fågelläten",
+  "line": "Lyssna och testa dig med flashcards",
   "note": "Vissa röster kostar extra"
  },
  "no": {
-  "search": "Ekte dyrelyder",
-  "line": "Snurr på globusen, lytt og samle",
-  "hero": "Naturen synger",
+  "hero": "1 600+ fuglestemmer",
+  "line": "Lytt, og test deg selv med puggekort",
   "note": "Noen stemmer koster ekstra"
  },
  "da": {
-  "search": "Ægte dyrelyde",
-  "line": "Drej globussen, lyt og saml",
-  "hero": "Naturen synger",
+  "hero": "1.600+ fuglestemmer",
+  "line": "Lyt, og test dig selv med flashcards",
   "note": "Nogle stemmer koster ekstra"
  },
  "fi": {
-  "search": "Aidot eläinten äänet",
-  "line": "Pyöritä maapalloa, kuuntele ja kerää",
-  "hero": "Luonto laulaa",
+  "hero": "Yli 1 600 linnun ääntä",
+  "line": "Kuuntele ja testaa itsesi korteilla",
   "note": "Osa äänistä on maksullisia"
  },
  "he": {
-  "search": "קולות אמיתיים של חיות",
-  "line": "מסובבים את הגלובוס, מקשיבים ואוספים",
-  "hero": "הטבע שר",
+  "hero": "יותר מ־1,600 קולות ציפורים",
+  "line": "מקשיבים ובודקים את עצמכם בכרטיסיות",
   "note": "חלק מהקולות בתשלום"
  }
 }

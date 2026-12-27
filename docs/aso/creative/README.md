@@ -19,27 +19,26 @@ Upload either `search.jpg` with `header.png`, or `universal.png` alone for both.
 
 - Have a native speaker read `copy.json`. None has.
 - Check each image with the preview tool in App Store Connect.
-- The art shows the globe and animals from the free part of the app. It is brand artwork, not a
-  screenshot of the screen.
+- The art is a row of bird sound cards, not a screenshot of the screen. It is meant to read as a
+  bird sounds app at a glance, not as a game. "1,600+" is the number of bird species in the catalogue
+  (1,673 when this was made; some are paid, which the art says).
 
 ## Rebuild
-
-```bash
-python3 docs/brand/globe/fetch.py
-```
-
-```bash
-python3 docs/brand/world/build.py
-```
-
-```bash
-node docs/aso/creative/globe.js
-```
 
 ```bash
 node docs/aso/creative/compose.js
 ```
 
-Needs Playwright with Chromium, `pngquant`, and the Noto CJK and Noto Hebrew fonts. `compose.js`
-fails if any text falls outside a safe area or under a picture. Headlines are in `copy.json`; photo
-credits are in `art/CREDITS.md`.
+## Screenshots
+
+`shots.js` frames real simulator screens with the captions in `docs/aso/screenshots/`, into
+`fastlane/screenshots/<locale>/` at 1206 x 2622. Run the iOS build workflow with **shots** ticked,
+download its `screens` artifact, then:
+
+```bash
+node docs/aso/creative/shots.js path/to/screens
+```
+
+Both scripts need Playwright with Chromium and the Noto CJK and Noto Hebrew fonts (`compose.js` also
+`pngquant`). They fail if text does not fit. Headlines are in `copy.json`; photo credits are in
+`art/CREDITS.md`.
