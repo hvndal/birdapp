@@ -163,7 +163,7 @@ SwiftUI, Swift 5 language mode, no third-party Swift packages.
 | `fastlane/metadata` | Store listing text for 21 locales |
 | `docs/aso` | Listing rules, purchase names, screenshot captions, keyword notes, store artwork |
 | `docs/brand` | Brand board, concept mockups and the source of the globe |
-| `.claude/skills/micro-interactions` | A reusable skill for the app's motion and interaction rules |
+| `.claude/skills/alive-ui` | A reusable skill: micro and macro interactions, skeletons, purchase moments, vector art |
 | `.github/workflows` | `ios.yml` (build, test, TestFlight) and `catalog.yml` (rebuild the sound catalog) |
 
 The globe: `docs/brand/world/tpl.html` is the source, and `docs/brand/world/build.py` writes the app's

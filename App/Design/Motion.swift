@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Micro-interactions shared by every screen. The rules are in
-// .claude/skills/micro-interactions/SKILL.md: springs that can be interrupted, a haptic for anything
+// .claude/skills/alive-ui/SKILL.md: springs that can be interrupted, a haptic for anything
 // that changes, and a calm version for Reduce Motion.
 
 extension Animation {
