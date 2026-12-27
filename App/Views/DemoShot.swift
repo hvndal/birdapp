@@ -17,15 +17,15 @@ enum DemoShot: String {
         }
     }
 
-    /// Birds whose photos need no credit on a store page (CC0 or public domain), striking ones first.
+    /// Striking birds that have a name in every app language and a CC0 photo, so a store page
+    /// needs no credit for them. The first leads the bird card, the second the flashcards.
     @MainActor static func birds(in library: Library) -> [SoundItem] {
-        let free = library.sounds(in: .birds).filter {
-            guard let license = $0.photo?.license else { return false }
-            return $0.tier == .free && (license == "CC0" || license == "Public domain")
-        }
-        let favourites = ["Passerina ciris", "Aegolius acadicus", "Nestor notabilis"]
-        let first = favourites.compactMap { name in free.first { $0.scientificName == name } }
-        return first + free.filter { !first.contains($0) }.prefix(24)
+        let names = ["Nycticorax nycticorax", "Recurvirostra avosetta", "Bombycilla garrulus",
+                     "Asio flammeus", "Sitta canadensis", "Agelaius phoeniceus",
+                     "Fringilla montifringilla", "Cuculus canorus", "Buteo jamaicensis",
+                     "Prunella modularis", "Pycnonotus sinensis"]
+        let birds = library.sounds(in: .birds)
+        return names.compactMap { name in birds.first { $0.scientificName == name } }
     }
 }
 

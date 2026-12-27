@@ -8,7 +8,8 @@ const uri = (p, mime) => `data:${mime};base64,${fs.readFileSync(p).toString('bas
 // The iPhone slot with a Dynamic Island, medium display.
 const W = 1206, H = 2622;
 // In caption order (docs/aso/screenshots/<locale>.json).
-const SHOTS = ['birds', 'cards', 'quiz', 'card', 'radio', 'map'];
+// In caption order. The real photos lead, so the page reads as a bird app at a glance.
+const SHOTS = ['card', 'cards', 'quiz', 'birds', 'radio', 'map'];
 // Store locale to the app's language folder, where they differ.
 const APP = { 'en-US': 'en', 'en-GB': 'en', 'en-AU': 'en', 'en-CA': 'en', 'de-DE': 'de', 'es-ES': 'es', 'es-MX': 'es',
   'fr-FR': 'fr', 'fr-CA': 'fr', 'nl-NL': 'nl', no: 'nb' };

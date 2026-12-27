@@ -52,5 +52,5 @@ for pair in "$@"; do
   if [ "$lang" = en ]; then take en en_US unlock 25; fi
 done
 for pair in "$@"; do
-  take "${pair%:*}" "${pair#*:}" map 30
+  take "${pair%:*}" "${pair#*:}" map 45
 done

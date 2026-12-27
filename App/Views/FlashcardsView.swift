@@ -48,7 +48,12 @@ struct FlashcardsView: View {
             if session?.isEmpty ?? true { deal() }
             #if DEBUG
             // The store screenshot shows the answer side.
-            if DemoShot.current == .cards { flipped = true }
+            if DemoShot.current == .cards {
+                var cards = Array(DemoShot.birds(in: library).prefix(10))
+                if cards.count > 1 { cards.swapAt(0, 1) }
+                session = cards
+                flipped = true
+            }
             #endif
         }
         .onDisappear { stopSound() }
