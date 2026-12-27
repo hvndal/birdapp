@@ -50,6 +50,17 @@ struct RootView: View {
                     if let tab = AppTab(rawValue: id) { tabSelection.wrappedValue = tab }
                 }
             }
+            #if DEBUG
+            .overlay {
+                if let shot = DemoShot.current {
+                    VStack(spacing: 0) {
+                        DemoShotView(shot: shot)
+                        GameTabBar(tabs: Self.bar, selected: shot.tab) { _ in }
+                    }
+                    .background(Color.nightTop.ignoresSafeArea())
+                }
+            }
+            #endif
             .ignoresSafeArea(.keyboard)
             .accessibilityHidden(celebrating != nil)
 

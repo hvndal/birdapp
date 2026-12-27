@@ -12,7 +12,11 @@ struct HabitatView: View {
     @State private var selected: SoundItem?
     @State private var lockedItem: SoundItem?
     @State private var expandedID: String?
+    #if DEBUG
+    @State private var sort = DemoShot.current == .birds ? HabitatSort.met : .playable
+    #else
     @State private var sort = HabitatSort.playable
+    #endif
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var sortPill
 

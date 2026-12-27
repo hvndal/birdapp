@@ -44,7 +44,13 @@ struct FlashcardsView: View {
         }
         .navigationTitle(L("play.cards.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { if session?.isEmpty ?? true { deal() } }
+        .onAppear {
+            if session?.isEmpty ?? true { deal() }
+            #if DEBUG
+            // The store screenshot shows the answer side.
+            if DemoShot.current == .cards { flipped = true }
+            #endif
+        }
         .onDisappear { stopSound() }
         .sensoryFeedback(.selection, trigger: flipped)
     }
