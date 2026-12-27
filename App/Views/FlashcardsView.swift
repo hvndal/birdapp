@@ -55,6 +55,7 @@ struct FlashcardsView: View {
                 .font(.cozy(15, relativeTo: .subheadline))
                 .foregroundStyle(Color.onSky)
             flipCard(card)
+            SlowSoundNote(item: card, mode: .secret, color: .onSky)
             if player.failed && player.current?.id == card.id {
                 Text(L("play.cards.loadFailed"))
                     .font(.cozy(15, relativeTo: .subheadline))
@@ -153,6 +154,7 @@ struct FlashcardsView: View {
                 .gameFace(in: Circle())
         }
         .buttonStyle(.game)
+        .soundRipples(item.id)
         .accessibilityLabel(label)
     }
 

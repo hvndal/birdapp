@@ -63,6 +63,7 @@ struct RootView: View {
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.3), value: celebrating?.id)
+        .unlockMoment()
         .alert(L("shell.alert.title"), isPresented: isShowingMessage, presenting: purchases.messageKey) { _ in
             Button(L("shell.alert.ok"), role: .cancel) {}
         } message: { key in

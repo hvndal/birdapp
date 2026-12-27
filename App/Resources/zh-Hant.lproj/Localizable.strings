@@ -67,7 +67,6 @@
 "store.pending" = "你的購買項目正在等待核准，核准後就會生效。";
 "store.failed" = "商店出了點問題，請再試一次。";
 "store.nothingToRestore" = "找不到可以回復的購買紀錄。";
-"store.restored" = "已回復你的購買項目。";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -425,3 +424,12 @@
 "motion.moveDown" = "下移";
 "shell.settings.rate" = "為 WildEar 評分";
 "shell.settings.sounds" = "介面音效";
+
+/* Waiting and unlocking */
+"loading.busy" = "載入中";
+"loading.sound" = "正在取得錄音…";
+"loading.sound.slow" = "花的時間有點久。";
+"loading.retry" = "再試一次";
+"unlock.title" = "已解鎖！";
+"unlock.restored" = "歡迎回來！";
+"unlock.voices" = "可以認識的新聲音：%lld";

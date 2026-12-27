@@ -102,8 +102,11 @@ struct QuizView: View {
                     .symbolEffect(.variableColor.iterative, isActive: isSounding(round.answer) && !reduceMotion)
             }
             .buttonStyle(.game)
+            .soundRipples(round.answer.id)
             .magnetic()
             .accessibilityLabel(label)
+
+            SlowSoundNote(item: round.answer, mode: .secret, color: .onSky)
 
             if isSounding(round.answer) {
                 WaveView(colors: [.sky, .moss, .peach], amplitude: 8)

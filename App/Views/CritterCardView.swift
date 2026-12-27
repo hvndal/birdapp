@@ -243,6 +243,7 @@ struct CritterCardView: View {
                 .gameFace(in: Circle())
         }
         .buttonStyle(.game)
+        .soundRipples(item.id)
         .accessibilityLabel(playLabel)
         .accessibilityHint(isMet ? "" : L("collect.card.playHint"))
     }

@@ -305,6 +305,7 @@ private struct HabitatRow: View {
                 .frame(minWidth: 48, minHeight: 48)
         }
         .buttonStyle(.game)
+        .soundRipples(item.id)
         .accessibilityLabel(isPlaying ? L("shell.pause.a11y", name) : L("shell.play.a11y", name))
         .sensoryFeedback(.selection, trigger: isPlaying)
     }

@@ -67,7 +67,6 @@
 "store.pending" = "Ostoksesi odottaa hyväksyntää. Saat sen käyttöösi, kun se on hyväksytty.";
 "store.failed" = "Kaupassa meni jotain vikaan. Yritä uudelleen.";
 "store.nothingToRestore" = "Aiempia ostoksia ei löytynyt palautettavaksi.";
-"store.restored" = "Ostoksesi on palautettu.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -425,3 +424,12 @@
 "motion.moveDown" = "Siirrä alas";
 "shell.settings.rate" = "Arvioi WildEar";
 "shell.settings.sounds" = "Käyttöäänet";
+
+/* Waiting and unlocking */
+"loading.busy" = "Ladataan";
+"loading.sound" = "Haetaan äänitettä…";
+"loading.sound.slow" = "Tässä kestää hetki.";
+"loading.retry" = "Yritä uudelleen";
+"unlock.title" = "Avattu!";
+"unlock.restored" = "Tervetuloa takaisin!";
+"unlock.voices" = "Uusia ääniä tutustuttavaksi: %lld";

@@ -67,7 +67,6 @@
 "store.pending" = "Ditt köp väntar på godkännande. Det kommer fram när det har godkänts.";
 "store.failed" = "Något gick fel med butiken. Försök igen.";
 "store.nothingToRestore" = "Det fanns inga tidigare köp att återställa.";
-"store.restored" = "Dina köp har återställts.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -425,3 +424,12 @@
 "motion.moveDown" = "Flytta ned";
 "shell.settings.rate" = "Betygsätt WildEar";
 "shell.settings.sounds" = "Ljud i appen";
+
+/* Waiting and unlocking */
+"loading.busy" = "Laddar";
+"loading.sound" = "Hämtar inspelningen…";
+"loading.sound.slow" = "Det här tar en stund.";
+"loading.retry" = "Försök igen";
+"unlock.title" = "Upplåst!";
+"unlock.restored" = "Välkommen tillbaka!";
+"unlock.voices" = "Nya röster att möta: %lld";

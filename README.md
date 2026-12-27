@@ -1,6 +1,6 @@
 # WildEar
 
-A cozy sound-collecting game for iPhone. Listen to a real animal recording to collect it, watch the
+A cozy animal sounds app for iPhone, with a guessing game inside. Listen to a real animal recording to collect it, watch the
 fog lift from a storybook globe, tune a continent radio, guess who's calling, and mix your own night.
 
 It does **not** identify sounds with the microphone. No ads, no subscription, no accounts.

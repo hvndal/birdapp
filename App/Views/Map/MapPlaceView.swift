@@ -83,6 +83,7 @@ struct MapPlaceView: View {
         .nightSky()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
+        .unlockMoment()
         .sheet(item: $paywallItem) { item in
             PaywallView(continent: item.continent)
         }
@@ -237,8 +238,14 @@ struct MapPlaceView: View {
                 .font(.cozy(14, relativeTo: .footnote))
                 .multilineTextAlignment(.center)
             if let price = purchases.price(ProductID.lanterns) {
-                Button(L("map.lanterns.buy", ProductID.lanternsPerPurchase, price)) {
+                Button {
                     Task { await buyLanterns() }
+                } label: {
+                    if purchases.pendingID == ProductID.lanterns {
+                        SoundBars()
+                    } else {
+                        Text(L("map.lanterns.buy", ProductID.lanternsPerPurchase, price))
+                    }
                 }
                 .font(.cozy(15, relativeTo: .subheadline).weight(.bold))
                 .frame(minHeight: 44)
@@ -402,6 +409,7 @@ struct MapCritterRow: View {
                 .frame(minWidth: 48, minHeight: 48)
         }
         .buttonStyle(.game)
+        .soundRipples(item.id)
         .accessibilityLabel(Text(isPlaying ? L("map.pause", name) : L("map.play", name)))
         .sensoryFeedback(.selection, trigger: isPlaying)
     }

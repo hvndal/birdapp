@@ -39,6 +39,10 @@ struct MapScreen: View {
         NavigationStack {
             mapView
                 .background(Color.plum.ignoresSafeArea())
+                .overlay {
+                    if !globe.isDrawn { GlobeSkeleton().transition(.opacity) }
+                }
+                .animation(.easeOut(duration: 0.4), value: globe.isDrawn)
                 .overlay(alignment: .bottom) { controls }
                 .overlay(alignment: .topTrailing) {
                     VStack(spacing: 8) {
@@ -225,14 +229,19 @@ struct MapScreen: View {
             if focus == country.code { sheet = .place(.country(country.code)) } else { focus = country.code }
         } label: {
             HStack(spacing: 10) {
-                AsyncImage(url: friend?.photo?.url) { image in
-                    image.resizable().scaledToFill()
-                } placeholder: {
-                    Image(systemName: "cloud.fog.fill")
-                        .font(.system(size: 22))
-                        .foregroundStyle(Color.plum.opacity(0.5))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Color.sunrise.opacity(0.35))
+                AsyncImage(url: friend?.photo?.url) { phase in
+                    if let image = phase.image {
+                        image.resizable().scaledToFill()
+                    } else {
+                        Image(systemName: "cloud.fog.fill")
+                            .font(.system(size: 22))
+                            .foregroundStyle(Color.plum.opacity(0.5))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(Color.sunrise.opacity(0.35))
+                            .overlay {
+                                if friend?.photo != nil && phase.error == nil { Shimmer() }
+                            }
+                    }
                 }
                 .frame(width: 52, height: 52)
                 .clipShape(RoundedRectangle(cornerRadius: 12))

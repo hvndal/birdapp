@@ -43,14 +43,6 @@ struct PaywallView: View {
                 .padding()
             }
             .nightSky()
-            .overlay {
-                if purchases.isBusy {
-                    ProgressView()
-                        .controlSize(.large)
-                        .padding(24)
-                        .paperCard()
-                }
-            }
             .navigationTitle(L("collect.paywall.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -59,6 +51,7 @@ struct PaywallView: View {
                 }
             }
         }
+        .unlockMoment()
         .gameScreen()
         .task { await purchases.loadProducts() }
         // An alert on the root view cannot appear over this sheet, so store messages are shown here.
@@ -158,6 +151,10 @@ struct PaywallView: View {
                 Task { await purchases.restore() }
             } label: {
                 Text(L("collect.paywall.restore"))
+                    .opacity(purchases.isBusy && purchases.pendingID == nil ? 0 : 1)
+                    .overlay {
+                        if purchases.isBusy && purchases.pendingID == nil { SoundBars(color: .onSky) }
+                    }
                     .font(.cozy(16).weight(.bold))
                     .underline()
                     .frame(minWidth: 44, minHeight: 44)
@@ -231,7 +228,19 @@ struct PaywallView: View {
         return Button {
             Task { await purchases.buy(id) }
         } label: {
-            Text(shown)
+            Group {
+                if purchases.pendingID == id {
+                    SoundBars()
+                } else if price == nil && purchases.isLoadingPrices {
+                    // A price-sized blank until the App Store answers.
+                    Capsule()
+                        .fill(Color.plum.opacity(0.2))
+                        .frame(width: 72, height: 16)
+                        .overlay { Shimmer().clipShape(Capsule()) }
+                } else {
+                    Text(shown)
+                }
+            }
                 .font(.cozy(17, relativeTo: .headline).weight(.bold))
                 .multilineTextAlignment(.center)
                 .padding(.vertical, 12)

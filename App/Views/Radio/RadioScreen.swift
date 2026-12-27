@@ -151,6 +151,7 @@ struct RadioScreen: View {
             .buttonStyle(.game)
             .disabled(!isAudible && !isTuned && !hasEnough)
             .opacity(isAudible || isTuned || hasEnough ? 1 : 0.5)
+            .soundRipples(radio.isOnAir ? radio.current?.id : nil)
             .magnetic()
             .accessibilityLabel(isAudible ? L("radio.pause") : L("radio.play"))
 

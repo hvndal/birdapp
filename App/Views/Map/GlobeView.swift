@@ -42,6 +42,8 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
     private var regions: [Region] = []
     private var state = GlobeState()
     private var isReady = false
+    /// False until the page has drawn the world, for the placeholder over it.
+    @Published private(set) var isDrawn = false
     /// Where the camera was last sent, kept so a page that is still loading can be turned there.
     private var target: (lon: Double, lat: Double, span: Double)?
 
@@ -119,6 +121,7 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
         switch type {
         case "ready":
             isReady = true
+            isDrawn = true
             let lands = countries.map { Land(c: $0.code, n: countryName($0.code), ctr: $0.center, r: $0.rings) }
             if let text = json(lands) { run("window.app.world(\(text))") }
             let outlines = regions.map {
@@ -142,6 +145,7 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
 
     /// iOS may drop the web process to save memory; draw the world again.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        isDrawn = false
         load()
     }
 

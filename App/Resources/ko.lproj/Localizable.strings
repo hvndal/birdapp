@@ -70,7 +70,6 @@
 "store.pending" = "구매 승인을 기다리고 있어요. 승인되면 반영돼요.";
 "store.failed" = "스토어에 문제가 생겼어요. 다시 시도해 주세요.";
 "store.nothingToRestore" = "복원할 이전 구매 내역이 없어요.";
-"store.restored" = "구매 내역을 복원했어요.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -428,3 +427,12 @@
 "motion.moveDown" = "아래로 이동";
 "shell.settings.rate" = "WildEar 평가하기";
 "shell.settings.sounds" = "효과음";
+
+/* Waiting and unlocking */
+"loading.busy" = "불러오는 중";
+"loading.sound" = "녹음을 가져오는 중…";
+"loading.sound.slow" = "시간이 조금 걸리고 있어요.";
+"loading.retry" = "다시 시도";
+"unlock.title" = "잠금 해제!";
+"unlock.restored" = "다시 오신 것을 환영해요!";
+"unlock.voices" = "새로 만날 목소리: %lld";

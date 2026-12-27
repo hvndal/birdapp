@@ -68,7 +68,6 @@
 "store.pending" = "Your purchase is waiting for approval. It will arrive once it is approved.";
 "store.failed" = "Something went wrong with the store. Please try again.";
 "store.nothingToRestore" = "There were no earlier purchases to restore.";
-"store.restored" = "Your purchases have been restored.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -426,3 +425,12 @@
 "motion.moveDown" = "Move down";
 "shell.settings.rate" = "Rate WildEar";
 "shell.settings.sounds" = "Interface sounds";
+
+/* Waiting and unlocking */
+"loading.busy" = "Loading";
+"loading.sound" = "Fetching the recording…";
+"loading.sound.slow" = "This is taking a while.";
+"loading.retry" = "Try again";
+"unlock.title" = "Unlocked!";
+"unlock.restored" = "Welcome back!";
+"unlock.voices" = "New voices to meet: %lld";

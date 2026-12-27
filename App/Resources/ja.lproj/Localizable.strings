@@ -69,7 +69,6 @@
 "store.pending" = "購入は承認待ちです。承認されると反映されます。";
 "store.failed" = "ストアで問題が発生しました。もう一度お試しください。";
 "store.nothingToRestore" = "復元できる購入はありませんでした。";
-"store.restored" = "購入を復元しました。";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -427,3 +426,12 @@
 "motion.moveDown" = "下へ移動";
 "shell.settings.rate" = "WildEarを評価";
 "shell.settings.sounds" = "操作音";
+
+/* Waiting and unlocking */
+"loading.busy" = "読み込み中";
+"loading.sound" = "録音を取りに行っています…";
+"loading.sound.slow" = "少し時間がかかっています。";
+"loading.retry" = "もう一度";
+"unlock.title" = "アンロックしました！";
+"unlock.restored" = "おかえりなさい！";
+"unlock.voices" = "新しく出会える声：%lld";

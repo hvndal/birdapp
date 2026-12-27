@@ -22,6 +22,8 @@ final class AudioPlayer: ObservableObject {
     @Published private(set) var current: SoundItem?
     @Published private(set) var isPlaying = false
     @Published private(set) var failed = false
+    /// Asked to play, but the recording has not arrived yet.
+    @Published private(set) var isLoading = false
 
     /// Called once per play, when enough has been heard (see `CollectRule`).
     var onCollect: ((SoundItem, _ celebrate: Bool) -> Void)?
@@ -32,6 +34,7 @@ final class AudioPlayer: ObservableObject {
     private var observers: [NSObjectProtocol] = []
     private var statusObservation: NSKeyValueObservation?
     private var timeObserver: Any?
+    private var waitObservation: NSKeyValueObservation?
     private var onEnded: (() -> Void)?
     private var onFailed: (() -> Void)?
     private var sessionActive = false
@@ -73,6 +76,7 @@ final class AudioPlayer: ObservableObject {
     func pause() {
         player?.pause()
         isPlaying = false
+        isLoading = false
     }
 
     func play(_ item: SoundItem, mode: ListenMode = .collect,
@@ -119,6 +123,14 @@ final class AudioPlayer: ObservableObject {
             guard observed.status == .failed else { return }
             Task { @MainActor in self?.fail(item) }
         }
+        waitObservation = newPlayer.observe(\.timeControlStatus, options: [.new]) { [weak self] observed, _ in
+            let waiting = observed.timeControlStatus == .waitingToPlayAtSpecifiedRate
+            Task { @MainActor in
+                guard let self, self.player === observed, !self.failed else { return }
+                self.isLoading = waiting
+            }
+        }
+        isLoading = true
         newPlayer.play()
         isPlaying = true
     }
@@ -133,6 +145,7 @@ final class AudioPlayer: ObservableObject {
         guard current?.id == item.id, !failed else { return }
         failed = true
         isPlaying = false
+        isLoading = false
         if let next = onFailed { next() } else { deactivateSession() }
     }
 
@@ -162,6 +175,8 @@ final class AudioPlayer: ObservableObject {
         player?.pause()
         player = nil
         statusObservation = nil
+        waitObservation = nil
+        isLoading = false
         observers.forEach(NotificationCenter.default.removeObserver)
         observers = []
         onEnded = nil

@@ -70,7 +70,7 @@ struct SettingsView: View {
                 HStack {
                     Label(L("shell.settings.restore"), systemImage: "arrow.clockwise")
                     Spacer()
-                    if purchases.isBusy { ProgressView() }
+                    if purchases.isBusy && purchases.pendingID == nil { SoundBars(color: .ink) }
                 }
                 .frame(minHeight: 44)
             }

@@ -1,5 +1,5 @@
 Kuka siellä ääntelee?
-WildEar on leppoisa keräilypeli: kuuntele aitoja eläinten ääniä, kerää niitä ja hälvennä sumu maailmankartalta.
+WildEar on leppoisa eläinäänisovellus: kuuntele aitoja eläinten ääniä, kerää niitä ja hälvennä sumu maailmankartalta.
 Ei mainoksia, ei tilausta, ja iso osa on maksutonta.
 
 NÄIN KERÄÄT

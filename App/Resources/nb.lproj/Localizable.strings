@@ -67,7 +67,6 @@
 "store.pending" = "Kjøpet ditt venter på godkjenning. Det dukker opp så snart det er godkjent.";
 "store.failed" = "Noe gikk galt i butikken. Prøv igjen.";
 "store.nothingToRestore" = "Det var ingen tidligere kjøp å gjenopprette.";
-"store.restored" = "Kjøpene dine er gjenopprettet.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -425,3 +424,12 @@
 "motion.moveDown" = "Flytt ned";
 "shell.settings.rate" = "Vurder WildEar";
 "shell.settings.sounds" = "Lyder i appen";
+
+/* Waiting and unlocking */
+"loading.busy" = "Laster";
+"loading.sound" = "Henter opptaket…";
+"loading.sound.slow" = "Dette tar litt tid.";
+"loading.retry" = "Prøv igjen";
+"unlock.title" = "Låst opp!";
+"unlock.restored" = "Velkommen tilbake!";
+"unlock.voices" = "Nye stemmer å møte: %lld";

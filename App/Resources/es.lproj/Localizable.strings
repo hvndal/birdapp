@@ -69,7 +69,6 @@
 "store.pending" = "Tu compra está pendiente de aprobación. Llegará en cuanto se apruebe.";
 "store.failed" = "Algo salió mal con la tienda. Inténtalo de nuevo.";
 "store.nothingToRestore" = "No había compras anteriores que restaurar.";
-"store.restored" = "Tus compras se han restaurado.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -427,3 +426,12 @@
 "motion.moveDown" = "Bajar";
 "shell.settings.rate" = "Valorar WildEar";
 "shell.settings.sounds" = "Sonidos de la interfaz";
+
+/* Waiting and unlocking */
+"loading.busy" = "Cargando";
+"loading.sound" = "Buscando la grabación…";
+"loading.sound.slow" = "Está tardando un poco.";
+"loading.retry" = "Reintentar";
+"unlock.title" = "¡Desbloqueado!";
+"unlock.restored" = "¡Qué bien verte otra vez!";
+"unlock.voices" = "Voces nuevas por conocer: %lld";

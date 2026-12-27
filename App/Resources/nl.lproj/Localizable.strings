@@ -69,7 +69,6 @@
 "store.pending" = "Je aankoop wacht op goedkeuring. Zodra die is gegeven, komt je aankoop vanzelf binnen.";
 "store.failed" = "Er ging iets mis met de winkel. Probeer het nog eens.";
 "store.nothingToRestore" = "Er waren geen eerdere aankopen om te herstellen.";
-"store.restored" = "Je aankopen zijn hersteld.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -427,3 +426,12 @@
 "motion.moveDown" = "Omlaag";
 "shell.settings.rate" = "Beoordeel WildEar";
 "shell.settings.sounds" = "Interfacegeluiden";
+
+/* Waiting and unlocking */
+"loading.busy" = "Laden";
+"loading.sound" = "De opname wordt opgehaald…";
+"loading.sound.slow" = "Dit duurt even.";
+"loading.retry" = "Opnieuw proberen";
+"unlock.title" = "Ontgrendeld!";
+"unlock.restored" = "Welkom terug!";
+"unlock.voices" = "Nieuwe stemmen om te leren kennen: %lld";

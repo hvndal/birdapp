@@ -67,7 +67,6 @@
 "store.pending" = "Dit køb venter på godkendelse. Det dukker op, så snart det er godkendt.";
 "store.failed" = "Noget gik galt i butikken. Prøv igen.";
 "store.nothingToRestore" = "Der var ingen tidligere køb at gendanne.";
-"store.restored" = "Dine køb er gendannet.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -425,3 +424,12 @@
 "motion.moveDown" = "Flyt ned";
 "shell.settings.rate" = "Bedøm WildEar";
 "shell.settings.sounds" = "Lyde i appen";
+
+/* Waiting and unlocking */
+"loading.busy" = "Indlæser";
+"loading.sound" = "Henter optagelsen…";
+"loading.sound.slow" = "Det tager lidt tid.";
+"loading.retry" = "Prøv igen";
+"unlock.title" = "Låst op!";
+"unlock.restored" = "Velkommen tilbage!";
+"unlock.voices" = "Nye stemmer at møde: %lld";

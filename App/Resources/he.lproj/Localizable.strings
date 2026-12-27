@@ -68,7 +68,6 @@
 "store.pending" = "הרכישה ממתינה לאישור. היא תגיע אחרי שתאושר.";
 "store.failed" = "משהו השתבש בחנות. נסו שוב.";
 "store.nothingToRestore" = "לא נמצאו רכישות קודמות לשחזור.";
-"store.restored" = "הרכישות שלכם שוחזרו.";
 
 /* ===== Shell: tabs, home, habitats, onboarding, settings, celebration ===== */
 
@@ -426,3 +425,12 @@
 "motion.moveDown" = "להזיז למטה";
 "shell.settings.rate" = "דרגו את WildEar";
 "shell.settings.sounds" = "צלילי ממשק";
+
+/* Waiting and unlocking */
+"loading.busy" = "טוען";
+"loading.sound" = "מביאים את ההקלטה…";
+"loading.sound.slow" = "זה לוקח קצת זמן.";
+"loading.retry" = "לנסות שוב";
+"unlock.title" = "נפתח!";
+"unlock.restored" = "ברוכים השבים!";
+"unlock.voices" = "קולות חדשים להכיר: %lld";

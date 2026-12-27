@@ -12,6 +12,8 @@ struct CritterPhoto: View {
                 AsyncImage(url: photo.url, transaction: SwiftUI.Transaction(animation: .easeIn(duration: 0.25))) { phase in
                     if let image = phase.image {
                         image.resizable().scaledToFill()
+                    } else if phase.error == nil {
+                        placeholder.overlay { Shimmer() }
                     } else {
                         placeholder
                     }
