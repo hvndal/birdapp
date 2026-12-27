@@ -14,7 +14,7 @@ on:
         options: [macos-15, macos-15-intel]
         default: macos-15
       shots:
-        description: Also take the store screenshots in every app language (about 40 minutes more)
+        description: Take the store screenshots in every app language, on four Macs at once
         type: boolean
         default: false
 
@@ -27,6 +27,7 @@ concurrency:
 
 jobs:
   build-and-test:
+    if: ${{ !inputs.shots || inputs.testflight }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 180
     steps:
@@ -87,31 +88,8 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" com.mander.wildear -hasOnboarded NO
           sleep 8
           xcrun simctl io "$UDID" screenshot screens/welcome.png
-      - name: Take the store screenshots
-        if: inputs.shots
-        run: |
-          UDID="${{ steps.sim.outputs.udid }}"
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl install "$UDID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/WildEar.app"
-          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
-          open_shot() { # language locale shot seconds
-            xcrun simctl launch --terminate-running-process "$UDID" com.mander.wildear \
-              -hasOnboarded YES -wildear.shot "$3" -wildear.uiSounds NO -AppleLanguages "($1)" -AppleLocale "$2"
-            sleep "$4"
-          }
-          # The first visit to each screen is slow while shaders compile.
-          for shot in birds cards quiz card radio map; do open_shot en en_US "$shot" 40; done
-          for pair in en:en_US da:da_DK de:de_DE es:es_ES fi:fi_FI fr:fr_FR he:he_IL it:it_IT ja:ja_JP \
-                      ko:ko_KR nb:nb_NO nl:nl_NL pt-BR:pt_BR sv:sv_SE zh-Hans:zh_CN zh-Hant:zh_TW; do
-            lang="${pair%:*}"; mkdir -p "screens/$lang"
-            for shot in birds cards quiz card radio map; do
-              open_shot "$lang" "${pair#*:}" "$shot" 16
-              xcrun simctl io "$UDID" screenshot "screens/$lang/$shot.png"
-            done
-          done
-          open_shot en en_US unlock 25
-          xcrun simctl io "$UDID" screenshot screens/en/unlock.png
       - name: Upload screenshots
+        if: ${{ !inputs.shots }}
         uses: actions/upload-artifact@v4
         with:
           name: screens
@@ -206,4 +184,74 @@ jobs:
         with:
           name: xcodebuild-log
           path: xcodebuild.log
+          if-no-files-found: ignore
+
+  shots:
+    if: inputs.shots
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { group: 1, languages: "en:en_US da:da_DK de:de_DE es:es_ES" }
+          - { group: 2, languages: "fi:fi_FI fr:fr_FR he:he_IL it:it_IT" }
+          - { group: 3, languages: "ja:ja_JP ko:ko_KR nb:nb_NO nl:nl_NL" }
+          - { group: 4, languages: "pt-BR:pt_BR sv:sv_SE zh-Hans:zh_CN zh-Hant:zh_TW" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Pick a simulator
+        id: sim
+        run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          UDID=$(python3 - "$SDK" "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          sdk = tuple(int(x) for x in sys.argv[1].split(".")[:2])
+          found = []
+          for runtime, devices in json.load(open(sys.argv[2]))["devices"].items():
+              m = re.search(r"SimRuntime\.iOS-(\d+)-(\d+)", runtime)
+              if not m:
+                  continue
+              version = (int(m[1]), int(m[2]))
+              for d in devices:
+                  if d["name"].startswith("iPhone") and d.get("isAvailable", True):
+                      # Prefer runtimes this Xcode's SDK supports, then the newest, then the biggest
+                      # screen: the store's 6.9" screenshots are taken on it.
+                      found.append((version <= sdk, version, d["name"].endswith("Pro Max"), d["name"], d["udid"]))
+          if not found:
+              sys.exit("No available iPhone simulator")
+          best = max(found)
+          print(f"Using {best[3]} (iOS {best[1][0]}.{best[1][1]})", file=sys.stderr)
+          print(best[4])
+          PY
+          )
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project WildEar.xcodeproj \
+            -scheme WildEar \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log | grep -E "error:|BUILD" || { tail -40 xcodebuild.log; exit 1; }
+      - name: Take the store screenshots
+        # Stops early enough that what was captured still gets uploaded.
+        timeout-minutes: 140
+        run: |
+          UDID="${{ steps.sim.outputs.udid }}"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/WildEar.app"
+          tools/take_shots.sh "$UDID" ${{ matrix.languages }}
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens-${{ matrix.group }}
+          path: screens
           if-no-files-found: ignore
