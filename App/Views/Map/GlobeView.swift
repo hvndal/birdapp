@@ -130,6 +130,13 @@ final class GlobeController: NSObject, ObservableObject, WKScriptMessageHandler,
             if let text = json(outlines) { run("window.app.regions(\(text))") }
             sendState()
             if let target { fly(lon: target.lon, lat: target.lat, span: target.span) }
+            #if DEBUG
+            // A simulator without graphics hardware stalls under a globe that redraws every frame,
+            // so for its screenshot the picture is held once the camera has arrived.
+            if DemoShot.current == .map {
+                run("setTimeout(function hold(){if(view.fly||lift<1)setTimeout(hold,500);else frozen=true},6000)")
+            }
+            #endif
         case "pin":
             if let id = body["id"] as? String { onTap?(.pin(id)) }
         case "tap":

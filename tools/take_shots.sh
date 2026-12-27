@@ -15,27 +15,42 @@ open_shot() { # language locale shot seconds
   sleep "$4"
 }
 
-capture() { # language shot
-  mkdir -p "screens/$1"
-  limited 300 xcrun simctl io "$UDID" screenshot "screens/$1/$2.png" || echo "::warning::$1 $2 was not captured"
-  echo "$(date +%T) $1 $2"
+boot() {
+  limited 600 xcrun simctl bootstatus "$UDID" -b > /dev/null
+  limited 300 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
 }
 
-limited 300 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
+# One screen, tried again on a restarted simulator if it comes out empty.
+take() { # language locale shot seconds
+  mkdir -p "screens/$1"
+  file="screens/$1/$3.png"
+  for attempt in 1 2; do
+    open_shot "$1" "$2" "$3" "$4"
+    limited 300 xcrun simctl io "$UDID" screenshot "$file" > /dev/null 2>&1
+    if [ -s "$file" ]; then echo "$(date +%T) $1 $3"; return; fi
+    rm -f "$file"
+    echo "$(date +%T) $1 $3 failed, restarting the simulator"
+    limited 300 xcrun simctl shutdown "$UDID"
+    boot
+  done
+  echo "::warning::$1 $3 was not captured"
+}
+
+boot
 # The first visit to each screen is slow while shaders compile.
 for shot in birds cards quiz card radio map; do
   open_shot en en_US "$shot" 30
   echo "$(date +%T) warmed up $shot"
 done
 
+# The globe is by far the heaviest screen, so every language gets its other screens first.
 for pair in "$@"; do
   lang="${pair%:*}"
-  for shot in birds cards quiz card radio map; do
-    open_shot "$lang" "${pair#*:}" "$shot" 16
-    capture "$lang" "$shot"
+  for shot in birds cards quiz card radio; do
+    take "$lang" "${pair#*:}" "$shot" 16
   done
-  if [ "$lang" = en ]; then
-    open_shot en en_US unlock 25
-    capture en unlock
-  fi
+  if [ "$lang" = en ]; then take en en_US unlock 25; fi
+done
+for pair in "$@"; do
+  take "${pair%:*}" "${pair#*:}" map 30
 done
