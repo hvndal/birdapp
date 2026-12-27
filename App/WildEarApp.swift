@@ -77,6 +77,9 @@ struct WildEarApp: App {
 
     /// Connects the services to each other once the views exist.
     private func wire() {
+        UISound.isHushed = { [weak player, weak mixer] in
+            player?.isPlaying == true || mixer?.isPlaying == true
+        }
         player.onCollect = { [weak game] item, celebrate in game?.collect(item, celebrate: celebrate) }
         player.willPlay = { [weak mixer] in mixer?.pause() }
         mixer.willPlay = { [weak player] in player?.stop() }

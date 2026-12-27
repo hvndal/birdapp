@@ -15,6 +15,8 @@ extension Animation {
 
 /// Every button sinks into its shadow while held and springs back.
 struct GameButtonStyle: ButtonStyle {
+    /// Nil for buttons that make their own sound.
+    var sound: UISound? = .tap
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
@@ -24,6 +26,9 @@ struct GameButtonStyle: ButtonStyle {
             .offset(y: down && !reduceMotion ? 2 : 0)
             .brightness(down ? -0.05 : 0)
             .animation(.tap, value: down)
+            .onChange(of: down) { _, pressed in
+                if pressed { sound?.play() }
+            }
             .sensoryFeedback(trigger: down) { _, pressed in
                 pressed ? .impact(weight: .light, intensity: 0.7) : nil
             }
@@ -32,6 +37,8 @@ struct GameButtonStyle: ButtonStyle {
 
 extension ButtonStyle where Self == GameButtonStyle {
     static var game: GameButtonStyle { GameButtonStyle() }
+    /// Presses in without the tap sound.
+    static var quietGame: GameButtonStyle { GameButtonStyle(sound: nil) }
 }
 
 // MARK: - Magnetic buttons
@@ -140,7 +147,10 @@ private struct Pokeable: ViewModifier {
                 SpringKeyframe(0, duration: 0.2)
             }
             .contentShape(Rectangle())
-            .onTapGesture { pokes += 1 }
+            .onTapGesture {
+                pokes += 1
+                UISound.tap.play()
+            }
             .sensoryFeedback(.impact(weight: .medium), trigger: pokes)
     }
 }
@@ -224,6 +234,7 @@ private struct UndoToast: ViewModifier {
             .task(id: action?.id) {
                 guard let current = action else { return }
                 left = 1
+                UISound.remove.play()
                 UIAccessibility.post(notification: .announcement, argument: current.message)
                 withAnimation(.linear(duration: seconds)) { left = 0 }
                 try? await Task.sleep(for: .seconds(seconds))
@@ -249,6 +260,7 @@ private struct UndoToast: ViewModifier {
             Button {
                 current.undo()
                 action = nil
+                UISound.undo.play()
             } label: {
                 Text(L("motion.undo"))
                     .font(.cozy(16, relativeTo: .headline).weight(.bold))
@@ -256,7 +268,7 @@ private struct UndoToast: ViewModifier {
                     .frame(minHeight: 44)
                     .gameFace(in: Capsule())
             }
-            .buttonStyle(.game)
+            .buttonStyle(.quietGame)
         }
         .padding(12)
         .paperCard(radius: 20)

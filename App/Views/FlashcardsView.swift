@@ -234,6 +234,7 @@ struct FlashcardsView: View {
         guard let card else { return }
         let showAnswer: Bool = !flipped
         flipped = showAnswer
+        UISound.flip.play()
         if showAnswer {
             UIAccessibility.post(notification: .announcement, argument: library.name(card))
         }

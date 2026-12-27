@@ -48,7 +48,9 @@ photos stream, so a network connection is needed to hear and see them; the Dream
 
 Buttons press in with a tap you can feel, the tab pill slides, numbers roll, habitat cards expand and
 re-sort, cards flip and can be turned back mid-flight, the big round buttons lean towards your finger,
-mixer voices drag into order, and removals can be undone. Reduce Motion calms all of it. On the map,
+mixer voices drag into order, and removals can be undone. Reduce Motion calms all of it. Short interface sounds (made by
+`tools/make_ui_sounds.py`, not animal voices) mark taps, tabs, flips, answers and wins; they follow the
+ringer switch, stay silent while an animal is playing and can be turned off in Settings. On the map,
 trees stay small as you zoom, finer detail appears close up, long jumps rise and dive, and a scale bar
 shows distances. These have not been tried on a phone.
 
@@ -192,6 +194,7 @@ Photos picked by hand are kept in `tools/photo_overrides.json`.
 | `tools/make_terrain.py` | The globe's ground and trees, drawn by code |
 | `tools/make_dreamland.py` | The fantasy creatures' sounds |
 | `tools/make_icon.py` | The app icon and Pip |
+| `tools/make_ui_sounds.py` | Interface sounds |
 
 After changing the terrain or the globe source:
 

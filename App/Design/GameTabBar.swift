@@ -40,6 +40,7 @@ struct GameTabBar: View {
         let isOn = tab.id == selected
         return Button {
             if !isOn && !reduceMotion { bounces[tab.id, default: 0] += 1 }
+            if !isOn { UISound.tab.play() }
             select(tab.id)
         } label: {
             VStack(spacing: 2) {
@@ -64,7 +65,7 @@ struct GameTabBar: View {
             .frame(maxWidth: .infinity, minHeight: 48)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.game)
+        .buttonStyle(.quietGame)
         // The bar stays one size, like the system's; long-press shows a large copy instead.
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .accessibilityShowsLargeContentViewer {

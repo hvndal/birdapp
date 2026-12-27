@@ -32,6 +32,8 @@ struct CelebrationView: View {
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape) { onDismiss() }
         .onAppear {
+            // After the last notes of the recording, so the fanfare never talks over the animal.
+            UISound.collect.play(after: .milliseconds(700))
             withAnimation(reduceMotion ? .easeIn(duration: 0.4)
                                        : .spring(response: 0.45, dampingFraction: 0.55).delay(0.25)) {
                 stamped = true

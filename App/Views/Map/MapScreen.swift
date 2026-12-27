@@ -421,6 +421,7 @@ struct MapScreen: View {
 
     private func jump(to continent: Continent) {
         suggestion = nil
+        UISound.travel.play()
         if continent == .dreamland {
             globe.fly(lon: Self.dreamland.lon, lat: Self.dreamland.lat, span: 30)
             return
@@ -450,6 +451,7 @@ struct MapScreen: View {
         if pool.count > 1, let last = suggestion { pool.removeAll { $0 == last } }
         guard let code = pool.randomElement() else { return }
         suggestion = code
+        UISound.travel.play()
         show(code)
         AccessibilityNotification.Announcement(L("map.surprise.found", countryName(code))).post()
     }

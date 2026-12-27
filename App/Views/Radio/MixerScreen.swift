@@ -343,6 +343,7 @@ private struct MixTrackRow: View {
         .dropDestination(for: String.self) { dropped, _ in
             guard let id = dropped.first, id != item.id else { return false }
             move(id, item.id)
+            UISound.drop.play()
             return true
         } isTargeted: { isTarget = $0 }
     }

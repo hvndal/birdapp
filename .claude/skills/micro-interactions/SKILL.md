@@ -51,6 +51,14 @@ scroll into view (`scrollTransition`); a mascot or logo that reacts to a poke; a
 when its tab is chosen; a speaker icon that pulses while sound plays; skeletons instead of spinners;
 a brief glow on whatever the user just changed.
 
+## Interface sounds
+
+- Short (under 0.4 s, a fanfare under 1 s), quiet and from one family of timbres.
+- Only for press, selection, flip, success, error, removal, undo, a long journey and drop.
+- Make them in code or use ones you are licensed for. Never talk over the app's own audio.
+- Follow the ringer switch and offer an off switch. On iOS use system sounds, not the media player.
+- On the web, start audio only after a user gesture.
+
 ## Maps that feel big
 
 - Markers and scenery grow far more slowly than the land (size proportional to zoom^0.6).
@@ -68,4 +76,4 @@ a brief glow on whatever the user just changed.
 ## In this repository
 
 `App/Design/Motion.swift` (press, magnetic, spotlight, shake, poke, rise, counter, undo, flip),
-`App/Design/GameTabBar.swift`, and the map in `docs/brand/world/tpl.html`.
+`App/Design/GameTabBar.swift`, `App/Design/UISound.swift` with `tools/make_ui_sounds.py`, and the map in `docs/brand/world/tpl.html`.

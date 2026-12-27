@@ -424,3 +424,4 @@
 "motion.moveUp" = "Siirrä ylös";
 "motion.moveDown" = "Siirrä alas";
 "shell.settings.rate" = "Arvioi WildEar";
+"shell.settings.sounds" = "Käyttöäänet";

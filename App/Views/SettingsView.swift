@@ -8,6 +8,7 @@ struct SettingsView: View {
     @EnvironmentObject private var purchases: PurchaseStore
     @State private var showingPaywall = false
     @AppStorage("wildear.crt") private var crt = true
+    @AppStorage(UISound.settingKey) private var sounds = true
 
     private var homeName: String {
         guard let code = game.exploration.homeCountry else { return L("shell.country.none") }
@@ -151,6 +152,10 @@ struct SettingsView: View {
             }
             .padding(.vertical, 4)
             .accessibilityElement(children: .combine)
+            Toggle(isOn: $sounds) {
+                Label(L("shell.settings.sounds"), systemImage: "speaker.wave.2.fill")
+            }
+            .frame(minHeight: 44)
             Toggle(isOn: $crt) {
                 Label(L("map.crt"), systemImage: "tv.fill")
             }

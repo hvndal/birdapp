@@ -424,3 +424,4 @@
 "motion.moveUp" = "上移";
 "motion.moveDown" = "下移";
 "shell.settings.rate" = "给 WildEar 评分";
+"shell.settings.sounds" = "界面音效";

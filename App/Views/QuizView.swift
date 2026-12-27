@@ -243,8 +243,10 @@ struct QuizView: View {
         }
         if round.isCorrect(option) {
             guessed += 1
+            UISound.right.play()
             game.guessedRight(round.answer)
         } else {
+            UISound.wrong.play()
             withAnimation(.linear(duration: 0.4)) { misses += 1 }
         }
         announce(message(for: round, picked: option))

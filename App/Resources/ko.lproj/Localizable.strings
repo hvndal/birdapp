@@ -427,3 +427,4 @@
 "motion.moveUp" = "위로 이동";
 "motion.moveDown" = "아래로 이동";
 "shell.settings.rate" = "WildEar 평가하기";
+"shell.settings.sounds" = "효과음";
