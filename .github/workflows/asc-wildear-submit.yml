@@ -1,0 +1,187 @@
+name: ASC WildEar Submit 1.0 + 9 IAPs
+
+# Waits for build 2612281530 (AppStoreID + Privacy/Terms links) to be VALID,
+# attaches it onto WildEar 1.0 (6853152322), bundles 1.0 + ALL 9 IAPs (10 items total)
+# into one reviewSubmission (keeping Dawn Chorus Week IAE in Drafts!), submits, and verifies!
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/vigilant-goldberg-ehnyz7
+    paths:
+      - .github/workflows/asc-wildear-submit.yml
+
+concurrency:
+  group: wildear-asc-submit
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: "6853152322"
+      TARGET_BUILD: "2612281530"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - run: pip install --quiet pyjwt==2.* cryptography
+      - name: Attach build 2612281530, bundle 1.0 + 9 IAPs, and submit for review
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, time, urllib.error, urllib.request
+          import jwt
+
+          raw = os.environ["ASC_KEY_P8"].strip()
+          pem = raw.replace("\\n", "\n") if "BEGIN" in raw else base64.b64decode(re.sub(r"\s+", "", raw)).decode("utf-8")
+
+          tok_cache = [None, 0]
+          def token():
+              now = int(time.time())
+              if now > tok_cache[1] - 60:
+                  tok_cache[1] = now + 900
+                  tok_cache[0] = jwt.encode(
+                      {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": tok_cache[1], "aud": "appstoreconnect-v1"},
+                      pem, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
+                  )
+              return tok_cache[0]
+
+          API = "https://api.appstoreconnect.apple.com"
+          def call(method, path, body=None, allow_error=False):
+              url = path if path.startswith("http") else API + path
+              for attempt in range(6):
+                  req = urllib.request.Request(
+                      url, method=method,
+                      data=json.dumps(body).encode() if body is not None else None,
+                      headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
+                  )
+                  try:
+                      with urllib.request.urlopen(req, timeout=90) as r:
+                          raw_r = r.read()
+                          return json.loads(raw_r) if raw_r else {}
+                  except urllib.error.HTTPError as e:
+                      msg = e.read().decode("utf-8", "ignore")
+                      if e.code == 429 and attempt < 5:
+                          ra = e.headers.get("Retry-After")
+                          time.sleep(int(ra) if ra and ra.isdigit() else 5 * (attempt + 1))
+                          continue
+                      if allow_error:
+                          return {"_error": f"HTTP {e.code} {msg}", "_code": e.code}
+                      raise RuntimeError(f"{method} {path}: HTTP {e.code} {msg}")
+
+          def get_all(path):
+              out = []
+              url = path
+              while url:
+                  page = call("GET", url)
+                  out += page.get("data", [])
+                  url = page.get("links", {}).get("next")
+              return out
+
+          app_id = os.environ["APP_ID"]
+          target_build = os.environ["TARGET_BUILD"]
+
+          # 1. Wait up to 8m for target build to become VALID
+          print(f"=== 1. CHECK BUILD {target_build} ===")
+          chosen_build = None
+          for i in range(24):
+              builds = get_all(f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=10")
+              b = next((x for x in builds if x["attributes"]["version"] == target_build), None)
+              if b:
+                  st = b["attributes"].get("processingState")
+                  print(f"  [{i}] build {target_build}: {st}")
+                  if st == "VALID":
+                      chosen_build = b
+                      break
+                  if st in ("FAILED", "INVALID"):
+                      raise SystemExit(f"Build {target_build} is {st}!")
+              else:
+                  print(f"  [{i}] build {target_build} not visible yet (latest={builds[0]['attributes']['version'] if builds else 'none'})")
+              time.sleep(20)
+          if not chosen_build:
+              raise SystemExit(f"Timed out waiting for build {target_build} to become VALID")
+
+          vers = get_all(f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=10")
+          ver = next(v for v in vers if v["attributes"]["versionString"] == "1.0")
+          ver_id = ver["id"]
+          call("PATCH", f"/v1/appStoreVersions/{ver_id}/relationships/build", {
+              "data": {"type": "builds", "id": chosen_build["id"]}
+          })
+          print(f"Attached build {target_build} ({chosen_build['id']}) to version 1.0 ({ver_id})")
+
+          # 2. Verify review video attachment & IAP states
+          rd = call("GET", f"/v1/appStoreVersions/{ver_id}/appStoreReviewDetail")["data"]
+          atts = call("GET", f"/v1/appStoreReviewDetails/{rd['id']}/appStoreReviewAttachments?limit=10")["data"]
+          print(f"Review attachments ({len(atts)}):", [(a["attributes"].get("fileName"), a["attributes"].get("assetDeliveryState", {}).get("state")) for a in atts])
+
+          iaps = get_all(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50")
+          iap_versions = []
+          for iap in iaps:
+              pid = iap["attributes"]["productId"]
+              st = iap["attributes"]["state"]
+              vers_r = call("GET", f"/v2/inAppPurchases/{iap['id']}/versions?limit=10")
+              cand = next((x for x in vers_r["data"] if x["attributes"].get("state") in {"READY_FOR_REVIEW", "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"}), vers_r["data"][0])
+              iap_versions.append((pid, cand["id"], st, cand["attributes"].get("state")))
+              print(f"  IAP {pid}: iap_state={st} ver_id={cand['id']} ver_state={cand['attributes'].get('state')}")
+
+          # 3. Create or reuse READY_FOR_REVIEW reviewSubmission
+          rs_list = get_all(f"/v1/apps/{app_id}/reviewSubmissions?limit=20")
+          rs = next((r for r in rs_list if r["attributes"]["state"] == "READY_FOR_REVIEW"), None)
+          if rs:
+              rs_id = rs["id"]
+              print(f"Reusing RS {rs_id}")
+          else:
+              rs_id = call("POST", "/v1/reviewSubmissions", {
+                  "data": {
+                      "type": "reviewSubmissions",
+                      "attributes": {"platform": "IOS"},
+                      "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+                  }
+              })["data"]["id"]
+              print(f"Created RS {rs_id}")
+
+          def add_item(label, rel_name, res_type, res_id):
+              r = call("POST", "/v1/reviewSubmissionItems", {
+                  "data": {
+                      "type": "reviewSubmissionItems",
+                      "relationships": {
+                          "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs_id}},
+                          rel_name: {"data": {"type": res_type, "id": res_id}},
+                      },
+                  }
+              }, allow_error=True)
+              if "_error" in r:
+                  if "DUPLICATE" in r["_error"] or "already" in r["_error"].lower():
+                      print(f"  SKIP {label} (already in RS)")
+                      return True
+                  print(f"  FAIL {label}: {r['_error']}")
+                  return False
+              print(f"  OK   {label} -> {r['data']['id']}")
+              return True
+
+          fails = []
+          if not add_item("appStoreVersion 1.0", "appStoreVersion", "appStoreVersions", ver_id):
+              fails.append("appStoreVersion 1.0")
+          for pid, vid, _, _ in iap_versions:
+              if not add_item(f"IAP {pid}", "inAppPurchaseVersion", "inAppPurchaseVersions", vid):
+                  fails.append(pid)
+          if fails:
+              raise SystemExit(f"Aborting before submit — failed to attach: {fails}")
+
+          # 4. Submit all 10 items together!
+          sub = call("PATCH", f"/v1/reviewSubmissions/{rs_id}", {
+              "data": {"type": "reviewSubmissions", "id": rs_id, "attributes": {"submitted": True}}
+          }, allow_error=True)
+          if "_error" in sub:
+              raise SystemExit(f"SUBMIT FAILED: {sub['_error']}")
+          print(f"\nSUBMITTED RS {rs_id}: state={sub['data']['attributes'].get('state')} submittedDate={sub['data']['attributes'].get('submittedDate')}")
+
+          # 5. Final readback across version + all 9 IAPs
+          va = call("GET", f"/v1/appStoreVersions/{ver_id}?include=build")
+          print(f"FINAL version=1.0 state={va['data']['attributes']['appStoreState']} build={[x['attributes']['version'] for x in va.get('included', []) if x['type']=='builds']}")
+          iaps_after = get_all(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50")
+          for iap in iaps_after:
+              print(f"  FINAL IAP {iap['attributes']['productId']}: {iap['attributes']['state']}")
+          PY
