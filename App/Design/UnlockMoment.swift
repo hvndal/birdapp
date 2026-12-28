@@ -124,7 +124,10 @@ private struct UnlockMomentView: View {
 
     /// Stamps, not photos, so no mystery voice is given away.
     private var fan: some View {
-        let shown = Array(voices.prefix(5))
+        // One of each kind first, so a mixed pack doesn't show the same stamp five times.
+        var kinds = Set<String>()
+        let lead = voices.filter { kinds.insert($0.category.stampSymbol).inserted }
+        let shown = Array((lead + voices.filter { voice in !lead.contains { $0.id == voice.id } }).prefix(5))
         return HStack(spacing: -8) {
             ForEach(Array(shown.enumerated()), id: \.element.id) { index, item in
                 let place = Double(index) - Double(shown.count - 1) / 2

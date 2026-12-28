@@ -22,7 +22,7 @@ It does **not** identify sounds with the microphone. No ads, no subscription, no
 
 ## What's in it
 
-![The app on the iPhone simulator: Explore, Habitats, Radio, Play, Book and the welcome screen](docs/screens.jpg)
+![The app on the iPhone simulator: a bird card, flashcards, the guessing game, the meadow birds, radio and the globe](docs/screens.jpg)
 
 Simulator screenshots from the iOS build workflow.
 
@@ -142,7 +142,9 @@ python3 tools/validate_listings.py
 - [ ] Have someone check the country and region history. It was checked by AI only.
 - [ ] Test the keywords. They were chosen without search-volume data.
 - [ ] Create the products and prices in App Store Connect ([docs/MONETIZATION.md](docs/MONETIZATION.md)).
-- [ ] Take real screenshots to go with the captions in `docs/aso/screenshots/`.
+- [ ] Upload the screenshots in `fastlane/screenshots/`, taken on a simulator.
+- [ ] Fill the gaps in bird names: of 1,673 birds, 1,254 have no Korean name, 1,114 no Hebrew, 1,002 no
+      Swedish and 781 no Traditional Chinese, so they show in English.
 - [ ] Upload the store artwork from [docs/aso/creative](docs/aso/creative/README.md).
 - [ ] Publish a privacy policy page and give its address in App Store Connect.
 - [ ] If selling in mainland China, check whether the app needs an ICP filing number.

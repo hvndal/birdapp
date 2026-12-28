@@ -31,6 +31,7 @@ struct MapScreen: View {
     /// The region picked inside that country.
     @State private var area: Region?
     @AppStorage("wildear.crt") private var crt = true
+    @Environment(\.layoutDirection) private var direction
     @State private var sheet: MapSheet?
     @State private var isVisible = false
     @State private var placedCamera = false
@@ -44,7 +45,8 @@ struct MapScreen: View {
                 }
                 .animation(.easeOut(duration: 0.4), value: globe.isDrawn)
                 .overlay(alignment: .bottom) { controls }
-                .overlay(alignment: .topTrailing) {
+                // The globe's readout and scale sit top left in every language, so the buttons stay right.
+                .overlay(alignment: direction == .rightToLeft ? .topLeading : .topTrailing) {
                     VStack(spacing: 8) {
                         zoomButtons
                         roundButton(crt ? "tv.fill" : "tv", label: L("map.crt")) { crt.toggle() }
