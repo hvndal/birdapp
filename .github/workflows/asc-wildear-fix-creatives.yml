@@ -1,0 +1,273 @@
+name: ASC WildEar Fix Creative Assets
+
+# Deletes the 42 failed wildEar Asset Library images (missing referenceName / commit error),
+# re-uploads all 21 localized Header (3840x1646 RGB PNG/JPG) + 21 Search Results (3840x2560 RGB JPG)
+# with proper referenceName, commit retry without sourceFileChecksum, COMPLETE verification,
+# and attempts API placement on all 21 native locales.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/vigilant-goldberg-ehnyz7
+    paths:
+      - .github/workflows/asc-wildear-fix-creatives.yml
+
+concurrency:
+  group: wildear-asc-creatives
+  cancel-in-progress: false
+
+jobs:
+  fix-creatives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: "6853152322"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt==2.* cryptography Pillow==11.*
+      - name: Delete failed images, re-upload 42 creative assets, verify COMPLETE, and place
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, re, time, urllib.error, urllib.request
+          from pathlib import Path
+          from PIL import Image
+          import jwt
+
+          raw = os.environ["ASC_KEY_P8"].strip()
+          pem = raw.replace("\\n", "\n") if "BEGIN" in raw else base64.b64decode(re.sub(r"\s+", "", raw)).decode("utf-8")
+
+          tok_cache = [None, 0]
+          def token():
+              now = int(time.time())
+              if now > tok_cache[1] - 60:
+                  tok_cache[1] = now + 900
+                  tok_cache[0] = jwt.encode(
+                      {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": tok_cache[1], "aud": "appstoreconnect-v1"},
+                      pem, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
+                  )
+              return tok_cache[0]
+
+          API = "https://api.appstoreconnect.apple.com"
+          def call(method, path, body=None, allow_error=False, pause=0.15):
+              url = path if path.startswith("http") else API + path
+              for attempt in range(7):
+                  if method in ("POST", "PATCH", "DELETE"):
+                      time.sleep(pause)
+                  req = urllib.request.Request(
+                      url, method=method,
+                      data=json.dumps(body).encode() if body is not None else None,
+                      headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
+                  )
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          raw_r = r.read()
+                          return json.loads(raw_r) if raw_r else {}
+                  except urllib.error.HTTPError as e:
+                      msg = e.read().decode("utf-8", "ignore")
+                      if e.code == 429 and attempt < 6:
+                          ra = e.headers.get("Retry-After")
+                          wait = int(ra) if ra and ra.isdigit() else 5 * (attempt + 1)
+                          time.sleep(wait)
+                          continue
+                      if e.code >= 500 and attempt < 4:
+                          time.sleep(4 * (attempt + 1))
+                          continue
+                      if allow_error:
+                          return {"_error": f"HTTP {e.code} {msg}", "_code": e.code}
+                      raise RuntimeError(f"{method} {path}: HTTP {e.code} {msg}")
+
+          def get_all(path):
+              out = []
+              url = path
+              while url:
+                  page = call("GET", url, pause=0.0)
+                  out += page.get("data", [])
+                  url = page.get("links", {}).get("next")
+              return out
+
+          def upload_ops(ops, data_bytes):
+              for op in ops:
+                  headers = {h["name"]: h["value"] for h in op["requestHeaders"]}
+                  chunk = data_bytes[op["offset"]:op["offset"] + op["length"]]
+                  for attempt in range(4):
+                      try:
+                          req = urllib.request.Request(op["url"], data=chunk, method=op["method"], headers=headers)
+                          with urllib.request.urlopen(req, timeout=180):
+                              break
+                      except Exception:
+                          if attempt == 3:
+                              raise
+                          time.sleep(3 * (attempt + 1))
+
+          app_id = os.environ["APP_ID"]
+          lib_id = call("GET", f"/v1/apps/{app_id}/assetLibrary")["data"]["id"]
+          print(f"Asset Library id={lib_id}")
+
+          # 1. Delete ALL failed wildEar images
+          imgs = get_all(f"/v1/appAssetLibraries/{lib_id}/images?limit=200")
+          print(f"Existing images total={len(imgs)}")
+          deleted = 0
+          for im in imgs:
+              attrs = im.get("attributes", {})
+              fn = attrs.get("fileName") or ""
+              st = (attrs.get("assetDeliveryState") or {}).get("state")
+              if fn.startswith("wildear_") and st != "COMPLETE":
+                  r = call("DELETE", f"/v1/appAssetLibraryImages/{im['id']}", allow_error=True, pause=0.1)
+                  if "_error" in r:
+                      print(f"  DEL WARN {fn} ({st}): {r['_error'][:140]}")
+                  else:
+                      deleted += 1
+          print(f"Deleted failed wildEar images: {deleted}")
+
+          # 2. Fetch placementGroups from RefData
+          ref = call("GET", "/v1/appAssetLibraryRefData", allow_error=True)
+          def find_group(obj, target_type):
+              if isinstance(obj, dict):
+                  pt = obj.get("placementType") or obj.get("type")
+                  if pt == target_type and obj.get("placementGroup"):
+                      return obj["placementGroup"]
+                  if pt == target_type and obj.get("placementGroups"):
+                      gs = obj["placementGroups"]
+                      return gs[0].get("id") if isinstance(gs[0], dict) else gs[0]
+                  for v in obj.values():
+                      g = find_group(v, target_type)
+                      if g: return g
+              elif isinstance(obj, list):
+                  for x in obj:
+                      g = find_group(x, target_type)
+                      if g: return g
+              return None
+          header_group = find_group(ref, "PRODUCT_PAGE_HEADER_ASSET") or "DEFAULT_PROFILE"
+          search_group = find_group(ref, "APP_STORE_SEARCH_RESULTS_ASSET") or "DEFAULT_PROFILE"
+          print(f"placementGroups -> header={header_group} search={search_group}")
+
+          # 3. Upload all 21 Headers (converted RGB JPG 3840x1646) + 21 Search (3840x2560 RGB JPG)
+          def to_rgb_jpeg(path, quality=94):
+              im = Image.open(path).convert("RGB")
+              buf = io.BytesIO()
+              im.save(buf, format="JPEG", quality=quality, optimize=True)
+              return buf.getvalue(), im.size
+
+          def upload_one(fname, ref_name, b):
+              md5 = hashlib.md5(b).hexdigest()
+              cr = call("POST", "/v1/appAssetLibraryImages", {
+                  "data": {
+                      "type": "appAssetLibraryImages",
+                      "attributes": {
+                          "fileName": fname,
+                          "fileSize": len(b),
+                          "referenceName": ref_name,
+                          "category": "CREATIVE_ASSETS",
+                      },
+                      "relationships": {
+                          "assetLibrary": {"data": {"type": "appAssetLibraries", "id": lib_id}},
+                      },
+                  }
+              }, allow_error=True)
+              if "_error" in cr:
+                  print(f"  CREATE ERR {ref_name}: {cr['_error'][:260]}")
+                  return None
+              iid = cr["data"]["id"]
+              upload_ops(cr["data"]["attributes"]["uploadOperations"], b)
+              dr = call("PATCH", f"/v1/appAssetLibraryImages/{iid}", {
+                  "data": {"type": "appAssetLibraryImages", "id": iid, "attributes": {"uploaded": True, "sourceFileChecksum": md5}}
+              }, allow_error=True)
+              if "_error" in dr:
+                  print(f"  COMMIT retry without checksum for {ref_name}: {dr['_error'][:200]}")
+                  dr = call("PATCH", f"/v1/appAssetLibraryImages/{iid}", {
+                      "data": {"type": "appAssetLibraryImages", "id": iid, "attributes": {"uploaded": True}}
+                  }, allow_error=True)
+              if "_error" in dr:
+                  print(f"  COMMIT ERR {ref_name}: {dr['_error'][:260]}")
+                  return None
+              return iid
+
+          # Refresh existing complete
+          imgs2 = get_all(f"/v1/appAssetLibraries/{lib_id}/images?limit=200")
+          done_by_ref = {}
+          for im in imgs2:
+              rn = im.get("attributes", {}).get("referenceName")
+              st = (im.get("attributes", {}).get("assetDeliveryState") or {}).get("state")
+              if rn and st in ("COMPLETE", "UPLOAD_COMPLETE"):
+                  done_by_ref[rn] = im["id"]
+
+          creative_dir = Path("docs/aso/creative")
+          uploaded = []  # (loc, kind, iid)
+          for loc_dir in sorted(p for p in creative_dir.iterdir() if p.is_dir() and p.name != "art"):
+              loc = loc_dir.name
+              for kind, src_name, fname in [
+                  ("header", "header.png", f"wildear_{loc}_header_21x9.jpg"),
+                  ("search", "search.jpg", f"wildear_{loc}_search_3x2.jpg"),
+              ]:
+                  ref_name = f"WildEar {kind.title()} {loc}"
+                  if ref_name in done_by_ref:
+                      uploaded.append((loc, kind, done_by_ref[ref_name]))
+                      continue
+                  sp = loc_dir / src_name
+                  if not sp.is_file():
+                      continue
+                  b, sz = to_rgb_jpeg(sp, quality=94) if kind == "header" else (sp.read_bytes(), Image.open(sp).size)
+                  iid = upload_one(fname, ref_name, b)
+                  if iid:
+                      uploaded.append((loc, kind, iid))
+                      print(f"  UPLOADED {ref_name} ({sz[0]}x{sz[1]}, {len(b)//1024}KB) -> {iid}")
+
+          # 4. Wait & verify state of ALL uploaded images (print first few errors if any!)
+          print(f"\n=== VERIFYING {len(uploaded)} IMAGES ===")
+          ready = []
+          failed = 0
+          for loc, kind, iid in uploaded:
+              st = "UNKNOWN"
+              for _ in range(18):
+                  r = call("GET", f"/v1/appAssetLibraryImages/{iid}", allow_error=True, pause=0.0)
+                  ads = r.get("data", {}).get("attributes", {}).get("assetDeliveryState", {})
+                  st = ads.get("state")
+                  if st in ("COMPLETE", "APPROVED", "READY"):
+                      ready.append((loc, kind, iid))
+                      break
+                  if st == "FAILED":
+                      print(f"  FAILED {loc}/{kind} ({iid}): {ads}")
+                      failed += 1
+                      break
+                  time.sleep(3)
+              else:
+                  print(f"  TIMEOUT {loc}/{kind} ({iid}): state={st}")
+          print(f"Verified COMPLETE: {len(ready)}/{len(uploaded)}, FAILED: {failed}")
+
+          # 5. Try placing ALL 21 Headers + 21 Search Results directly via API!
+          vers = get_all(f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=5")
+          ver_id = next(v for v in vers if v["attributes"]["versionString"] == "1.0")["id"]
+          ver_locs = {l["attributes"]["locale"]: l["id"] for l in get_all(f"/v1/appStoreVersions/{ver_id}/appStoreVersionLocalizations?limit=100")}
+
+          placed_h, placed_s = 0, 0
+          first_err = None
+          for loc, kind, iid in ready:
+              if loc not in ver_locs:
+                  continue
+              ptype = "PRODUCT_PAGE_HEADER_ASSET" if kind == "header" else "APP_STORE_SEARCH_RESULTS_ASSET"
+              pgroup = header_group if kind == "header" else search_group
+              pr = call("POST", "/v1/appAssetLibraryPlacements", {
+                  "data": {
+                      "type": "appAssetLibraryPlacements",
+                      "attributes": {"placementType": ptype, "placementGroup": pgroup},
+                      "relationships": {
+                          "image": {"data": {"type": "appAssetLibraryImages", "id": iid}},
+                          "appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": ver_locs[loc]}},
+                      },
+                  }
+              }, allow_error=True, pause=0.1)
+              if "_error" in pr:
+                  if not first_err:
+                      first_err = f"{loc}/{kind}: {pr['_error'][:260]}"
+              else:
+                  if kind == "header": placed_h += 1
+                  else: placed_s += 1
+          print(f"Placements OK -> header={placed_h}/21 search={placed_s}/21")
+          if first_err:
+              print("First placement error (if UI needed):", first_err)
+          print("=== FIX CREATIVES DONE ===")
+          PY
