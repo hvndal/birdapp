@@ -1,0 +1,582 @@
+name: ASC WildEar Setup
+
+# Full App Store Connect setup for Animal Sounds Quiz: WildEar (6853152322):
+# - Version 0.1.0 -> 1.0, copyright, AFTER_APPROVAL, newest VALID build
+# - Categories (EDUCATION + GAMES_TRIVIA / REFERENCE — NOT Kids Category!)
+# - Free ($0.00) price schedule + 174/175 availability (CHN disabled!)
+# - App Review detail (copies contact server-side from Factum 6852703518; NO PII printed)
+# - ALL 27 locales (21 fastlane/metadata + 6 docs/aso/extra_metadata)
+# - ALL 9 one-time IAPs (21 locales + T1/T2/T3 PPP pricing + 174/175 avail + Promoted Purchases)
+# - 3 Organic CPPs + 1 Draft In-App Event (Dawn Chorus Week — NOT submitted)
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/vigilant-goldberg-ehnyz7
+    paths:
+      - .github/workflows/asc-wildear-setup.yml
+
+concurrency:
+  group: wildear-asc-setup
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: "6853152322"
+      FACTUM_APP_ID: "6852703518"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt==2.* cryptography
+      - name: Configure WildEar 1.0, 27 locales, 9 IAPs, 3 CPPs, 1 IAE draft
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, time, urllib.error, urllib.request
+          from decimal import Decimal
+          from pathlib import Path
+          import jwt
+
+          raw = os.environ["ASC_KEY_P8"].strip()
+          pem = raw.replace("\\n", "\n") if "BEGIN" in raw else base64.b64decode(re.sub(r"\s+", "", raw)).decode("utf-8")
+
+          tok_cache = [None, 0]
+          def token():
+              now = int(time.time())
+              if now > tok_cache[1] - 60:
+                  tok_cache[1] = now + 900
+                  tok_cache[0] = jwt.encode(
+                      {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": tok_cache[1], "aud": "appstoreconnect-v1"},
+                      pem, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
+                  )
+              return tok_cache[0]
+
+          API = "https://api.appstoreconnect.apple.com"
+          def call(method, path, body=None, allow_error=False, pause=0.18):
+              url = path if path.startswith("http") else API + path
+              for attempt in range(7):
+                  if method in ("POST", "PATCH", "DELETE"):
+                      time.sleep(pause)
+                  req = urllib.request.Request(
+                      url, method=method,
+                      data=json.dumps(body).encode() if body is not None else None,
+                      headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
+                  )
+                  try:
+                      with urllib.request.urlopen(req, timeout=90) as r:
+                          raw_r = r.read()
+                          return json.loads(raw_r) if raw_r else {}
+                  except urllib.error.HTTPError as e:
+                      msg = e.read().decode("utf-8", "ignore")
+                      if e.code == 429 and attempt < 6:
+                          ra = e.headers.get("Retry-After")
+                          wait = int(ra) if ra and ra.isdigit() else 5 * (attempt + 1)
+                          print(f"  [429] sleeping {wait}s on {method} {path[:70]}")
+                          time.sleep(wait)
+                          continue
+                      if e.code >= 500 and attempt < 4:
+                          time.sleep(4 * (attempt + 1))
+                          continue
+                      if allow_error:
+                          return {"_error": f"HTTP {e.code} {msg}", "_code": e.code}
+                      raise RuntimeError(f"{method} {path}: HTTP {e.code} {msg}")
+
+          def get_all(path):
+              out, inc = [], []
+              url = path
+              while url:
+                  page = call("GET", url, pause=0.0)
+                  out += page.get("data", [])
+                  inc += page.get("included", [])
+                  url = page.get("links", {}).get("next")
+              return out, inc
+
+          def rel(kind, ident):
+              return {"data": {"type": kind, "id": ident}}
+
+          app_id = os.environ["APP_ID"]
+          factum_id = os.environ["FACTUM_APP_ID"]
+          root = Path(".")
+
+          # 1. Version 1.0 + Build + Copyright + AFTER_APPROVAL
+          print("=== 1. APP VERSION & BUILD ===")
+          vers, _ = get_all(f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=10")
+          ver = next((v for v in vers if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED")), vers[0])
+          ver_id = ver["id"]
+          cur_vs = ver["attributes"]["versionString"]
+          print(f"Version id={ver_id} current={cur_vs} state={ver['attributes']['appStoreState']}")
+          call("PATCH", f"/v1/appStoreVersions/{ver_id}", {
+              "data": {
+                  "type": "appStoreVersions",
+                  "id": ver_id,
+                  "attributes": {
+                      "versionString": "1.0",
+                      "copyright": "2026 MANDER",
+                      "releaseType": "AFTER_APPROVAL",
+                  },
+              }
+          })
+          builds, _ = get_all(f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=10")
+          valid_builds = [b for b in builds if b["attributes"].get("processingState") == "VALID"]
+          if valid_builds:
+              newest = valid_builds[0]
+              print(f"Attaching newest VALID build: {newest['attributes']['version']} ({newest['attributes'].get('uploadedDate')})")
+              call("PATCH", f"/v1/appStoreVersions/{ver_id}/relationships/build", {
+                  "data": {"type": "builds", "id": newest["id"]}
+              }, allow_error=True)
+          else:
+              print("WARNING: no VALID build found yet")
+
+          # 2. App Info + Categories (EDUCATION + GAMES_TRIVIA / REFERENCE — NOT Kids!)
+          print("\n=== 2. APP INFO & CATEGORIES ===")
+          app_infos, _ = get_all(f"/v1/apps/{app_id}/appInfos?limit=5")
+          app_info = app_infos[0]
+          info_id = app_info["id"]
+          cats, _ = get_all("/v1/appCategories?filter[platforms]=IOS&limit=200")
+          cat_ids = {c["id"] for c in cats}
+          prim = "EDUCATION" if "EDUCATION" in cat_ids else "REFERENCE"
+          sec = "GAMES_TRIVIA" if "GAMES_TRIVIA" in cat_ids else ("GAMES" if "GAMES" in cat_ids else "REFERENCE")
+          print(f"Categories available match: primary={prim}, secondary={sec} (sample GAMES={sorted([c for c in cat_ids if 'GAME' in c])[:10]})")
+          r = call("PATCH", f"/v1/appInfos/{info_id}", {
+              "data": {
+                  "type": "appInfos",
+                  "id": info_id,
+                  "relationships": {
+                      "primaryCategory": rel("appCategories", prim),
+                      "secondaryCategory": rel("appCategories", sec),
+                  },
+              }
+          }, allow_error=True)
+          if "_error" in r:
+              print("  WARN category PATCH:", r["_error"][:250])
+              # Try fallback without subcat
+              if sec != "GAMES":
+                  call("PATCH", f"/v1/appInfos/{info_id}", {
+                      "data": {
+                          "type": "appInfos", "id": info_id,
+                          "relationships": {
+                              "primaryCategory": rel("appCategories", prim),
+                              "secondaryCategory": rel("appCategories", "GAMES" if "GAMES" in cat_ids else "REFERENCE"),
+                          },
+                      }
+                  }, allow_error=True)
+
+          # 3. Free ($0.00) Price Schedule + 174/175 Availability (CHN disabled!)
+          print("\n=== 3. PRICE & AVAILABILITY (174/175 NO CHN) ===")
+          all_terrs, _ = get_all("/v1/territories?limit=200")
+          terr_ids = [t["id"] for t in all_terrs]
+          non_chn = [t for t in terr_ids if t != "CHN"]
+          print(f"Territories total={len(terr_ids)}, enabling={len(non_chn)} (CHN disabled)")
+
+          # Free price point
+          pps, _ = get_all(f"/v1/apps/{app_id}/appPricePoints?filter[territory]=USA&limit=200")
+          free_pp = next((p for p in pps if Decimal(p["attributes"]["customerPrice"]) == 0), None)
+          if free_pp:
+              pr = call("POST", "/v1/appPriceSchedules", {
+                  "data": {
+                      "type": "appPriceSchedules",
+                      "relationships": {
+                          "app": rel("apps", app_id),
+                          "baseTerritory": rel("territories", "USA"),
+                          "manualPrices": {"data": [{"type": "appPrices", "id": "$" + "{free0}"}]},
+                      },
+                  },
+                  "included": [{
+                      "type": "appPrices",
+                      "id": "$" + "{free0}",
+                      "attributes": {"startDate": None},
+                      "relationships": {
+                          "appPricePoint": rel("appPricePoints", free_pp["id"]),
+                      },
+                  }],
+              }, allow_error=True)
+              print("  Price schedule ($0.00):", "OK" if "_error" not in pr else pr["_error"][:200])
+
+          # App availability v2 (174/175, CHN=false)
+          av_inc = []
+          av_refs = []
+          for idx, t in enumerate(terr_ids):
+              pid = "$" + "{" + f"ta{idx}" + "}"
+              av_refs.append({"type": "territoryAvailabilities", "id": pid})
+              av_inc.append({
+                  "type": "territoryAvailabilities",
+                  "id": pid,
+                  "attributes": {"available": (t != "CHN"), "preOrderEnabled": False},
+                  "relationships": {"territory": rel("territories", t)},
+              })
+          ar = call("POST", "/v2/appAvailabilities", {
+              "data": {
+                  "type": "appAvailabilities",
+                  "attributes": {"availableInNewTerritories": False},
+                  "relationships": {
+                      "app": rel("apps", app_id),
+                      "territoryAvailabilities": {"data": av_refs},
+                  },
+              },
+              "included": av_inc,
+          }, allow_error=True)
+          if "_error" in ar:
+              print("  POST /v2/appAvailabilities:", ar["_error"][:250])
+              # Try PATCH existing territoryAvailabilities
+              ex_av = call("GET", f"/v1/apps/{app_id}/appAvailabilityV2", allow_error=True)
+              if "_error" not in ex_av:
+                  av_id = ex_av["data"]["id"]
+                  tas, _ = get_all(f"/v2/appAvailabilities/{av_id}/territoryAvailabilities?limit=200")
+                  for ta in tas:
+                      tcode = ta["relationships"]["territory"]["data"]["id"]
+                      want = (tcode != "CHN")
+                      if ta["attributes"].get("available") != want:
+                          call("PATCH", f"/v1/territoryAvailabilities/{ta['id']}", {
+                              "data": {"type": "territoryAvailabilities", "id": ta["id"], "attributes": {"available": want}}
+                          }, allow_error=True, pause=0.05)
+                  print(f"  PATCHed existing availability {av_id} (CHN disabled)")
+          else:
+              print("  POST /v2/appAvailabilities: OK (174/175, CHN disabled)")
+
+          # 4. App Review Detail (copy contact server-side from Factum — NO PII printed!)
+          print("\n=== 4. APP REVIEW DETAIL ===")
+          f_vers, _ = get_all(f"/v1/apps/{factum_id}/appStoreVersions?filter[platform]=IOS&limit=5")
+          f_rd = call("GET", f"/v1/appStoreVersions/{f_vers[0]['id']}/appStoreReviewDetail", allow_error=True)
+          contact = {}
+          if "_error" not in f_rd and f_rd.get("data"):
+              fa = f_rd["data"]["attributes"]
+              for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail"):
+                  if fa.get(k):
+                      contact[k] = fa[k]
+          notes = (
+              "WildEar is a listening, quiz, and voice-collecting app with no account or sign-in required.\n\n"
+              "KEY NOTES FOR REVIEW:\n"
+              "- No microphone / no sound identification: WildEar never accesses the microphone and never records or identifies ambient sound. It plays curated field recordings streamed under CC0, CC BY, or public domain licences.\n"
+              "- Internet connection: Wildlife recordings and photos stream from iNaturalist (credited on every card and in Settings > Credits and licences). CC BY recordings are always free. Dreamland voices are built into the app.\n"
+              "- Background audio: Used solely so Radio and Sound Mixer keep playing when the screen is locked.\n"
+              "- Deep links: wildear://explore, wildear://habitats, wildear://radio, wildear://play, wildear://book.\n"
+              "- Privacy: No account, no developer server, no analytics, no ads, no tracking.\n"
+              "- Interface languages: 16 languages inside the app. Store descriptions for ar-SA, ru, vi, pl, tr, and pt-PT explicitly note the supported app interface languages.\n\n"
+              "IN-APP PURCHASES (one-time only, NO subscriptions, NO ads, NO random rewards):\n"
+              "Open Settings > Unlock World Pass (or tap any locked voice or 'Get more lanterns and hints' in Settings) to view the shop:\n"
+              "- Non-consumables (restorable via Settings > Restore purchases):\n"
+              "  com.mander.wildear.worldpass (World Pass — all locked CC0/PD voices)\n"
+              "  com.mander.wildear.continent.africa\n"
+              "  com.mander.wildear.continent.asia\n"
+              "  com.mander.wildear.continent.europe\n"
+              "  com.mander.wildear.continent.northamerica\n"
+              "  com.mander.wildear.continent.oceania\n"
+              "  com.mander.wildear.continent.southamerica\n"
+              "- Consumables (also earnable free by playing; never expire):\n"
+              "  com.mander.wildear.lantern5 (5 Fog Lanterns; 1 earned per 10 critters met)\n"
+              "  com.mander.wildear.hint10 (10 Quiz Hints; 1 earned per 5 right answers)\n"
+              "About 70% of each continent and every CC BY recording stay free forever."
+          )
+          ex_rd = call("GET", f"/v1/appStoreVersions/{ver_id}/appStoreReviewDetail", allow_error=True)
+          rd_attrs = {**contact, "demoAccountRequired": False, "notes": notes}
+          if "_error" not in ex_rd and ex_rd.get("data"):
+              call("PATCH", f"/v1/appStoreReviewDetails/{ex_rd['data']['id']}", {
+                  "data": {"type": "appStoreReviewDetails", "id": ex_rd["data"]["id"], "attributes": rd_attrs}
+              })
+              print(f"  PATCHed review detail (contact fields copied={len(contact)})")
+          else:
+              call("POST", "/v1/appStoreReviewDetails", {
+                  "data": {
+                      "type": "appStoreReviewDetails",
+                      "attributes": rd_attrs,
+                      "relationships": {"appStoreVersion": rel("appStoreVersions", ver_id)},
+                  }
+              })
+              print(f"  POSTed review detail (contact fields copied={len(contact)})")
+
+          # 5. ALL 27 LOCALES (appInfoLocalizations FIRST -> refresh appStoreVersionLocalizations!)
+          print("\n=== 5. ALL 27 LOCALES ===")
+          locale_sources = {}
+          for p in sorted((root / "fastlane/metadata").iterdir()):
+              if p.is_dir() and (p / "name.txt").is_file():
+                  locale_sources[p.name] = p
+          for p in sorted((root / "docs/aso/extra_metadata").iterdir()):
+              if p.is_dir() and (p / "name.txt").is_file():
+                  locale_sources[p.name] = p
+          print(f"Loaded {len(locale_sources)} locales: {sorted(locale_sources.keys())}")
+
+          ex_info_locs, _ = get_all(f"/v1/appInfos/{info_id}/appInfoLocalizations?limit=100")
+          info_by_loc = {l["attributes"]["locale"]: l for l in ex_info_locs}
+
+          for loc, folder in sorted(locale_sources.items()):
+              name = (folder / "name.txt").read_text(encoding="utf-8").strip()
+              subtitle = (folder / "subtitle.txt").read_text(encoding="utf-8").strip()
+              attrs = {"name": name, "subtitle": subtitle, "privacyPolicyUrl": "https://www.mander.tech/apps/wildear/privacy"}
+              if loc in info_by_loc:
+                  res = call("PATCH", f"/v1/appInfoLocalizations/{info_by_loc[loc]['id']}", {
+                      "data": {"type": "appInfoLocalizations", "id": info_by_loc[loc]["id"], "attributes": attrs}
+                  }, allow_error=True)
+              else:
+                  res = call("POST", "/v1/appInfoLocalizations", {
+                      "data": {
+                          "type": "appInfoLocalizations",
+                          "attributes": {"locale": loc, **attrs},
+                          "relationships": {"appInfo": rel("appInfos", info_id)},
+                      }
+                  }, allow_error=True)
+              if "_error" in res:
+                  print(f"  WARN appInfo {loc}: {res['_error'][:180]}")
+              else:
+                  print(f"  appInfo OK: {loc} ({name})")
+
+          # Refresh version localizations AFTER appInfoLocalizations!
+          ex_ver_locs, _ = get_all(f"/v1/appStoreVersions/{ver_id}/appStoreVersionLocalizations?limit=100")
+          ver_by_loc = {l["attributes"]["locale"]: l for l in ex_ver_locs}
+          for loc, folder in sorted(locale_sources.items()):
+              kw = (folder / "keywords.txt").read_text(encoding="utf-8").strip()
+              promo = (folder / "promotional_text.txt").read_text(encoding="utf-8").strip()
+              desc = (folder / "description.txt").read_text(encoding="utf-8").strip()
+              attrs = {
+                  "keywords": kw,
+                  "promotionalText": promo,
+                  "description": desc,
+                  "supportUrl": "https://www.mander.tech/apps/wildear/support",
+                  "marketingUrl": "https://www.mander.tech/apps/wildear",
+              }
+              if loc in ver_by_loc:
+                  res = call("PATCH", f"/v1/appStoreVersionLocalizations/{ver_by_loc[loc]['id']}", {
+                      "data": {"type": "appStoreVersionLocalizations", "id": ver_by_loc[loc]["id"], "attributes": attrs}
+                  }, allow_error=True)
+              else:
+                  res = call("POST", "/v1/appStoreVersionLocalizations", {
+                      "data": {
+                          "type": "appStoreVersionLocalizations",
+                          "attributes": {"locale": loc, **attrs},
+                          "relationships": {"appStoreVersion": rel("appStoreVersions", ver_id)},
+                      }
+                  }, allow_error=True)
+              if "_error" in res:
+                  print(f"  WARN verLoc {loc}: {res['_error'][:180]}")
+              else:
+                  print(f"  verLoc OK: {loc} (kw={len(kw.encode('utf-8'))}B/{len(kw)}c)")
+
+          # 6. ALL 9 ONE-TIME IAPs (localizations, 174/175 avail, T1/T2/T3 PPP pricing, promoted!)
+          print("\n=== 6. 9 ONE-TIME IAPs ===")
+          TIER2 = {"BRA","MEX","CHL","POL","CZE","HUN","GRC","PRT","ROU","MYS","THA","CHN","ZAF","SAU"}
+          TIER3 = {"IND","IDN","PHL","VNM","PAK","BGD","EGY","NGA","KEN","TUR","COL","PER","ARG"}
+
+          IAP_DEFS = [
+              ("com.mander.wildear.worldpass", "NON_CONSUMABLE", "World Pass", "6.99", "3.99", "1.99", "Unlocks all locked CC0/PD voices across every continent."),
+              ("com.mander.wildear.continent.africa", "NON_CONSUMABLE", "Africa Pack", "2.99", "1.79", "0.99", "Unlocks locked CC0/PD voices in Africa."),
+              ("com.mander.wildear.continent.asia", "NON_CONSUMABLE", "Asia Pack", "2.99", "1.79", "0.99", "Unlocks locked CC0/PD voices in Asia."),
+              ("com.mander.wildear.continent.europe", "NON_CONSUMABLE", "Europe Pack", "2.99", "1.79", "0.99", "Unlocks locked CC0/PD voices in Europe."),
+              ("com.mander.wildear.continent.northamerica", "NON_CONSUMABLE", "North America Pack", "2.99", "1.79", "0.99", "Unlocks locked CC0/PD voices in North America."),
+              ("com.mander.wildear.continent.oceania", "NON_CONSUMABLE", "Oceania Pack", "2.99", "1.79", "0.99", "Unlocks locked CC0/PD voices in Oceania."),
+              ("com.mander.wildear.continent.southamerica", "NON_CONSUMABLE", "South America Pack", "2.99", "1.79", "0.99", "Unlocks locked CC0/PD voices in South America."),
+              ("com.mander.wildear.lantern5", "CONSUMABLE", "5 Fog Lanterns", "0.99", "0.59", "0.29", "Consumable pack of 5 Fog Lanterns; also earnable by playing."),
+              ("com.mander.wildear.hint10", "CONSUMABLE", "10 Quiz Hints", "0.99", "0.59", "0.29", "Consumable pack of 10 Quiz Hints; also earnable by playing."),
+          ]
+
+          iap_locs = {}
+          for p in sorted((root / "docs/aso/iap").glob("*.json")):
+              iap_locs[p.stem] = json.loads(p.read_text(encoding="utf-8"))
+
+          ex_iaps, _ = get_all(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50")
+          iap_by_pid = {i["attributes"]["productId"]: i for i in ex_iaps}
+
+          for pid, kind, ref_name, t1, t2, t3, rev_note in IAP_DEFS:
+              if pid in iap_by_pid:
+                  iap_id = iap_by_pid[pid]["id"]
+                  print(f"IAP exists: {pid} -> {iap_id}")
+              else:
+                  res = call("POST", "/v2/inAppPurchases", {
+                      "data": {
+                          "type": "inAppPurchases",
+                          "attributes": {
+                              "name": ref_name,
+                              "productId": pid,
+                              "inAppPurchaseType": kind,
+                              "reviewNote": rev_note + " Open Settings in WildEar to view the shop.",
+                          },
+                          "relationships": {"app": rel("apps", app_id)},
+                      }
+                  })
+                  iap_id = res["data"]["id"]
+                  print(f"Created IAP: {pid} -> {iap_id}")
+
+              # Localizations (all 21 from docs/aso/iap/*.json)
+              cur_l, _ = get_all(f"/v2/inAppPurchases/{iap_id}/inAppPurchaseLocalizations?limit=100")
+              cur_l_map = {x["attributes"]["locale"]: x["id"] for x in cur_l}
+              for loc, data in sorted(iap_locs.items()):
+                  entry = data[pid]
+                  attrs = {"name": entry["name"], "description": entry["description"]}
+                  if loc in cur_l_map:
+                      call("PATCH", f"/v1/inAppPurchaseLocalizations/{cur_l_map[loc]}", {
+                          "data": {"type": "inAppPurchaseLocalizations", "id": cur_l_map[loc], "attributes": attrs}
+                      }, allow_error=True, pause=0.08)
+                  else:
+                      call("POST", "/v1/inAppPurchaseLocalizations", {
+                          "data": {
+                              "type": "inAppPurchaseLocalizations",
+                              "attributes": {"locale": loc, **attrs},
+                              "relationships": {"inAppPurchaseV2": rel("inAppPurchases", iap_id)},
+                          }
+                      }, allow_error=True, pause=0.08)
+              print(f"  Localized {pid} ({len(iap_locs)} locales)")
+
+              # Availability 174/175 (CHN disabled!)
+              call("POST", "/v1/inAppPurchaseAvailabilities", {
+                  "data": {
+                      "type": "inAppPurchaseAvailabilities",
+                      "attributes": {"availableInNewTerritories": False},
+                      "relationships": {
+                          "inAppPurchase": rel("inAppPurchases", iap_id),
+                          "availableTerritories": {"data": [rel("territories", t)["data"] for t in non_chn]},
+                      },
+                  }
+              }, allow_error=True)
+
+              # PPP Pricing (Tier 1 base equalization + Tier 2 & Tier 3 overrides via equalizations!)
+              usa_pts, _ = get_all(f"/v2/inAppPurchases/{iap_id}/pricePoints?filter[territory]=USA&limit=200")
+              def find_usa(val_str):
+                  want = Decimal(val_str)
+                  return min(usa_pts, key=lambda p: abs(Decimal(p["attributes"]["customerPrice"]) - want))
+              p1 = find_usa(t1)
+              p2 = find_usa(t2)
+              p3 = find_usa(t3)
+              eq2, _ = get_all(f"/v1/inAppPurchasePricePoints/{p2['id']}/equalizations?include=territory&limit=200")
+              eq3, _ = get_all(f"/v1/inAppPurchasePricePoints/{p3['id']}/equalizations?include=territory&limit=200")
+              eq2_map = {x["relationships"]["territory"]["data"]["id"]: x for x in eq2}
+              eq3_map = {x["relationships"]["territory"]["data"]["id"]: x for x in eq3}
+
+              chosen = [p1]
+              for t in terr_ids:
+                  if t == "USA":
+                      continue
+                  if t in TIER2 and t in eq2_map:
+                      chosen.append(eq2_map[t])
+                  elif t in TIER3 and t in eq3_map:
+                      chosen.append(eq3_map[t])
+
+              included = [
+                  {
+                      "type": "inAppPurchasePrices",
+                      "id": "$" + "{" + f"pp{idx}" + "}",
+                      "attributes": {"startDate": None},
+                      "relationships": {
+                          "inAppPurchaseV2": rel("inAppPurchases", iap_id),
+                          "inAppPurchasePricePoint": rel("inAppPurchasePricePoints", pt["id"]),
+                      },
+                  }
+                  for idx, pt in enumerate(chosen)
+              ]
+              pr = call("POST", "/v1/inAppPurchasePriceSchedules", {
+                  "data": {
+                      "type": "inAppPurchasePriceSchedules",
+                      "relationships": {
+                          "inAppPurchase": rel("inAppPurchases", iap_id),
+                          "baseTerritory": rel("territories", "USA"),
+                          "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": x["id"]} for x in included]},
+                      },
+                  },
+                  "included": included,
+              }, allow_error=True)
+              print(f"  Pricing {pid}: T1=${p1['attributes']['customerPrice']} (T2/T3 overrides={len(chosen)-1}) -> {'OK' if '_error' not in pr else pr['_error'][:160]}")
+
+              # Promoted Purchase (for product page search card real estate!)
+              call("POST", "/v1/promotedPurchases", {
+                  "data": {
+                      "type": "promotedPurchases",
+                      "attributes": {"visibleForAllUsers": True, "enabled": True},
+                      "relationships": {
+                          "app": rel("apps", app_id),
+                          "inAppPurchaseV2": rel("inAppPurchases", iap_id),
+                      },
+                  }
+              }, allow_error=True)
+
+          # 7. 3 Organic CPPs (draft versions; keywords assigned post-approval!)
+          print("\n=== 7. 3 CUSTOM PRODUCT PAGES ===")
+          CPP_DEFS = [
+              ("Quiz and collecting", "wildear://play", "Listen closely, guess who is calling, and fill your Sound Book across every continent. No ads, no subscription."),
+              ("Birds", "wildear://habitats", "Explore real songbird, owl, cardinal, and woodpecker recordings from every continent on a living 3D globe."),
+              ("Cozy nature", "wildear://radio", "Tune into dawn and night nature radio, layer your own wildlife soundscapes, and unwind with sleep timers."),
+          ]
+          ex_cpps, _ = get_all(f"/v1/apps/{app_id}/appCustomProductPages?limit=50")
+          cpp_by_name = {c["attributes"]["name"]: c["id"] for c in ex_cpps}
+          for cname, deeplink, promo in CPP_DEFS:
+              if cname in cpp_by_name:
+                  print(f"CPP exists: {cname} -> {cpp_by_name[cname]}")
+                  continue
+              res = call("POST", "/v1/appCustomProductPages", {
+                  "data": {
+                      "type": "appCustomProductPages",
+                      "attributes": {"name": cname},
+                      "relationships": {
+                          "app": rel("apps", app_id),
+                          "appCustomProductPageVersions": {"data": [{"type": "appCustomProductPageVersions", "id": "$" + "{v1}"}]},
+                      },
+                  },
+                  "included": [
+                      {
+                          "type": "appCustomProductPageVersions",
+                          "id": "$" + "{v1}",
+                          "attributes": {"deepLink": deeplink},
+                          "relationships": {
+                              "appCustomProductPageLocalizations": {"data": [{"type": "appCustomProductPageLocalizations", "id": "$" + "{l1}"}]},
+                          },
+                      },
+                      {
+                          "type": "appCustomProductPageLocalizations",
+                          "id": "$" + "{l1}",
+                          "attributes": {"locale": "en-US", "promotionalText": promo},
+                      },
+                  ],
+              }, allow_error=True)
+              if "_error" in res:
+                  print(f"  WARN CPP {cname}: {res['_error'][:220]}")
+              else:
+                  print(f"  Created CPP: {cname} -> {res['data']['id']} ({deeplink})")
+
+          # 8. 1 Draft In-App Event (Dawn Chorus Week — NOT submitted!)
+          print("\n=== 8. IN-APP EVENT DRAFT ===")
+          ex_evts, _ = get_all(f"/v1/apps/{app_id}/appEvents?limit=20")
+          evt_by_ref = {e["attributes"]["referenceName"]: e["id"] for e in ex_evts}
+          if "Dawn Chorus Week" in evt_by_ref:
+              print(f"IAE draft exists: {evt_by_ref['Dawn Chorus Week']}")
+          else:
+              res = call("POST", "/v1/appEvents", {
+                  "data": {
+                      "type": "appEvents",
+                      "attributes": {
+                          "referenceName": "Dawn Chorus Week",
+                          "badge": "SPECIAL_EVENT",
+                          "deepLink": "wildear://radio",
+                          "purchaseRequirement": "NO_COST_ASSOCIATED",
+                          "priority": "HIGH",
+                          "purpose": "APPROPRIATE_FOR_ALL_USERS",
+                          "territorySchedules": [{
+                              "territories": non_chn,
+                              "publishStart": "2027-01-10T08:00:00Z",
+                              "eventStart": "2027-01-12T08:00:00Z",
+                              "eventEnd": "2027-01-19T08:00:00Z",
+                          }],
+                      },
+                      "relationships": {"app": rel("apps", app_id)},
+                  }
+              }, allow_error=True)
+              if "_error" in res:
+                  print(f"  WARN IAE create: {res['_error'][:250]}")
+              else:
+                  eid = res["data"]["id"]
+                  call("POST", "/v1/appEventLocalizations", {
+                      "data": {
+                          "type": "appEventLocalizations",
+                          "attributes": {
+                              "locale": "en-US",
+                              "name": "Dawn Chorus Week",
+                              "shortDescription": "Wake up with birds from every continent",
+                              "longDescription": "Tune the radio to dawn, collect early singers and fill your Sound Book before the week ends.",
+                          },
+                          "relationships": {"appEvent": rel("appEvents", eid)},
+                      }
+                  }, allow_error=True)
+                  print(f"  Created IAE draft: Dawn Chorus Week -> {eid} (kept in Drafts)")
+
+          print("\n=== DONE ===")
+          PY
