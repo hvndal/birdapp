@@ -253,5 +253,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screens-${{ matrix.group }}
+          # A rerun of this job replaces what its earlier attempt uploaded.
+          overwrite: true
           path: screens
           if-no-files-found: ignore
