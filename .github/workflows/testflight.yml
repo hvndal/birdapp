@@ -1,6 +1,11 @@
 name: TestFlight
 
 on:
+  push:
+    branches:
+      - claude/vigilant-goldberg-ehnyz7
+    paths:
+      - .github/workflows/testflight.yml
   workflow_dispatch:
     inputs:
       runner:
@@ -14,7 +19,7 @@ permissions:
 
 jobs:
   upload:
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
