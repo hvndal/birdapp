@@ -1,0 +1,237 @@
+name: ASC WildEar Fix Headers & Place
+
+# Keeps all 21 healthy WildEar Search assets intact.
+# Deletes the 21 failed WildEar Header items, re-uploads them with sRGB ICC profile copied from search.jpg
+# (testing 3840x1646 first on en-US and falling back to 5244x2950 universal if Apple rejects 3840x1646),
+# prints full image attributes JSON, and places all 21 Headers + 21 Search Results via API.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/vigilant-goldberg-ehnyz7
+    paths:
+      - .github/workflows/asc-wildear-fix-headers.yml
+
+concurrency:
+  group: wildear-asc-headers
+  cancel-in-progress: false
+
+jobs:
+  fix-headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: "6853152322"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt==2.* cryptography Pillow==11.*
+      - name: Re-upload 21 Header assets with sRGB ICC & place all 42 creative assets
+        run: |
+          python3 - <<'PY'
+          import base64, io, json, os, re, time, urllib.error, urllib.request
+          from pathlib import Path
+          from PIL import Image
+          import jwt
+
+          raw = os.environ["ASC_KEY_P8"].strip()
+          pem = raw.replace("\\n", "\n") if "BEGIN" in raw else base64.b64decode(re.sub(r"\s+", "", raw)).decode("utf-8")
+
+          tok_cache = [None, 0]
+          def token():
+              now = int(time.time())
+              if now > tok_cache[1] - 60:
+                  tok_cache[1] = now + 900
+                  tok_cache[0] = jwt.encode(
+                      {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": tok_cache[1], "aud": "appstoreconnect-v1"},
+                      pem, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
+                  )
+              return tok_cache[0]
+
+          API = "https://api.appstoreconnect.apple.com"
+          def call(method, path, body=None, allow_error=False, pause=0.12):
+              url = path if path.startswith("http") else API + path
+              for attempt in range(6):
+                  if method in ("POST", "PATCH", "DELETE"):
+                      time.sleep(pause)
+                  req = urllib.request.Request(
+                      url, method=method,
+                      data=json.dumps(body).encode() if body is not None else None,
+                      headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
+                  )
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          raw_r = r.read()
+                          return json.loads(raw_r) if raw_r else {}
+                  except urllib.error.HTTPError as e:
+                      msg = e.read().decode("utf-8", "ignore")
+                      if e.code == 429 and attempt < 5:
+                          ra = e.headers.get("Retry-After")
+                          time.sleep(int(ra) if ra and ra.isdigit() else 5 * (attempt + 1))
+                          continue
+                      if allow_error:
+                          return {"_error": f"HTTP {e.code} {msg}", "_code": e.code}
+                      raise RuntimeError(f"{method} {path}: HTTP {e.code} {msg}")
+
+          def get_all(path):
+              out = []
+              url = path
+              while url:
+                  page = call("GET", url, pause=0.0)
+                  out += page.get("data", [])
+                  url = page.get("links", {}).get("next")
+              return out
+
+          def upload_ops(ops, data_bytes):
+              for op in ops:
+                  headers = {h["name"]: h["value"] for h in op["requestHeaders"]}
+                  chunk = data_bytes[op["offset"]:op["offset"] + op["length"]]
+                  req = urllib.request.Request(op["url"], data=chunk, method=op["method"], headers=headers)
+                  with urllib.request.urlopen(req, timeout=180):
+                      pass
+
+          app_id = os.environ["APP_ID"]
+          lib_id = call("GET", f"/v1/apps/{app_id}/assetLibrary")["data"]["id"]
+          imgs = get_all(f"/v1/appAssetLibraries/{lib_id}/images?limit=200")
+          print(f"Total existing images: {len(imgs)}")
+
+          # Print full sample JSON for one healthy Search image and one failed Header image
+          s_sample = next((x for x in imgs if "Search en-US" in (x["attributes"].get("referenceName") or "")), None)
+          h_sample = next((x for x in imgs if "Header en-US" in (x["attributes"].get("referenceName") or "")), None)
+          print("SAMPLE Search attrs:", json.dumps(s_sample["attributes"]) if s_sample else None)
+          print("SAMPLE Header attrs:", json.dumps(h_sample["attributes"]) if h_sample else None)
+
+          # Delete all 21 WildEar Header items (keep all 21 healthy WildEar Search items!)
+          deleted = 0
+          search_by_loc = {}
+          for im in imgs:
+              rn = im["attributes"].get("referenceName") or ""
+              if rn.startswith("WildEar Header "):
+                  r = call("DELETE", f"/v1/appAssetLibraryImages/{im['id']}", allow_error=True, pause=0.08)
+                  if "_error" not in r:
+                      deleted += 1
+              elif rn.startswith("WildEar Search "):
+                  loc = rn.replace("WildEar Search ", "")
+                  search_by_loc[loc] = im["id"]
+          print(f"Deleted {deleted} old Headers; kept {len(search_by_loc)} Search items")
+
+          # Grab exact sRGB ICC profile from search.jpg (which Apple accepted 21/21!)
+          creative_dir = Path("docs/aso/creative")
+          icc = Image.open(creative_dir / "en-US/search.jpg").info.get("icc_profile")
+          print(f"Copied ICC profile: {len(icc) if icc else 0} bytes")
+
+          def encode_jpg(path, quality=92):
+              im = Image.open(path).convert("RGB")
+              buf = io.BytesIO()
+              kwargs = {"format": "JPEG", "quality": quality, "optimize": True, "subsampling": 0}
+              if icc:
+                  kwargs["icc_profile"] = icc
+              im.save(buf, **kwargs)
+              return buf.getvalue(), im.size
+
+          def upload_hdr(fname, ref_name, b):
+              cr = call("POST", "/v1/appAssetLibraryImages", {
+                  "data": {
+                      "type": "appAssetLibraryImages",
+                      "attributes": {"fileName": fname, "fileSize": len(b), "referenceName": ref_name, "category": "CREATIVE_ASSETS"},
+                      "relationships": {"assetLibrary": {"data": {"type": "appAssetLibraries", "id": lib_id}}},
+                  }
+              })
+              iid = cr["data"]["id"]
+              upload_ops(cr["data"]["attributes"]["uploadOperations"], b)
+              dr = call("PATCH", f"/v1/appAssetLibraryImages/{iid}", {
+                  "data": {"type": "appAssetLibraryImages", "id": iid, "attributes": {"uploaded": True}}
+              })
+              return iid
+
+          # Test en-US 3840x1646 first (with ICC + 4:4:4 chroma) vs universal 5244x2950
+          use_universal = False
+          b_test, sz_test = encode_jpg(creative_dir / "en-US/header.png")
+          test_id = upload_hdr("wildear_en-US_header_21x9.jpg", "WildEar Header en-US", b_test)
+          time.sleep(15)
+          chk = call("GET", f"/v1/appAssetLibraryImages/{test_id}")["data"]["attributes"]
+          print("TEST en-US 3840x1646 after 15s:", json.dumps(chk))
+          if str(chk.get("assetState", "")).upper().find("FAIL") >= 0 or str(chk.get("state", "")).upper().find("FAIL") >= 0 or chk.get("processingErrors") or chk.get("uploadErrors"):
+              print("3840x1646 FAILED — switching to 5244x2950 universal.png!")
+              call("DELETE", f"/v1/appAssetLibraryImages/{test_id}", allow_error=True)
+              use_universal = True
+              b_uni, sz_uni = encode_jpg(creative_dir / "en-US/universal.png", quality=92)
+              test_id = upload_hdr("wildear_en-US_header_16x9.jpg", "WildEar Header en-US", b_uni)
+              time.sleep(15)
+              chk2 = call("GET", f"/v1/appAssetLibraryImages/{test_id}")["data"]["attributes"]
+              print("TEST en-US universal 5244x2950 after 15s:", json.dumps(chk2))
+
+          header_by_loc = {"en-US": test_id}
+          for loc_dir in sorted(p for p in creative_dir.iterdir() if p.is_dir() and p.name != "art"):
+              loc = loc_dir.name
+              if loc == "en-US":
+                  continue
+              src = loc_dir / ("universal.png" if use_universal else "header.png")
+              fname = f"wildear_{loc}_header_{'16x9' if use_universal else '21x9'}.jpg"
+              b, sz = encode_jpg(src, quality=92)
+              iid = upload_hdr(fname, f"WildEar Header {loc}", b)
+              header_by_loc[loc] = iid
+              print(f"  UPLOADED Header {loc} ({sz[0]}x{sz[1]}, {len(b)//1024}KB) -> {iid}")
+
+          # Wait briefly then attempt placements for ALL 21 Headers + 21 Search Results
+          time.sleep(10)
+          ref = call("GET", "/v1/appAssetLibraryRefData", allow_error=True)
+          def find_group(obj, target_type):
+              if isinstance(obj, dict):
+                  pt = obj.get("placementType") or obj.get("type")
+                  if pt == target_type and obj.get("placementGroup"): return obj["placementGroup"]
+                  if pt == target_type and obj.get("placementGroups"):
+                      gs = obj["placementGroups"]
+                      return gs[0].get("id") if isinstance(gs[0], dict) else gs[0]
+                  for v in obj.values():
+                      g = find_group(v, target_type)
+                      if g: return g
+              elif isinstance(obj, list):
+                  for x in obj:
+                      g = find_group(x, target_type)
+                      if g: return g
+              return None
+          h_grp = find_group(ref, "PRODUCT_PAGE_HEADER_ASSET") or "DEFAULT_PROFILE"
+          s_grp = find_group(ref, "APP_STORE_SEARCH_RESULTS_ASSET") or "DEFAULT_PROFILE"
+
+          vers = get_all(f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=5")
+          ver_id = next(v for v in vers if v["attributes"]["versionString"] == "1.0")["id"]
+          ver_locs = {l["attributes"]["locale"]: l["id"] for l in get_all(f"/v1/appStoreVersions/{ver_id}/appStoreVersionLocalizations?limit=100")}
+
+          ph, ps = 0, 0
+          first_he, first_se = None, None
+          for loc, iid in sorted(header_by_loc.items()):
+              if loc not in ver_locs: continue
+              r = call("POST", "/v1/appAssetLibraryPlacements", {
+                  "data": {
+                      "type": "appAssetLibraryPlacements",
+                      "attributes": {"placementType": "PRODUCT_PAGE_HEADER_ASSET", "placementGroup": h_grp},
+                      "relationships": {
+                          "image": {"data": {"type": "appAssetLibraryImages", "id": iid}},
+                          "appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": ver_locs[loc]}},
+                      },
+                  }
+              }, allow_error=True, pause=0.08)
+              if "_error" not in r: ph += 1
+              elif not first_he: first_he = f"{loc}: {r['_error'][:220]}"
+          for loc, iid in sorted(search_by_loc.items()):
+              if loc not in ver_locs: continue
+              r = call("POST", "/v1/appAssetLibraryPlacements", {
+                  "data": {
+                      "type": "appAssetLibraryPlacements",
+                      "attributes": {"placementType": "APP_STORE_SEARCH_RESULTS_ASSET", "placementGroup": s_grp},
+                      "relationships": {
+                          "image": {"data": {"type": "appAssetLibraryImages", "id": iid}},
+                          "appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": ver_locs[loc]}},
+                      },
+                  }
+              }, allow_error=True, pause=0.08)
+              if "_error" not in r: ps += 1
+              elif not first_se: first_se = f"{loc}: {r['_error'][:220]}"
+          print(f"PLACEMENTS -> header={ph}/21 search={ps}/21 (used_universal={use_universal})")
+          if first_he: print("First header placement err:", first_he)
+          if first_se: print("First search placement err:", first_se)
+          PY
