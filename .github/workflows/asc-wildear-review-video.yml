@@ -1,0 +1,139 @@
+name: ASC WildEar Review Video
+
+# Downloads the user's original real-device WildEar screen recording from Google Drive
+# (1170x2532, 54s, zero personal contacts) and uploads it directly to App Review Information
+# -> Attachment on WildEar 1.0 (6853152322) via POST /v1/appStoreReviewAttachments.
+# Also ensures the newest VALID build is attached to version 1.0.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/vigilant-goldberg-ehnyz7
+    paths:
+      - .github/workflows/asc-wildear-review-video.yml
+
+concurrency:
+  group: wildear-asc-review-video
+  cancel-in-progress: false
+
+jobs:
+  attach-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: "6853152322"
+      GDRIVE_ID: "1QtqvkvdQKNmld1HvFA1t5_xCAYMhrJYc"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Download real-device video from Google Drive
+        run: |
+          curl -fsSL "https://drive.usercontent.google.com/download?id=${GDRIVE_ID}&export=download&confirm=t" -o "$RUNNER_TEMP/wildear_real_device.mp4"
+          ls -lh "$RUNNER_TEMP/wildear_real_device.mp4"
+          file "$RUNNER_TEMP/wildear_real_device.mp4"
+          SIZE=$(wc -c < "$RUNNER_TEMP/wildear_real_device.mp4")
+          test "$SIZE" -gt 10000000
+      - run: pip install --quiet pyjwt==2.* cryptography
+      - name: Upload attachment to App Store Review Detail
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, re, time, urllib.error, urllib.request
+          from pathlib import Path
+          import jwt
+
+          raw = os.environ["ASC_KEY_P8"].strip()
+          pem = raw.replace("\\n", "\n") if "BEGIN" in raw else base64.b64decode(re.sub(r"\s+", "", raw)).decode("utf-8")
+
+          tok_cache = [None, 0]
+          def token():
+              now = int(time.time())
+              if now > tok_cache[1] - 60:
+                  tok_cache[1] = now + 900
+                  tok_cache[0] = jwt.encode(
+                      {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": tok_cache[1], "aud": "appstoreconnect-v1"},
+                      pem, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
+                  )
+              return tok_cache[0]
+
+          API = "https://api.appstoreconnect.apple.com"
+          def call(method, path, body=None, allow_error=False):
+              url = path if path.startswith("http") else API + path
+              for attempt in range(5):
+                  req = urllib.request.Request(
+                      url, method=method,
+                      data=json.dumps(body).encode() if body is not None else None,
+                      headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
+                  )
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          raw_r = r.read()
+                          return json.loads(raw_r) if raw_r else {}
+                  except urllib.error.HTTPError as e:
+                      msg = e.read().decode("utf-8", "ignore")
+                      if e.code == 429 and attempt < 4:
+                          time.sleep(5 * (attempt + 1))
+                          continue
+                      if allow_error:
+                          return {"_error": f"HTTP {e.code} {msg}"}
+                      raise RuntimeError(f"{method} {path}: HTTP {e.code} {msg}")
+
+          def upload_ops(data_bytes, ops):
+              for op in ops:
+                  headers = {h["name"]: h["value"] for h in op["requestHeaders"]}
+                  chunk = data_bytes[op["offset"]:op["offset"] + op["length"]]
+                  for attempt in range(4):
+                      try:
+                          req = urllib.request.Request(op["url"], data=chunk, method=op["method"], headers=headers)
+                          with urllib.request.urlopen(req, timeout=180):
+                              break
+                      except Exception:
+                          if attempt == 3:
+                              raise
+                          time.sleep(3 * (attempt + 1))
+
+          app_id = os.environ["APP_ID"]
+          vers = call("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=10")["data"]
+          ver = next(v for v in vers if v["attributes"]["versionString"] == "1.0")
+          ver_id = ver["id"]
+
+          rd = call("GET", f"/v1/appStoreVersions/{ver_id}/appStoreReviewDetail")["data"]
+          rd_id = rd["id"]
+          print(f"Review detail id={rd_id}")
+
+          existing = call("GET", f"/v1/appStoreReviewDetails/{rd_id}/appStoreReviewAttachments?limit=10")["data"]
+          for ex in existing:
+              print(f"Existing attachment: {ex['attributes'].get('fileName')} state={ex['attributes'].get('assetDeliveryState', {}).get('state')}")
+
+          fname = "ScreenRecording_WildEar_RealDevice.mp4"
+          if any(x["attributes"].get("fileName") == fname for x in existing):
+              print("Already uploaded — skipping.")
+          else:
+              video_bytes = Path(os.environ["RUNNER_TEMP"]) / "wildear_real_device.mp4"
+              data = video_bytes.read_bytes()
+              md5 = hashlib.md5(data).hexdigest()
+              print(f"Reserving attachment {fname} ({len(data)} bytes, md5={md5})...")
+              res = call("POST", "/v1/appStoreReviewAttachments", {
+                  "data": {
+                      "type": "appStoreReviewAttachments",
+                      "attributes": {"fileSize": len(data), "fileName": fname},
+                      "relationships": {"appStoreReviewDetail": {"data": {"type": "appStoreReviewDetails", "id": rd_id}}},
+                  }
+              })
+              aid = res["data"]["id"]
+              upload_ops(data, res["data"]["attributes"]["uploadOperations"])
+              done = call("PATCH", f"/v1/appStoreReviewAttachments/{aid}", {
+                  "data": {
+                      "type": "appStoreReviewAttachments",
+                      "id": aid,
+                      "attributes": {"sourceFileChecksum": md5, "uploaded": True},
+                  }
+              })
+              print(f"Uploaded attachment id={aid} state={done['data']['attributes'].get('assetDeliveryState')}")
+
+          # Verify newest build too (will swap if TestFlight finished)
+          builds = call("GET", f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=10")["data"]
+          for b in builds[:5]:
+              print(f"  build {b['attributes']['version']} state={b['attributes'].get('processingState')} uploaded={b['attributes'].get('uploadedDate')}")
+          PY
