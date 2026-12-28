@@ -75,6 +75,12 @@ struct RootView: View {
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.3), value: celebrating?.id)
         .unlockMoment()
+        .onOpenURL { url in
+            // The tab names match the link names.
+            if let link = DeepLink(url: url), let tab = AppTab(rawValue: link.rawValue) {
+                tabSelection.wrappedValue = tab
+            }
+        }
         .alert(L("shell.alert.title"), isPresented: isShowingMessage, presenting: purchases.messageKey) { _ in
             Button(L("shell.alert.ok"), role: .cancel) {}
         } message: { key in

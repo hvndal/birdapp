@@ -30,6 +30,10 @@ targets:
         # Radio and mixer keep playing with the screen off.
         UIBackgroundModes: [audio]
         ITSAppUsesNonExemptEncryption: false
+        # wildear://radio and friends open a tab (see App/Core/DeepLink.swift).
+        CFBundleURLTypes:
+          - CFBundleURLName: com.mander.wildear
+            CFBundleURLSchemes: [wildear]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mander.wildear

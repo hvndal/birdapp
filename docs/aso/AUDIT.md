@@ -17,6 +17,9 @@ product pages apply. One-time purchases.
 | Rating request only after a real win, once per version | Added today (`App/Core/ReviewPrompt.swift`) |
 | "Rate WildEar" button in Settings | Added today, hidden until `AppStoreID` is set in `project.yml` |
 | No paywall in the first run | Onboarding has none |
+| Real screenshots, 21 locales | `fastlane/screenshots`: real screens, headline on top, a real bird first |
+| Headlines on the first three screenshots | At least 5% of image height, echoing the listing's search words. Enforced by `docs/aso/creative/shots.js` |
+| Links into the app | `wildear://explore`, `habitats`, `radio`, `play`, `book` (`App/Core/DeepLink.swift`) |
 | Search-result and header artwork, 21 locales | `docs/aso/creative` |
 | In-app purchase names in all locales | `docs/aso/iap` |
 
@@ -25,8 +28,7 @@ product pages apply. One-time purchases.
 | Gap | Why it matters | Who |
 |---|---|---|
 | Keywords never checked for popularity or competition | The template says not to rely on a language model for this. These were written by one | Owner, with an ASO tool |
-| No real screenshots | Captions exist, images do not. They should show the real screens large, headline on top, never the welcome screen first | After the app runs on a phone |
-| Search artwork is illustrated, not the real interface | The playbook favours real UI | Test both once screenshots exist |
+| Search artwork is illustrated, not the real interface | The playbook favours real UI | Test it against the screenshots after launch |
 | No PT-PT, PL or TR listing or translation | Listed in the template | Decide, then translate |
 | US overflow locales AR, RU, VI unused | Extra keyword room | Decide whether to add listings for languages the app does not speak |
 | Custom product pages | Draft below | App Store Connect |
@@ -47,7 +49,7 @@ Keywords must come from the keyword field only. Check them against the live fiel
 
 ## Draft in-app event
 
-Needs a way into that screen from a link, which the app does not have yet.
+Deep link: `wildear://radio`.
 
 - Name (30): `Dawn Chorus Week`
 - Short (50): `Wake up with birds from every continent`

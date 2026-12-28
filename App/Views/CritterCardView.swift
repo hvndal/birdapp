@@ -84,9 +84,6 @@ struct CritterCardView: View {
         VStack(spacing: 14) {
             portrait
                 .spotlight(radius: 18)
-            if isMet, let photo = item.photo {
-                photoCredit(photo)
-            }
             details
             facts
             if isLocked {
@@ -96,6 +93,9 @@ struct CritterCardView: View {
             }
             hint
             Divider()
+            if isMet, let photo = item.photo {
+                photoCredit(photo)
+            }
             attribution
         }
         .padding(18)
