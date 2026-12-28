@@ -26,8 +26,8 @@ function html(locale, caption, screen, note) {
   body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#f7efdf}
   header{position:absolute;left:70px;top:30px;width:${W - 140}px;height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   h1{font:${native ? 900 : 400} ${TOP}px/1.14 ${head};color:#2f2648;text-wrap:balance;max-width:100%;
-     word-break:${locale === 'ko' ? 'keep-all' : locale === 'ja' ? 'auto-phrase' : 'normal'}}
-  .note{margin-top:14px;font:${native ? 700 : 400} 40px/1.2 ${head};color:#6b6185}
+     word-break:${locale === 'ko' || locale.startsWith('zh') ? 'keep-all' : locale === 'ja' ? 'auto-phrase' : 'normal'}}
+  .note{margin-top:28px;font:${native ? 700 : 400} 40px/1.2 ${head};color:#6b6185}
   .phone{position:absolute;left:143px;top:600px;width:920px;padding:16px;border-radius:132px;background:#221c35;box-shadow:0 30px 80px #3b2f5c38}
   .phone img{display:block;width:100%;border-radius:116px}
   </style><body><header><h1>${caption}</h1>${note ? `<p class="note">${note}</p>` : ''}</header><div class="phone"><img src="${screen}"></div></body></html>`;
