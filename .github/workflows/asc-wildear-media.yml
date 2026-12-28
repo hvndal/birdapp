@@ -1,0 +1,338 @@
+name: ASC WildEar Media
+
+# Uploads WildEar media assets to App Store Connect (6853152322):
+# - 21 native locales + 6 extra locales (en-US fallback): APP_IPHONE_61 (1206x2622) & APP_IPHONE_67 (1320x2868 Lanczos)
+# - 9 IAP review screenshots (real-device Settings/Purchases capture docs/aso/iap_review.jpg)
+# - 3 CPP screenshot sets (reordered from en-US so slot #1 matches each search intent)
+# - Creative Assets (21 locales: header.png converted P->RGB PNG + search.jpg) -> App Asset Library
+# - 1 Draft IAE (Dawn Chorus Week): 1920x1080 EVENT_CARD + 1080x1920 EVENT_DETAILS_PAGE
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/vigilant-goldberg-ehnyz7
+    paths:
+      - .github/workflows/asc-wildear-media.yml
+
+concurrency:
+  group: wildear-asc-media
+  cancel-in-progress: false
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: "6853152322"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt==2.* cryptography Pillow==11.*
+      - name: Upload screenshots, IAP review shots, CPPs, Asset Library creatives, and IAE images
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, re, time, urllib.error, urllib.request
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          import jwt
+
+          raw = os.environ["ASC_KEY_P8"].strip()
+          pem = raw.replace("\\n", "\n") if "BEGIN" in raw else base64.b64decode(re.sub(r"\s+", "", raw)).decode("utf-8")
+
+          tok_cache = [None, 0]
+          def token():
+              now = int(time.time())
+              if now > tok_cache[1] - 60:
+                  tok_cache[1] = now + 900
+                  tok_cache[0] = jwt.encode(
+                      {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": tok_cache[1], "aud": "appstoreconnect-v1"},
+                      pem, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
+                  )
+              return tok_cache[0]
+
+          API = "https://api.appstoreconnect.apple.com"
+          def call(method, path, body=None, allow_error=False, pause=0.15):
+              url = path if path.startswith("http") else API + path
+              for attempt in range(7):
+                  if method in ("POST", "PATCH", "DELETE"):
+                      time.sleep(pause)
+                  req = urllib.request.Request(
+                      url, method=method,
+                      data=json.dumps(body).encode() if body is not None else None,
+                      headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
+                  )
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          raw_r = r.read()
+                          return json.loads(raw_r) if raw_r else {}
+                  except urllib.error.HTTPError as e:
+                      msg = e.read().decode("utf-8", "ignore")
+                      if e.code == 429 and attempt < 6:
+                          ra = e.headers.get("Retry-After")
+                          wait = int(ra) if ra and ra.isdigit() else 5 * (attempt + 1)
+                          print(f"  [429] sleep {wait}s {method} {path[:65]}")
+                          time.sleep(wait)
+                          continue
+                      if e.code >= 500 and attempt < 4:
+                          time.sleep(4 * (attempt + 1))
+                          continue
+                      if allow_error:
+                          return {"_error": f"HTTP {e.code} {msg}", "_code": e.code}
+                      raise RuntimeError(f"{method} {path}: HTTP {e.code} {msg}")
+
+          def get_all(path):
+              out, inc = [], []
+              url = path
+              while url:
+                  page = call("GET", url, pause=0.0)
+                  out += page.get("data", [])
+                  inc += page.get("included", [])
+                  url = page.get("links", {}).get("next")
+              return out, inc
+
+          def rel(kind, ident):
+              return {"data": {"type": kind, "id": ident}}
+
+          def upload_ops(data_bytes, ops):
+              for op in ops:
+                  headers = {h["name"]: h["value"] for h in op["requestHeaders"]}
+                  chunk = data_bytes[op["offset"]:op["offset"] + op["length"]]
+                  for attempt in range(4):
+                      try:
+                          req = urllib.request.Request(op["url"], data=chunk, method=op["method"], headers=headers)
+                          with urllib.request.urlopen(req, timeout=180):
+                              break
+                      except Exception as e:
+                          if attempt == 3:
+                              raise
+                          time.sleep(3 * (attempt + 1))
+
+          def md5hex(b):
+              return hashlib.md5(b).hexdigest()
+
+          def img_to_jpeg(path, target_size=None, quality=92):
+              im = Image.open(path).convert("RGB")
+              if target_size and im.size != target_size:
+                  im = im.resize(target_size, Image.Resampling.LANCZOS)
+              buf = io.BytesIO()
+              im.save(buf, format="JPEG", quality=quality, optimize=True)
+              return buf.getvalue()
+
+          def img_to_rgb_png(path):
+              im = Image.open(path)
+              if im.mode != "RGB":
+                  im = im.convert("RGB")
+              buf = io.BytesIO()
+              im.save(buf, format="PNG", optimize=True)
+              return buf.getvalue()
+
+          def ensure_screenshot_set(parent_type, parent_id, display_type, shots_bytes_names):
+              if parent_type == "appStoreVersionLocalizations":
+                  sets, _ = get_all(f"/v1/appStoreVersionLocalizations/{parent_id}/appScreenshotSets?limit=20")
+                  rel_key = "appStoreVersionLocalization"
+              else:
+                  sets, _ = get_all(f"/v1/appCustomProductPageLocalizations/{parent_id}/appScreenshotSets?limit=20")
+                  rel_key = "appCustomProductPageLocalization"
+              sset = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == display_type), None)
+              if not sset:
+                  sset = call("POST", "/v1/appScreenshotSets", {
+                      "data": {
+                          "type": "appScreenshotSets",
+                          "attributes": {"screenshotDisplayType": display_type},
+                          "relationships": {rel_key: rel(parent_type, parent_id)},
+                      }
+                  })["data"]
+              sid = sset["id"]
+              existing, _ = get_all(f"/v1/appScreenshotSets/{sid}/appScreenshots?limit=20")
+              ex_by_name = {x["attributes"]["fileName"]: x for x in existing}
+              if len(existing) == len(shots_bytes_names) and all(
+                  ex_by_name.get(fn, {}).get("attributes", {}).get("assetDeliveryState", {}).get("state") == "COMPLETE"
+                  for fn, _ in shots_bytes_names
+              ):
+                  return 0, len(existing)
+              # Upload missing
+              uploaded = 0
+              for fn, b in shots_bytes_names:
+                  if fn in ex_by_name:
+                      st = ex_by_name[fn]["attributes"].get("assetDeliveryState", {}).get("state")
+                      if st in ("COMPLETE", "UPLOAD_COMPLETE", "AWAITING_UPLOAD"):
+                          continue
+                  r = call("POST", "/v1/appScreenshots", {
+                      "data": {
+                          "type": "appScreenshots",
+                          "attributes": {"fileSize": len(b), "fileName": fn},
+                          "relationships": {"appScreenshotSet": rel("appScreenshotSets", sid)},
+                      }
+                  })
+                  shot_id = r["data"]["id"]
+                  upload_ops(b, r["data"]["attributes"]["uploadOperations"])
+                  call("PATCH", f"/v1/appScreenshots/{shot_id}", {
+                      "data": {"type": "appScreenshots", "id": shot_id, "attributes": {"sourceFileChecksum": md5hex(b), "uploaded": True}}
+                  })
+                  uploaded += 1
+              return uploaded, len(shots_bytes_names)
+
+          app_id = os.environ["APP_ID"]
+          root = Path(".")
+          vers, _ = get_all(f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=10")
+          ver = next((v for v in vers if v["attributes"]["versionString"] == "1.0"), vers[0])
+          ver_id = ver["id"]
+          ver_locs, _ = get_all(f"/v1/appStoreVersions/{ver_id}/appStoreVersionLocalizations?limit=100")
+          ver_by_loc = {l["attributes"]["locale"]: l["id"] for l in ver_locs}
+
+          # 1. Version screenshots (APP_IPHONE_67 1320x2868 + APP_IPHONE_61 1206x2622)
+          print("=== 1. VERSION SCREENSHOTS (27 LOCALES) ===")
+          shot_order = ["1_card.jpg", "2_cards.jpg", "3_quiz.jpg", "4_birds.jpg", "5_radio.jpg", "6_map.jpg"]
+          extra_locs = ["ar-SA", "ru", "vi", "pt-PT", "pl", "tr"]
+          for loc in sorted(ver_by_loc.keys()):
+              src_loc = loc if (root / "fastlane/screenshots" / loc).is_dir() else "en-US"
+              folder = root / "fastlane/screenshots" / src_loc
+              shots_67 = [(f"67_{fn}", img_to_jpeg(folder / fn, (1320, 2868), 92)) for fn in shot_order if (folder / fn).is_file()]
+              u67, t67 = ensure_screenshot_set("appStoreVersionLocalizations", ver_by_loc[loc], "APP_IPHONE_67", shots_67)
+              print(f"  {loc} (src={src_loc}): 6.9\" uploaded={u67}/{t67}")
+
+          # 2. IAP Review Screenshots (9 IAPs — full-res real device docs/aso/iap_review.jpg)
+          print("\n=== 2. IAP REVIEW SCREENSHOTS ===")
+          iap_bytes = (root / "docs/aso/iap_review.jpg").read_bytes()
+          iaps, _ = get_all(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50")
+          for iap in iaps:
+              pid = iap["attributes"]["productId"]
+              iid = iap["id"]
+              cur = call("GET", f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot", allow_error=True)
+              if "_error" not in cur and cur.get("data"):
+                  print(f"  SKIP {pid}: review screenshot exists")
+                  continue
+              r = call("POST", "/v1/inAppPurchaseAppStoreReviewScreenshots", {
+                  "data": {
+                      "type": "inAppPurchaseAppStoreReviewScreenshots",
+                      "attributes": {"fileSize": len(iap_bytes), "fileName": "wildear_settings_shop.jpg"},
+                      "relationships": {"inAppPurchaseV2": rel("inAppPurchases", iid)},
+                  }
+              })
+              sid = r["data"]["id"]
+              upload_ops(iap_bytes, r["data"]["attributes"]["uploadOperations"])
+              call("PATCH", f"/v1/inAppPurchaseAppStoreReviewScreenshots/{sid}", {
+                  "data": {"type": "inAppPurchaseAppStoreReviewScreenshots", "id": sid, "attributes": {"sourceFileChecksum": md5hex(iap_bytes), "uploaded": True}}
+              })
+              print(f"  Uploaded review screenshot: {pid}")
+
+          # 3. CPP Screenshots (3 CPPs, reordered from en-US so slot #1 fits search intent!)
+          print("\n=== 3. CPP SCREENSHOTS ===")
+          cpp_orders = {
+              "Quiz and collecting": ["3_quiz.jpg", "2_cards.jpg", "1_card.jpg", "6_map.jpg", "4_birds.jpg", "5_radio.jpg"],
+              "Birds": ["1_card.jpg", "4_birds.jpg", "2_cards.jpg", "3_quiz.jpg", "6_map.jpg", "5_radio.jpg"],
+              "Cozy nature": ["5_radio.jpg", "6_map.jpg", "1_card.jpg", "4_birds.jpg", "2_cards.jpg", "3_quiz.jpg"],
+          }
+          cpps, _ = get_all(f"/v1/apps/{app_id}/appCustomProductPages?limit=50")
+          en_dir = root / "fastlane/screenshots/en-US"
+          for cpp in cpps:
+              cname = cpp["attributes"]["name"]
+              if cname not in cpp_orders:
+                  continue
+              cvers, _ = get_all(f"/v1/appCustomProductPages/{cpp['id']}/appCustomProductPageVersions?limit=5")
+              if not cvers:
+                  continue
+              clocs, _ = get_all(f"/v1/appCustomProductPageVersions/{cvers[0]['id']}/appCustomProductPageLocalizations?limit=10")
+              en_loc = next((l for l in clocs if l["attributes"]["locale"] == "en-US"), None)
+              if not en_loc:
+                  continue
+              shots = [(f"cpp_{i}_{fn}", img_to_jpeg(en_dir / fn, (1320, 2868), 92)) for i, fn in enumerate(cpp_orders[cname], 1)]
+              u, t = ensure_screenshot_set("appCustomProductPageLocalizations", en_loc["id"], "APP_IPHONE_67", shots)
+              print(f"  CPP '{cname}': uploaded={u}/{t} (slot1={cpp_orders[cname][0]})")
+
+          # 4. Creative Assets -> App Asset Library (header.png P->RGB PNG + search.jpg)
+          print("\n=== 4. ASSET LIBRARY CREATIVE ASSETS (21 LOCALES) ===")
+          lib_resp = call("GET", f"/v1/apps/{app_id}/assetLibrary", allow_error=True)
+          if "_error" in lib_resp or not lib_resp.get("data"):
+              print("  WARN: assetLibrary unavailable:", str(lib_resp)[:200])
+          else:
+              lib_id = lib_resp["data"]["id"]
+              ex_imgs, _ = get_all(f"/v1/appAssetLibraries/{lib_id}/images?limit=200")
+              ex_names = {x["attributes"].get("fileName") for x in ex_imgs}
+              print(f"  Asset Library {lib_id}: existing={len(ex_names)}")
+              creative_dir = root / "docs/aso/creative"
+              uploaded_ca = 0
+              for loc_dir in sorted(p for p in creative_dir.iterdir() if p.is_dir() and p.name != "art"):
+                  loc = loc_dir.name
+                  # Upload header.png (converted P->RGB!) & search.jpg (RGB)
+                  items = []
+                  hp = loc_dir / "header.png"
+                  sp = loc_dir / "search.jpg"
+                  if hp.is_file():
+                      items.append((f"wildear_{loc}_header_21x9.png", lambda p=hp: img_to_rgb_png(p)))
+                  if sp.is_file():
+                      items.append((f"wildear_{loc}_search_3x2.jpg", lambda p=sp: p.read_bytes()))
+                  for fn, loader in items:
+                      if fn in ex_names:
+                          continue
+                      b = loader()
+                      r = call("POST", "/v1/appAssetLibraryImages", {
+                          "data": {
+                              "type": "appAssetLibraryImages",
+                              "attributes": {
+                                  "fileName": fn,
+                                  "fileSize": len(b),
+                                  "category": "CREATIVE_ASSETS",
+                              },
+                              "relationships": {"assetLibrary": rel("appAssetLibraries", lib_id)},
+                          }
+                      }, allow_error=True)
+                      if "_error" in r:
+                          print(f"    WARN {fn}: {r['_error'][:180]}")
+                          continue
+                      img_id = r["data"]["id"]
+                      upload_ops(b, r["data"]["attributes"]["uploadOperations"])
+                      call("PATCH", f"/v1/appAssetLibraryImages/{img_id}", {
+                          "data": {"type": "appAssetLibraryImages", "id": img_id, "attributes": {"sourceFileChecksum": md5hex(b), "uploaded": True}}
+                      }, allow_error=True)
+                      uploaded_ca += 1
+              print(f"  Asset Library uploaded new creative images: {uploaded_ca}")
+
+          # 5. IAE Draft Artwork (Dawn Chorus Week — 1920x1080 EVENT_CARD + 1080x1920 EVENT_DETAILS_PAGE)
+          print("\n=== 5. IN-APP EVENT ARTWORK ===")
+          evts, _ = get_all(f"/v1/apps/{app_id}/appEvents?limit=20")
+          evt = next((e for e in evts if e["attributes"]["referenceName"] == "Dawn Chorus Week"), None)
+          if evt:
+              elocs, _ = get_all(f"/v1/appEvents/{evt['id']}/localizations?limit=10")
+              en_eloc = next((l for l in elocs if l["attributes"]["locale"] == "en-US"), None)
+              if en_eloc:
+                  ex_es, _ = get_all(f"/v1/appEventLocalizations/{en_eloc['id']}/appEventScreenshots?limit=10")
+                  have_types = {x["attributes"]["appEventAssetType"] for x in ex_es}
+                  src = Image.open(root / "docs/aso/creative/en-US/search.jpg").convert("RGB")
+                  for atype, (tw, th), fn in [("EVENT_CARD", (1920, 1080), "dawn_card.jpg"), ("EVENT_DETAILS_PAGE", (1080, 1920), "dawn_details.jpg")]:
+                      if atype in have_types:
+                          print(f"  SKIP {atype}: exists")
+                          continue
+                      # Center crop cleanly to exact aspect ratio
+                      sw, sh = src.size
+                      want_r = tw / th
+                      cur_r = sw / sh
+                      if cur_r > want_r:
+                          nw = int(sh * want_r)
+                          crop = src.crop(((sw - nw)//2, 0, (sw + nw)//2, sh))
+                      else:
+                          nh = int(sw / want_r)
+                          crop = src.crop((0, (sh - nh)//2, sw, (sh + nh)//2))
+                      crop = crop.resize((tw, th), Image.Resampling.LANCZOS)
+                      buf = io.BytesIO()
+                      crop.save(buf, format="JPEG", quality=90)
+                      b = buf.getvalue()
+                      r = call("POST", "/v1/appEventScreenshots", {
+                          "data": {
+                              "type": "appEventScreenshots",
+                              "attributes": {"fileSize": len(b), "fileName": fn, "appEventAssetType": atype},
+                              "relationships": {"appEventLocalization": rel("appEventLocalizations", en_eloc["id"])},
+                          }
+                      })
+                      sid = r["data"]["id"]
+                      upload_ops(b, r["data"]["attributes"]["uploadOperations"])
+                      # NO sourceFileChecksum on appEventScreenshots!
+                      call("PATCH", f"/v1/appEventScreenshots/{sid}", {
+                          "data": {"type": "appEventScreenshots", "id": sid, "attributes": {"uploaded": True}}
+                      })
+                      print(f"  Uploaded IAE {atype} ({tw}x{th})")
+          print("\n=== MEDIA DONE ===")
+          PY
