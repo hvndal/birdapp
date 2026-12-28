@@ -20,6 +20,8 @@ boot() {
   limited 300 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
 }
 
+drawn() { [ -f "$1" ] && [ "$(stat -f%z "$1")" -gt 200000 ]; }
+
 # One screen, tried again on a restarted simulator if it comes out empty.
 take() { # language locale shot seconds
   mkdir -p "screens/$1"
@@ -27,7 +29,12 @@ take() { # language locale shot seconds
   for attempt in 1 2; do
     open_shot "$1" "$2" "$3" "$4"
     limited 300 xcrun simctl io "$UDID" screenshot "$file" > /dev/null 2>&1
-    if [ -s "$file" ]; then echo "$(date +%T) $1 $3"; return; fi
+    # An app that has not drawn yet leaves an all-white or all-black picture, which packs very small.
+    if ! drawn "$file"; then
+      sleep 30
+      limited 300 xcrun simctl io "$UDID" screenshot "$file" > /dev/null 2>&1
+    fi
+    if drawn "$file"; then echo "$(date +%T) $1 $3"; return; fi
     rm -f "$file"
     echo "$(date +%T) $1 $3 failed, restarting the simulator"
     limited 300 xcrun simctl shutdown "$UDID"
