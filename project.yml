@@ -22,7 +22,7 @@ targets:
       properties:
         CFBundleDisplayName: WildEar
         # The app's number in App Store Connect. While empty, the "Rate" button in Settings is hidden.
-        AppStoreID: ""
+        AppStoreID: "6853152322"
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

@@ -1,0 +1,1 @@
+birdsong,cricket,rooster,duck,goose,eagle,hawk,falcon,crow,raven,loon,fox,bear,seal,elk,toad,dawn

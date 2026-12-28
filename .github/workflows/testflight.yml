@@ -6,6 +6,9 @@ on:
       - claude/vigilant-goldberg-ehnyz7
     paths:
       - .github/workflows/testflight.yml
+      - project.yml
+      - App/Views/SettingsView.swift
+      - App/Views/PaywallView.swift
   workflow_dispatch:
     inputs:
       runner:

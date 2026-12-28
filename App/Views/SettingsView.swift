@@ -152,6 +152,18 @@ struct SettingsView: View {
             }
             .padding(.vertical, 4)
             .accessibilityElement(children: .combine)
+            if let privacyURL = URL(string: "https://www.mander.tech/apps/wildear/privacy") {
+                Link(destination: privacyURL) {
+                    Label("Privacy Policy", systemImage: "hand.raised.fill")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+            }
+            if let termsURL = URL(string: "https://www.mander.tech/apps/wildear/terms") {
+                Link(destination: termsURL) {
+                    Label("Terms of Use", systemImage: "doc.text.fill")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+            }
             Toggle(isOn: $sounds) {
                 Label(L("shell.settings.sounds"), systemImage: "speaker.wave.2.fill")
             }

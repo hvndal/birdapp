@@ -165,6 +165,17 @@ struct PaywallView: View {
             Text(L("collect.paywall.footnote"))
                 .font(.cozy(13, relativeTo: .footnote))
                 .multilineTextAlignment(.center)
+            HStack(spacing: 16) {
+                if let privacyURL = URL(string: "https://www.mander.tech/apps/wildear/privacy") {
+                    Link("Privacy Policy", destination: privacyURL)
+                }
+                if let termsURL = URL(string: "https://www.mander.tech/apps/wildear/terms") {
+                    Link("Terms of Use", destination: termsURL)
+                }
+            }
+            .font(.cozy(13, relativeTo: .footnote).weight(.semibold))
+            .underline()
+            .foregroundStyle(Color.onSky)
         }
     }
 

@@ -1,1 +1,1 @@
-aussie,kookaburra,magpie,lorikeet,cockatoo,lyrebird,koala,possum,cicada,bush,native,tui,morepork,kea
+aussie,kookaburra,magpie,lorikeet,cockatoo,lyrebird,koala,possum,dingo,bush,native,tui,morepork,kea
